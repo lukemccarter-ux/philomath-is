@@ -1,8 +1,41 @@
 {
   "title": "Field notes",
   "intro": "Once a week I go through the newsletters I follow on agents, automation and AI tooling and keep the parts a maintenance or operations person could actually use: a sentence or two on the week, then the takeaways, each linked to where it came from.",
-  "updated": "2026-11-22",
+  "updated": "2026-11-29",
   "entries": [
+    {
+      "id": "2026-11-29",
+      "week_of": "2026-11-23",
+      "state": "live",
+      "lede": "This week’s common thread is building for change: models, prices and vendors keep shifting, so the durable parts are a plain description of the work, controls that sit outside the model, and recovery you have actually tested.",
+      "points": [
+        {
+          "t": "When a new model seems to break a workflow, check for a reported incident first, then sort your standing instructions into three piles: descriptions of the work, rules that cannot be skipped, and patches for an older model’s habits. Drop the patches singly, retesting on known-answer tasks.",
+          "via": "Claude Code for Non-Coders",
+          "url": "https://claudecodefornoncoders.substack.com/p/is-claude-getting-worse-or-did-it"
+        },
+        {
+          "t": "A rule written in a prompt is a request; a rule enforced by a script is a control. Move anything that must always hold, such as reviewer approval and passing tests before a merge, into a check the agent cannot edit or bypass.",
+          "via": "Claude Code for Non-Coders",
+          "url": "https://claudecodefornoncoders.substack.com/p/is-claude-getting-worse-or-did-it"
+        },
+        {
+          "t": "A backup job that reports success says nothing about whether you can recover. Pick one system this week, restore it for real, and list what still has to be rebuilt or re-entered once the data returns.",
+          "via": "Nate’s Newsletter",
+          "url": "https://natesnewsletter.substack.com/p/ai-cyber-defense-business"
+        },
+        {
+          "t": "Measure AI spend per finished task, not per token. For one recurring workflow, run a sample of jobs on today’s setup and again on a lower-cost option, then weigh usable output, full cost with retries, and checking time. Keep prompts and test cases portable so switching providers stays possible.",
+          "via": "Nate’s Newsletter",
+          "url": "https://natesnewsletter.substack.com/p/ai-boom-memory-shortage"
+        },
+        {
+          "t": "Have a model interview you, one question at a time, about who holds each account, where credentials live and how deployments actually run, then compile the answers into a one-page emergency runbook. It exposes single points of failure before a departure or an outage does.",
+          "via": "The Headless Brief",
+          "url": "https://www.headlesshiro.com/who-authorized-a-budget-capped-swarm-to-rewrite-our-bash-scripts-during-lunch/"
+        }
+      ]
+    },
     {
       "id": "2026-11-22",
       "week_of": "2026-11-16",
