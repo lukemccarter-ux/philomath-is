@@ -22,19 +22,14 @@ or two.
 
 ## Working copies
 
-Two clones exist. Always `git pull --ff-only origin main` before committing in either one (`import.bat` does this for you).
-
-| Machine | Path | Notes |
-|---|---|---|
-| laptop12 (work) | `C:\Users\lmccarter.RAMIRON\Desktop\PM cowork\Overlord\GitHub\philomath-is` | the weekday inbox check runs here; the inbox folder syncs here |
-| musicbox (home) | `C:\Users\Lukem\Documents\GitHub\philomath-is` | GitHub credentials present; fine for pushes |
+More than one clone exists. Always `git pull --ff-only origin main` before committing (`import.bat` does this for you).
 
 ## Update recipe
 
 ### 1. New images or clips (the Sketchbook)
 
-1. Drop the files into **Desktop \ OpenRouter Inbox \ Personal Queue \ philomath_resources** (it is Drive-synced,
-   so the phone works too). Any filename. To caption it yourself, add a text file with the same name:
+1. Drop the files into the inbox folder (set `PHILOMATH_INBOX` to its path; a cloud-synced folder means
+   the phone works too). Any filename. To caption it yourself, add a text file with the same name:
    `IMG_0713.JPG` + `IMG_0713.txt` containing
 
    ```
@@ -98,7 +93,7 @@ Substack publications; never Luke's own mail, platform digests, marketing or any
 and drafts one entry: a sentence or two, then three to five practical takeaways, each with its source link.
 Nothing goes live without Luke's approval. To publish a draft by hand, change its `state` from `draft` to
 `live` in `notes/notes.json`, run `python build.py --check`, commit and push. Summaries are paraphrased,
-never quoted, and carry no employer detail.
+never quoted, and carry no workplace detail.
 
 ### 5. Anything else (copy, a new project card, design)
 

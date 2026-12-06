@@ -1,11 +1,16 @@
 @echo off
-rem Import everything waiting in the Drive-synced inbox, then commit and push.
+rem Import everything waiting in the inbox folder, then commit and push.
+rem Set PHILOMATH_INBOX to the inbox folder path once (setx PHILOMATH_INBOX "C:\path\to\inbox").
 rem Dry run first so you can see what will happen; press a key to apply.
 setlocal
-set "INBOX=%USERPROFILE%\Desktop\OpenRouter Inbox\Personal Queue\philomath_resources"
+if not defined PHILOMATH_INBOX (
+  echo PHILOMATH_INBOX is not set. Run: setx PHILOMATH_INBOX "C:\path\to\inbox" and open a new window.
+  goto end
+)
+set "INBOX=%PHILOMATH_INBOX%"
 cd /d "%~dp0"
 echo.
-echo === Sync with GitHub first (two working copies exist: laptop12 and musicbox) ===
+echo === Sync with GitHub first (more than one working copy exists) ===
 git pull --ff-only origin main
 if errorlevel 1 (
   echo This copy has diverged from GitHub. Run "git pull" by hand and resolve before importing.

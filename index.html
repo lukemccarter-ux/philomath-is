@@ -66,7 +66,7 @@ main,header,footer{position:relative;z-index:1}
 .ws-hots a{position:absolute;display:block;border-radius:6px;transition:box-shadow .3s,background .3s}
 .ws-hots a:hover,.ws-hots a:focus-visible{background:rgba(192,94,47,.07);box-shadow:inset 0 0 0 2px rgba(192,94,47,.55)}
 .ws-detail{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .12s linear}
-.ws-detail img{width:min(100%,calc(100vh * 1.333));height:auto;max-height:100%;display:block;-webkit-mask-image:radial-gradient(ellipse 62% 62% at 50% 50%,#000 64%,transparent 100%);mask-image:radial-gradient(ellipse 62% 62% at 50% 50%,#000 64%,transparent 100%)}
+.ws-detail img{will-change:transform;width:min(100%,calc(100vh * 1.333));height:auto;max-height:100%;display:block;-webkit-mask-image:radial-gradient(ellipse 62% 62% at 50% 50%,#000 64%,transparent 100%);mask-image:radial-gradient(ellipse 62% 62% at 50% 50%,#000 64%,transparent 100%)}
 .ws-copy{position:absolute;max-width:min(34ch,calc(100% - 2*var(--gutter)));padding:.2rem .4rem;pointer-events:none;transition:opacity .2s linear;background:rgba(244,241,235,.86);box-shadow:0 0 34px 26px rgba(244,241,235,.86);border-radius:2px}
 .ws-copy .k{font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--terra-deep);margin-bottom:.5rem;display:flex;align-items:center;gap:.6rem}
 .ws-copy .k::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--terra)}
@@ -164,13 +164,13 @@ main,header,footer{position:relative;z-index:1}
 .hero .trail .tw{color:var(--ink);font-weight:300}
 .hero .trail .caret{display:inline-block;width:2px;height:.95em;background:var(--terra);vertical-align:-.12em;margin-left:2px;animation:blink 1s steps(2,start) infinite}
 .greek{font-family:var(--body);font-size:.8rem;color:var(--terra-deep);letter-spacing:.06em;margin:1.4rem 0 0;opacity:.85;animation:fadeUp .9s var(--ease) .3s both}
-.lede{max-width:34rem;font-size:1.08rem;color:var(--ink-2);margin-top:1.4rem;animation:fadeUp .9s var(--ease) .45s both}
+.lede{max-width:40rem;font-size:1.08rem;color:var(--ink-2);margin-top:1.4rem;animation:fadeUp .9s var(--ease) .45s both}
 @keyframes blink{to{visibility:hidden}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
 /* sections */
 section{padding:clamp(3.5rem,8vw,5.5rem) 0}
-#about{padding-top:clamp(1.5rem,3vw,2.5rem)}
+.hero .about-cols{margin-top:2rem;scroll-margin-top:5rem;animation:fadeUp .9s var(--ease) .6s both}
 h2{font-family:var(--display);font-size:clamp(1.9rem,4vw,2.5rem);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:1.2rem;text-wrap:balance}
 p{color:var(--ink-2)}
 .rv{opacity:1}
@@ -224,7 +224,7 @@ p{color:var(--ink-2)}
   transition:transform .35s var(--ease),border-color .35s,box-shadow .35s var(--ease);min-height:100%}
 .card:hover,.card:focus-visible{transform:translateY(-4px);border-color:var(--terra);box-shadow:0 18px 34px -20px rgba(44,40,37,.45)}
 .card.wide{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr;grid-template-areas:'head head' 'term side';gap:.8rem 1.6rem;align-items:start}
-.card.wide .head{grid-area:head}.card.wide .term,.card.wide .thumb{grid-area:term}.card.wide .thumb{align-self:start}.card.wide .side{grid-area:side;display:flex;flex-direction:column;gap:.7rem;height:100%}.card.wide .side .tech{margin-top:auto}
+.card.wide .head{grid-area:head}.card.wide .term,.card.wide .thumb{grid-area:term}.card.wide .thumb{align-self:start}.card.wide .thumb.mark{aspect-ratio:auto;height:11rem}.card.wide .thumb.mark img{height:6.5rem;width:auto}.card.wide .side{grid-area:side;display:flex;flex-direction:column;gap:.7rem;height:100%}.card.wide .side .tech{margin-top:auto}
 .card .thumb.art{padding:0;align-items:center;background:var(--paper-2)}.card .thumb.art img{width:100%;height:100%;border:0;border-radius:0;box-shadow:none;object-fit:cover}
 .card .thumb.mark{padding:0;align-items:center;justify-content:center;background:var(--paper-2)}
 .card .thumb.mark img{width:auto;height:58%;border:0;border-radius:0;box-shadow:none;object-fit:contain}
@@ -337,8 +337,8 @@ footer{overflow:hidden;padding:1.6rem 0 2rem;border-top:1px solid rgba(138,125,1
   <div class="bar" id="pbar"></div>
   <a class="mark" href="#top" aria-label="Top of page">&phi;</a>
   <ul>
-    <li><a href="#workshop" data-s="workshop">House</a></li>
     <li><a href="#about" data-s="about">About</a></li>
+    <li><a href="#workshop" data-s="workshop">House</a></li>
     <li><a href="#sketchbook" data-s="sketchbook">Sketchbook</a></li>
     <li><a href="#projects" data-s="projects">Projects</a></li>
     <li><a href="#notes" data-s="notes">Field notes</a></li>
@@ -353,7 +353,17 @@ footer{overflow:hidden;padding:1.6rem 0 2rem;border-top:1px solid rgba(138,125,1
     <p class="eyebrow">Luke McCarter &middot; Toronto</p>
     <h1><span class="word" id="word">philomath</span><span class="trail"><span class="sizer" id="twSizer" aria-hidden="true">is &hellip;a lover of learning</span><span class="live">is <span class="tw" id="tw">&hellip;a lover of learning</span><span class="caret" aria-hidden="true"></span></span></span></h1>
     <p class="greek" lang="el">&phi;&iota;&#769;&lambda;&omicron;&sigmaf; &mu;&alpha;&nu;&theta;&alpha;&#769;&nu;&epsilon;&iota;&nu;</p>
-    <p class="lede">Twenty years in heavy industry, now empowered to build the tools I always imagined, surrounded by instruments, cameras, a pen full of dots, and a workbench of half-finished watches. This is the sentence I keep adding to&hellip;</p>
+    <p class="lede">Twenty years building maintenance operations in heavy industry: CMMS implementation, predictive maintenance, environmental compliance, and the data pipelines that make the invisible parts of an operation visible. Now empowered to build the tools I always imagined, surrounded by instruments, cameras, a pen full of dots, and a workbench of half-finished watches. This is the sentence I keep adding to&hellip;</p>
+    <div class="about-cols" id="about">
+      <div>
+        <h3>The creative</h3>
+        <p>Lifelong violinist and drummer, playing in Oakville Symphony and indie-rock bands. Listening habits run from Mozart to Meshuggah, Grappelli to Gojira, Brahms to Beastie Boys. Stipple artist and VW tuning enthusiast. Custom watchmaker creating full builds from sourced movements, cases, and hand-painted dials. Trained audio engineer with a project studio. The thread connecting all of it is curiosity: how things work, and how far the tools within reach can take you.</p>
+      </div>
+      <div>
+        <h3>The technical</h3>
+        <p>Self-taught technologist since my first DOS command on a Commodore 64. Built Geocities sites in HTML before Google existed. Decades of hands-on experience across personal, business, and creative software categories. Now building AI-assisted tools, industrial IoT pipelines, and workflow automation for heavy industry. Still just as curious about what the next command does. Active member of the Association for the Advancement of Artificial Intelligence (AAAI).</p>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -369,29 +379,11 @@ footer{overflow:hidden;padding:1.6rem 0 2rem;border-top:1px solid rgba(138,125,1
     </div>
   </div>
 </section>
-  <section id="about">
-    <div class="container wide rv">
-      <div class="label">About</div>
-      <h2>The short version</h2>
-      <p class="about-lead">Twenty years building maintenance operations for industrial processing and manufacturing. My professional life is CMMS implementation, predictive maintenance, environmental compliance, and building data pipelines to help make the invisible parts of operations visible. The rest of my life is below.</p>
-      <div class="about-cols stag">
-        <div style="--i:1">
-          <h3>The creative</h3>
-          <p>Lifelong violinist and drummer, playing in Oakville Symphony and indie-rock bands. Listening habits run from Mozart to Meshuggah, Grappelli to Gojira, Brahms to Beastie Boys. Stipple artist and VW tuning enthusiast. Custom watchmaker creating full builds from sourced movements, cases, and hand-painted dials. Trained audio engineer with a project studio. The thread connecting all of it is curiosity: how things work, and how far the tools within reach can take you.</p>
-        </div>
-        <div style="--i:2">
-          <h3>The technical</h3>
-          <p>Self-taught technologist since my first DOS command on a Commodore 64. Built Geocities sites in HTML before Google existed. Decades of hands-on experience across personal, business, and creative software categories. Now building AI-assisted tools, industrial IoT pipelines, and workflow automation for heavy industry. Still just as curious about what the next command does. Active member of the Association for the Advancement of Artificial Intelligence (AAAI).</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="strip-wrap" id="sketchbook">
     <div class="container wide rv">
       <div class="label">Sketchbook <span class="dim" id="skCount"></span></div>
       <h2>Made, played, driven, drawn.</h2>
-      <p style="max-width:36rem">Stipple and ink, watches off the bench, guitars, cars, and bands mid-set. Mixed on purpose, newest first within each, and it keeps growing.</p>
+      <p style="max-width:36rem">Sorted by the room it came out of: builds off the workbench, dots and ink off the easel, whatever is in the garage, and the photography practice that happens when a camera leaves the study. Newest first within each, and it keeps growing.</p>
       <div class="chips" id="chips" role="group" aria-label="Filter the sketchbook"></div>
     </div>
     <div class="strip" id="strip">
@@ -409,7 +401,18 @@ footer{overflow:hidden;padding:1.6rem 0 2rem;border-top:1px solid rgba(138,125,1
       <h2>Things I'm working on</h2>
       <div class="pgrid stag" id="pgrid">
 
-        <article class="card" tabindex="0" role="button" data-p="diag" style="--i:1" aria-haspopup="dialog">
+        <article class="card wide" tabindex="0" role="button" data-p="khub" style="--i:1" aria-haspopup="dialog">
+          <span class="open">open &rarr;</span>
+          <div class="head"><h3>kHub</h3><span class="chip live">In daily use</span></div>
+          <div class="thumb art"><img src="img/khub.svg" alt="" loading="lazy" width="640" height="360"></div>
+          <div class="side">
+            <p>A knowledge hub that gives an AI assistant a durable, checkable memory of a job. The notes are plain markdown I own; each session checks they are fresh, loads only what the question needs, and leaves a written handoff when it stops.</p>
+            <p>Around the notes sit scheduled helpers, one job each: a daily brief, a document reader, a board of open work, and a health check that confirms the others ran and what they cost. Nothing is sent or changed without a person approving it.</p>
+            <div class="tech">Plain markdown vault &middot; scheduled workflows &middot; model-agnostic gateway &middot; a receipt for every change &middot; human approval gates</div>
+          </div>
+        </article>
+
+        <article class="card" tabindex="0" role="button" data-p="diag" style="--i:2" aria-haspopup="dialog">
           <span class="open">open &rarr;</span>
           <div class="thumb">
             <img src="img/da-welcome.webp" alt="" loading="lazy" width="326" height="644">
@@ -421,79 +424,33 @@ footer{overflow:hidden;padding:1.6rem 0 2rem;border-top:1px solid rgba(138,125,1
           <div class="tech">RAG over service manuals &middot; multi-turn UI &middot; image analysis &middot; guided decision trees</div>
         </article>
 
-        <article class="card" tabindex="0" role="button" data-p="metal" style="--i:2" aria-haspopup="dialog">
+        <article class="card" tabindex="0" role="button" data-p="metal" style="--i:3" aria-haspopup="dialog">
           <span class="open">open &rarr;</span>
           <div class="thumb">
             <img src="img/metal-capture.webp" alt="" loading="lazy" width="326" height="644">
             <img src="img/metal-verify.webp" alt="" loading="lazy" width="326" height="644">
           </div>
-          <div class="head"><h3>Scrap Metal ID</h3><span class="chip live">Deployed</span></div>
-          <p>Point a phone at the pile and get the grade. Trained on 15,000+ images; the yard's own corrections retrain it.</p>
+          <div class="head"><h3>Scrap Metal ID</h3><span class="chip parked">Parked</span></div>
+          <p>A prototype: point a phone at the pile and get the grade. Trained on 15,000+ images, with corrections from the floor feeding the retraining. Parked for now.</p>
           <div class="tech">Nyckel image classification &middot; on-device inference &middot; continuous learning &middot; ferrous + non-ferrous taxonomy</div>
         </article>
 
-        <article class="card" tabindex="0" role="button" data-p="vr" style="--i:3" aria-haspopup="dialog">
+        <article class="card wide" tabindex="0" role="button" data-p="vr" style="--i:4" aria-haspopup="dialog">
           <span class="open">open &rarr;</span>
-          <div class="thumb mark"><img src="img/vrespite-mark-512.webp" alt="" loading="lazy" width="512" height="512"></div>
           <div class="head"><h3>VRespite</h3><span class="chip parked">Parked</span></div>
-          <p>VR sensory rooms for students who need a fast exit from overload, and immersive experiences for palliative care. Parked, not forgotten.</p>
-          <div class="tech">360&deg; video production &middot; purpose-built VR environments &middot; clinical + educational deployment</div>
-        </article>
-
-        <article class="card" tabindex="0" role="button" data-p="lanes" style="--i:4" aria-haspopup="dialog">
-          <span class="open">open &rarr;</span>
-          <div class="thumb art"><img src="img/lanes.svg" alt="" loading="lazy" width="640" height="360"></div>
-          <div class="head"><h3>Executive Assistant lanes</h3><span class="chip live">Deployed</span></div>
-          <p>Scheduled automation lanes that read a working inbox (mail, PDFs, quotes, meeting notes) and write back briefs, summaries and registers, four times a day, with a health-and-spend lane watching the rest.</p>
-          <div class="tech">n8n &middot; model gateway &middot; Drive as the state store &middot; OCR for scanned PDFs &middot; Telegram + Gmail alerts &middot; one shared error handler</div>
-        </article>
-
-        <article class="card wide" tabindex="0" role="button" data-p="inbox" style="--i:5" aria-haspopup="dialog">
-          <span class="open">open &rarr;</span>
-          <div class="head"><h3>Shared inbox agent</h3><span class="chip live">Deployed</span></div>
-          <div class="thumb art"><img src="img/inbox-agent.svg" alt="" loading="lazy" width="640" height="360"></div>
+          <div class="thumb mark"><img src="img/vrespite-mark-512.webp" alt="" loading="lazy" width="512" height="512"></div>
           <div class="side">
-            <p>An agent that works a finance team's shared invoice inbox four times a day: reads every document, names it by purchase order, files it, sets duplicates aside, and archives what the CMMS shows as already processed.</p>
-            <p>Everything it does lands in an append-only audit log, and two control flags catch what a person would want to know: a bill about to be paid against a quote, and a closed purchase order whose invoice does not add up.</p>
-            <div class="tech">OCR + vision read &middot; CMMS lookups, read only &middot; hash-based dedup &middot; one rename per move, verified &middot; append-only audit log &middot; payment-control flags &middot; read-only mode when the bridge is down</div>
+            <p>VR sensory rooms for students who need a fast exit from overload, and immersive experiences for palliative care. Parked, not forgotten.</p>
+            <div class="tech">360&deg; video production &middot; purpose-built VR environments &middot; clinical + educational deployment</div>
           </div>
         </article>
-
-        <article class="card wide" tabindex="0" role="button" data-p="pulse" style="--i:6" aria-haspopup="dialog">
-          <span class="open">open &rarr;</span>
-          <div class="head"><h3>Priority Pulse</h3><span class="chip oss">Local-first</span></div>
-          <div class="term" id="term" aria-label="Sample daily triage output">
-            <div class="th">Daily triage &middot; 2026-03-08 &middot; 9/9 sources</div>
-            <div class="stats">
-              <div class="st"><small>Active</small><b>7h 12m</b></div>
-              <div class="st"><small>Switches</small><b data-n="412">412</b></div>
-              <div class="st"><small>Fragmentation</small><b><span data-n="94">94</span>/100</b></div>
-              <div class="st"><small>Mode</small><b>Reactive</b></div>
-              <div class="st"><small>Deep work</small><b>2 blocks</b></div>
-              <div class="st"><small>Best focus</small><b>38m</b></div>
-            </div>
-            <div class="bars">
-              <span>Email</span><div class="bar"><i style="--w:72%;background:#b85450"></i></div><span class="n">2h 34m</span>
-              <span>CMMS</span><div class="bar"><i style="--w:31%;background:#c4a24e"></i></div><span class="n">1h 07m</span>
-              <span>Vendors</span><div class="bar"><i style="--w:24%;background:#c05e2f"></i></div><span class="n">52m</span>
-              <span>Fleet</span><div class="bar"><i style="--w:19%;background:#5a9aaa"></i></div><span class="n">41m</span>
-              <span>Enviro</span><div class="bar"><i style="--w:13%;background:#5a9a6a"></i></div><span class="n">28m</span>
-            </div>
-          </div>
-          <div class="side">
-            <p>A local-first daily triage for a high-interrupt role. Screen activity, calendar, email and the CMMS go in; one honest read-out lands in Obsidian, and the note you edit there is the note it reads back tomorrow.</p>
-            <p>The sample on the left is a real day's output: where the time went, what was dropped, and what to protect tomorrow. No cloud, no telemetry.</p>
-            <div class="tech">Python &middot; Claude API &middot; OAuth 2.0 multi-source ingestion &middot; Obsidian as the two-way interface &middot; scheduler + watchdog &middot; local-first</div>
-          </div>
-        </article>
-
 
       </div>
 
-      <a class="free-band rv" href="free/" id="freeBand" style="--i:7">
+      <a class="free-band rv" href="free/" id="freeBand" style="--i:5">
         <div class="fb-k">Stuff I made for you to take</div>
         <div class="fb-t">Practical Claude skills, given away<span class="fb-dot">.</span></div>
-        <div class="fb-d">A plugin that gives Claude durable memory of your job, a paste-in setup coach for the Claude app, and the checklist that keeps my employer out of both. MIT, no email.</div>
+        <div class="fb-d">A plugin that gives Claude durable memory of your job, a paste-in setup coach for the Claude app, and the checklist that keeps work details out of both. MIT, no email.</div>
         <div class="fb-go">see what is in the box &rarr;</div>
       </a>
     </div>
@@ -601,7 +558,7 @@ loadJSON('now-data', 'now.json', NOW).then(function(data){
 /* ---------- About cards: the creative / the technical, blown up ---------- */
 function openCard(which){
   var dlg=$('#cardBig'), sh=$('#cardSheet'); if(!dlg||!sh) return;
-  var cols=$$('#about .about-cols > div'), col=cols[which==='technical'? 1 : 0]; if(!col) return;
+  var cols=$$('#about > div'), col=cols[which==='technical'? 1 : 0]; if(!col) return;
   var h=$('h3',col), p=$('p',col);
   var go = which==='technical'? '<a href="#projects">the projects &rarr;</a><a href="notes/">field notes &rarr;</a><a href="free/">stuff I made for you to take &rarr;</a>' : '<a href="#sketchbook">the sketchbook &rarr;</a>';
   sh.innerHTML='<button class="x" type="button" aria-label="Close">&times;</button><div class="k">'+(which==='technical'? 'The study' : 'The loud room')+'</div><h3></h3><p></p><div class="go">'+go+'</div>';
@@ -619,13 +576,13 @@ function openCard(which){
   var IW=1448, IH=1086;
   /* box: x,y,w,h in the cutaway's pixels. img: the room's own sketch, shown when the camera settles there. */
   var STOPS=[
-    {id:'house',  k:'The house',   h:'Everything under one roof.',          t:'Not a real floor plan: a composite of the rooms the work happens in. Each room is a door. Scroll to walk it, or click a room.', pos:'t', cover:true},
-    {id:'study',  k:'Projects',    h:'The study.',                           t:'A dedicated workspace for playing with workflows, with the tools required for photo and 360 video editing: a Canon R10, an Insta360 R1 and the liquid-cooled case required to keep all the good editing software running.', pos:'r', box:[70,420,530,410], img:'img/rooms/study.webp', href:'#projects', card:'technical'},
+    {id:'house',  k:'The house',   h:'Everything under one roof.',          t:'Obvz not a real floor plan, but an overview of the rooms I like to spend time working away in&hellip;', pos:'t', cover:true},
+    {id:'study',  k:'Projects',    h:'The study.',                           t:'A dedicated workspace for playing with workflows, with the tools required for photo and 360 video editing: a Canon R10, an Insta360 R1 and the liquid-cooled case required to keep all the good editing software running.', pos:'r', box:[70,420,530,410], img:'img/rooms/study.webp', href:'#projects', card:'technical', f:[43,39], extra:'<a href="#sketchbook" data-room="lens">through the lens &rarr;</a>'},
     {id:'shelf',  k:'To take',    h:'The shelf.',                           t:'Where the things I&rsquo;ve built go to be taken: practical Claude skills, free and with no sign-up. A few are up now, more going on the shelf soon.', pos:'r', box:[590,340,280,320], href:'free/'},
-    {id:'bench',  k:'Builds',      h:'The workbench.',                       t:'A Telecaster on the stand, a soldering gun and a multimeter, and on the mat a loupe, oilers and a watch movement in its holder, with a palette and two fine brushes for the dials. The half-finished things are the honest ones.', pos:'l', box:[90,90,700,370], img:'img/rooms/guitar-bench.webp', href:'#projects'},
-    {id:'easel',  k:'Sketchbook',  h:'The easel.',                           t:'Stipple, pencil, the occasional watch dial. Whatever is under the pen right now, and everything before it.', pos:'r', box:[540,80,110,160], href:'#sketchbook', z:1.5},
-    {id:'music',  k:'Music',       h:'The loud room.',                       t:'A rehearsal and recording space, ready for whenever inspiration may strike.', pos:'l', box:[780,60,620,340], img:'img/rooms/music-room.webp', href:'#about', card:'creative'},
-    {id:'garage', k:'',            h:'The Garage',                           t:'My GTI project, mountain bike and the tools to get greasy.', pos:'l', box:[900,330,520,490], img:'img/rooms/garage.webp',
+    {id:'bench',  k:'Builds',      h:'The workbench.',                       t:'Where the guitars get rewired and the watches get taken apart, usually at the same time. There is always a build or two on the go and a dial waiting on paint. Nothing on this bench is ever quite finished, and I&rsquo;m fine with that.', pos:'l', box:[90,90,700,370], img:'img/rooms/guitar-bench.webp', href:'#sketchbook', room:'workbench', f:[46,52]},
+    {id:'easel',  k:'Sketchbook',  h:'The easel.',                           t:'Stipple, pencil, the occasional watch dial. Whatever is under the pen right now, and everything before it.', pos:'r', box:[540,80,110,160], href:'#sketchbook', room:'easel', z:1.5},
+    {id:'music',  k:'Music',       h:'The loud room.',                       t:'A rehearsal and recording space, ready for whenever inspiration may strike.', pos:'l', box:[780,60,620,340], img:'img/rooms/music-room.webp', href:'#about', card:'creative', f:[52,46]},
+    {id:'garage', k:'',            h:'The Garage',                           t:'My GTI project, mountain bike and the tools to get greasy.', pos:'l', box:[900,330,520,490], img:'img/rooms/garage.webp', href:'#sketchbook', room:'garage', f:[45,62],
       notes:['2017 Volkswagen GTI Performance','EQT Stage 2 ECU Tune, 93 Oct','EQT TCU Tune','APR Open Intake','APR Turbo Inlet','IE Downpipe','CTS Exhaust','H&amp;R Sport Springs on OEM DCC']}
   ];
   sec.style.setProperty('--stops', STOPS.length);
@@ -633,8 +590,9 @@ function openCard(which){
   function smooth(t){ return t*t*(3-2*t); }
   /* dwell easing: hold near each room (flat shoulders), move briskly through the middle.
      DWELL is the fraction of each room-to-room span spent parked at each end. */
-  var DWELL=0.30;
-  function dwell(u){ if(u<=DWELL) return 0; if(u>=1-DWELL) return 1; var m=(u-DWELL)/(1-2*DWELL); return m*m*(3-2*m); }
+  var DWELL=0.30, PUSH=0.16;
+  var CREEP=0.14;   /* share of each span the camera keeps drifting through while it is parked: always some motion */
+  function dwell(u){ var d; if(u<=DWELL) d=0; else if(u>=1-DWELL) d=1; else { var m=(u-DWELL)/(1-2*DWELL); d=m*m*(3-2*m); } return d*(1-CREEP)+u*CREEP; }
   function fit(){
     SW=stage.clientWidth; SH=stage.clientHeight; cams=[];
     STOPS.forEach(function(st){
@@ -649,7 +607,7 @@ function openCard(which){
   function setCopy(i){
     if(i===cur) return; cur=i; var st=STOPS[i];
     copy.className='ws-copy '+st.pos;
-    copy.innerHTML=(st.k? '<div class="k">'+st.k+'</div>':'')+'<h2>'+st.h+'</h2><p>'+st.t+'</p>'+(st.notes? '<ul class="spec">'+st.notes.map(function(n){return '<li>'+n+'</li>'}).join('')+'</ul>':'')+(st.href? '<a href="'+st.href+'"'+(st.card? ' data-card="'+st.card+'"':'')+'>enter &rarr;</a>':'')+(st.extra? ' &nbsp; '+st.extra:'');
+    copy.innerHTML=(st.k? '<div class="k">'+st.k+'</div>':'')+'<h2>'+st.h+'</h2><p>'+st.t+'</p>'+(st.notes? '<ul class="spec">'+st.notes.map(function(n){return '<li>'+n+'</li>'}).join('')+'</ul>':'')+(st.href? '<a href="'+st.href+'"'+(st.card? ' data-card="'+st.card+'"':'')+(st.room? ' data-room="'+st.room+'"':'')+'>'+(st.room? 'see the work':'enter')+' &rarr;</a>':'')+(st.extra? ' &nbsp; '+st.extra:'');
     $$('button',dots).forEach(function(b,k){ b.classList.toggle('on',k===i); b.setAttribute('aria-current', k===i? 'true':'false'); });
     hint.style.opacity = i===0? 1 : 0;
     if(st.img && !imgs[st.id]){ var im=new Image(); im.src=st.img; im.alt=''; im.decoding='async'; imgs[st.id]=im; det.innerHTML=''; det.appendChild(im); }
@@ -669,6 +627,8 @@ function openCard(which){
     /* the room's own sketch fades in as the camera settles; the cutaway dims under it */
     var st=STOPS[near], dw = st.img? Math.max(0, (w-.35)/.65) : 0;
     det.style.opacity=dw.toFixed(2);
+    /* push in on the room sketch for as long as it is on screen: 1.00 as it fades in, about 1.16 as it fades away */
+    var im=imgs[st.id]; if(im && dw>0){ var fo=st.f||[50,50], k=1+PUSH*Math.min(1,Math.max(0,(p-near+.5))); im.style.transformOrigin=fo[0]+'% '+fo[1]+'%'; im.style.transform='scale('+k.toFixed(4)+')'; }
     map.style.opacity=(1-dw*.85).toFixed(2);
   }
   function go(i){ var top=track.getBoundingClientRect().top+scrollY, span=track.offsetHeight-SH; glideTo(top+span*i/(STOPS.length-1)); }
@@ -677,9 +637,9 @@ function openCard(which){
   /* hit areas over the rooms: click when the camera is there enters the section, otherwise walks there */
   STOPS.forEach(function(st,i){ if(!st.box) return; var h=document.createElement('a'); h.href=st.href||'#'; h.setAttribute('aria-label',st.k||st.h);
     h.style.left=st.box[0]+'px'; h.style.top=st.box[1]+'px'; h.style.width=st.box[2]+'px'; h.style.height=st.box[3]+'px';
-    h.addEventListener('click',function(e){ if(cur!==i){ e.preventDefault(); go(i); } else if(st.card){ e.preventDefault(); openCard(st.card); } else if(!st.href){ e.preventDefault(); } }); hots.appendChild(h); });
+    h.addEventListener('click',function(e){ if(cur!==i){ e.preventDefault(); go(i); } else if(st.card){ e.preventDefault(); openCard(st.card); } else if(!st.href){ e.preventDefault(); } else if(st.room && window.skRoom){ window.skRoom(st.room); } }); hots.appendChild(h); });
   dots.innerHTML=STOPS.map(function(st){ return '<li><button type="button" aria-label="'+(st.k||st.h)+'"><i></i></button></li>'; }).join('');
-  copy.addEventListener('click',function(e){ var a=e.target.closest('[data-card]'); if(a){ e.preventDefault(); openCard(a.getAttribute('data-card')); } });
+  copy.addEventListener('click',function(e){ var a=e.target.closest('[data-card]'); if(a){ e.preventDefault(); openCard(a.getAttribute('data-card')); return; } var r=e.target.closest('[data-room]'); if(r && window.skRoom) window.skRoom(r.getAttribute('data-room')); });
   $$('button',dots).forEach(function(b,i){ b.addEventListener('click',function(){ go(i); }); });
   STOPS.forEach(function(st){ if(st.img){ var im=new Image(); im.src=st.img; im.alt=''; im.decoding='async'; imgs[st.id]=im; } });   /* warm the cache */
   if(map.complete) fit(); else map.addEventListener('load', fit);
@@ -754,19 +714,29 @@ document.addEventListener('click', function(e){
 })();
 
 /* ---------- sketchbook strip: driven by gallery.json ----------
-   Image entry:  src = gallery/file.webp, cap, tags (art, watches, guitars, music, cars, projects), date
+   Image entry:  src = gallery/file.webp, cap, tags (art, watches, guitars, music, cars, projects), date, optional rooms (workbench, easel, garage, lens)
    Video entry:  type = video, src = gallery/clip.mp4, poster = gallery/clip.webp, cap, tags, date
    Newest first; tools/import_media.py writes these for you. */
 var GAL = [];
 function esc(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function strip(){
   var tr=$('#track'), chips=$('#chips'), count=$('#skCount'); if(!tr) return;
-  var TAGS=[['all','All'],['art','Art'],['watches','Watches'],['guitars','Guitars'],['music','Music'],['cars','Cars']];
-  var present = {}; GAL.forEach(function(g){ (g.tags||[]).forEach(function(t){ present[t]=1; }); });
+  /* The chips are the rooms of the house. An entry can name its rooms itself ("rooms": ["workbench"]);
+     otherwise they follow from its tags: anything hand-drawn goes on the easel; watches and guitars being
+     worked on go to the workbench; cars to the garage; and the photography practice (instruments, bands,
+     whatever the camera from the study was pointed at) goes under Through the lens. */
+  var TAGS=[['all','All'],['workbench','Workbench'],['easel','Easel'],['garage','Garage'],['lens','Through the lens']];
+  function rooms(g){ if(g.rooms && g.rooms.length) return g.rooms; var t=g.tags||[], has=function(x){ return t.indexOf(x)>=0; }, r=[];
+    if(has('art')) return ['easel'];
+    if(has('watches') || (has('guitars') && !has('music')) || has('projects')) r.push('workbench');
+    if(has('music')) r.push('lens');
+    if(has('cars')) r.push('garage');
+    return r; }
+  var present = {}; GAL.forEach(function(g){ rooms(g).forEach(function(t){ present[t]=1; }); });
   var cur='all';
   function isVid(g){ return g.type==='video' || /\.(mp4|webm|mov)$/i.test(g.src||''); }
   function thumb(g){ return isVid(g) ? (g.poster||'') : g.src; }
-  function items(){ return cur==='all'? GAL : GAL.filter(function(g){ return (g.tags||[]).indexOf(cur)>=0; }); }
+  function items(){ return cur==='all'? GAL : GAL.filter(function(g){ return rooms(g).indexOf(cur)>=0; }); }
   function render(){
     /* copies is always even so translateX(-50%) lands on a whole copy and the loop is seamless */
     var list=items(), n=list.length, copies = RM? 1 : 2*Math.max(1, Math.ceil(7/Math.max(1,n))), html='';
@@ -788,8 +758,10 @@ function strip(){
   }
   if(chips){ chips.innerHTML=''; TAGS.forEach(function(t){ if(t[0]!=='all' && !present[t[0]]) return;
     var b=document.createElement('button'); b.type='button'; b.textContent=t[1]; b.dataset.t=t[0]; if(t[0]===cur) b.className='on';
-    b.addEventListener('click', function(){ cur=t[0]; $$('button',chips).forEach(function(x){ x.classList.toggle('on', x.dataset.t===cur); }); render(); });
+    b.addEventListener('click', function(){ pick(t[0]); });
     chips.appendChild(b); }); }
+  function pick(t){ if(t!=='all' && !present[t]) t='all'; cur=t; if(chips) $$('button',chips).forEach(function(x){ x.classList.toggle('on', x.dataset.t===cur); }); render(); }
+  window.skRoom=pick;   /* the house rooms open the sketchbook already filtered to their own work */
   render();
   var lb=$('#lb'), img=$('#lbImg'), vid=$('#lbVid'), cap=$('#lbCap');
   function closeLb(){ lb.close(); }
@@ -809,20 +781,14 @@ var P = {
   diag: {t:'Diagnostic Assistant', c:'', s:'In progress', shots:[['img/da-welcome.webp','First-run onboarding: user guide walkthrough and diagnostic setup',1],['img/da-coach.webp','AI diagnostic in action: photo submitted, visual guide with manual reference returned',1],['img/da-resources.webp','Resources: manuals, troubleshooting guides, remediation history with verified resolutions',1]],
     body:['An AI diagnostic coach that walks maintenance technicians through fault identification and repair on niche industrial equipment. Built around manufacturer service manuals for an industrial wire strapping system; the kind of machine where institutional knowledge lives in one person’s head until they retire. The interface guides rather than guesses: asking for specific photos mid-conversation, presenting conditional decision trees, and citing exact manual references.'],
     tech:'RAG over manufacturer service manuals · Multi-turn conversational UI · In-context image analysis · Guided decision trees with conditional branching · Per-equipment knowledge base'},
-  inbox: {t:'Shared inbox agent', c:'live', s:'Deployed', shots:[['img/inbox-agent.svg','Shared inbox agent: folder in, agent in the middle, queue, archives, audit log and flags out',0]],
-    body:['One shared folder is both the intake for vendor paperwork and the accounts-payable queue. Four times a day an agent reviews it: reads every file (text extraction, OCR, and a look at the image when that is what it takes), hashes it so a byte-identical twin is set aside as a duplicate, looks up the purchase order and the bill in the CMMS, and routes it. Invoices stay in the queue named by their PO; receiving paperwork goes to a matching inbox; anything the CMMS shows as already attached and processed goes to the archive; anything unclear is held for a person. Each move is one rename, hash-checked before and after, and written to the ledger immediately.',
-          'The part that earns trust is the audit: every change to the folder, whether the agent made it or a person did, becomes one row in an append-only log (what moved, from where to where, when, and by whom), so \u201cdid that get done\u201d has an answer. Two flags watch the money: a bill about to be paid with only a quote or order confirmation attached, and a closed purchase order whose queued invoice does not match its lines and total. When the file bridge is down the run goes read-only and defers its moves to the next healthy run rather than guessing. It never deletes, never writes to the CMMS, and never touches the folders people manage by hand. Built for a four-site industrial operator; running since September 2026.'],
-    tech:'Text extraction + OCR + vision read \u00b7 CMMS API lookups, read only \u00b7 MD5 dedup \u00b7 one rename per move, verified \u00b7 append-only audit log with actor and time \u00b7 payment-control flags \u00b7 degraded read-only mode with deferred moves \u00b7 daily punch-list workbook'},
-  pulse: {t:'Priority Pulse', c:'oss', s:'Local-first', shots:[['img/priority-pulse-pipeline.svg','Priority Pulse pipeline: sources, packager, triage, Obsidian',0]],
-    body:['Priority Pulse watches a workday the way a maintenance controller wants it watched: what was actually on screen, what the calendar demanded, what email and the CMMS threw in. A packager consolidates the sources into one daily context file; Claude triages it into a ranked read-out of where the time went, what got dropped, and what to protect tomorrow. It started with nine sources; version two trimmed it to the four that mattered.',
-          'Obsidian is the interface, not just the output. The daily note and the triage note land in a vault, and the schedule and \u201ctomorrow\u201d sections you edit there are read back into the next run, so a correction made by hand steers the next day\u2019s triage. A scheduler with a watchdog keeps the tracker alive, and every triage is snapshotted for review. Built for a neurodivergent brain in an interrupt-driven role, and kept entirely on the machine: no cloud, no telemetry.'],
-    tech:'Python \u00b7 Claude API (Haiku for classification, Sonnet for analysis) \u00b7 OAuth 2.0 multi-source ingestion \u00b7 Obsidian vault as the two-way interface \u00b7 scheduler + watchdog \u00b7 local-first, no cloud'},
-  lanes: {t:'Executive Assistant lanes', c:'live', s:'Deployed', shots:[['img/lanes.svg','Lane map: sources in, scheduled n8n lanes, outputs written back to Drive, state feeding the next run',0]],
-    body:['One lane per job, each on its own schedule. Lane 003 is the spine: a daily brief, four times a day, assembled from calendar, tasks, mail, the attachment summaries and a running story ledger, so a thread that started last week still reads as one story. Lane 011 reads every PDF and email attachment that lands in the intake folders, OCRs the scanned ones, writes a one-page summary beside each, and lifts anything that looks like a quote or an invoice into a parts-and-quotes register the brief can cite.',
-          'Around them: a work-order data-quality scanner for the CMMS, a weekly wins digest, an inbox digest that promotes durable lessons into a context vault, and a stack-health lane that confirms every other lane ran and what it cost. Each lane has a written spec, a change-control receipt and a canary; a model gateway routes each step to whichever model fits it. Built for a four-site industrial operator and running since mid-2026.'],
-    tech:'n8n \u00b7 OpenRouter model gateway \u00b7 Google Drive as the state store \u00b7 OCR for scanned PDFs \u00b7 Telegram + Gmail alerts \u00b7 one shared error handler \u00b7 specs, receipts and canaries per lane'},
-  metal: {t:'Scrap Metal ID', c:'live', s:'Deployed', shots:[['img/metal-capture.webp','Capture interface: camera or upload for on-the-spot classification',1],['img/metal-verify.webp','AI prediction with expert verification: correct or reclassify to retrain',1],['img/nyckel-dashboard.webp','ML dashboard: accuracy across material categories',0]],
-    body:['A mobile classification tool that helps yard workers identify scrap metal grades on the spot. Trained on 15,000+ images using Nyckel, achieving 98 to 99% accuracy on broad material categories and 78%+ on subcategories and contamination detection. The model improves continuously because the people using it are the ones training it; expert corrections on the floor feed directly back into the training pipeline.'],
+  khub: {t:'kHub', c:'live', s:'In daily use', shots:[['img/khub.svg','kHub: notes in, scheduled helpers in the middle, briefs, summaries, a board and receipts out, with a person approving before anything is sent or changed',0]],
+    body:['kHub started as a simple annoyance: re-explaining my job to a model every morning. It is now how I work with AI day to day. The core is a folder of plain markdown notes with one rule about which copy is the source of truth. Every session starts by checking that the notes are fresh, loads only the parts the question needs, and says in one line what it loaded.',
+          'Scheduled helpers sit around that core, one job each: a daily brief, a reader that summarizes documents as they arrive, a board that collects the open work from every session, and a health check that confirms the others ran and what they cost. Models change often, so no helper is tied to one; a single table says which model does which job.',
+          'The parts I trust most are the dull ones: a written receipt for every change, a second reviewer that sees only the requirement and the result, spending limits, and a person approving anything before it is sent or written somewhere that matters. Earlier projects were folded in along the way: Priority Pulse, a local-first daily triage tool, and the automation lanes and inbox agent that used to be listed here on their own. The pieces I can give away are on the free page.'],
+    tech:'Plain markdown vault \u00b7 scheduled workflows \u00b7 model-agnostic gateway \u00b7 a receipt for every change \u00b7 independent review \u00b7 spending limits \u00b7 human approval gates',
+    link:['free/','the pieces you can take']},
+  metal: {t:'Scrap Metal ID', c:'parked', s:'Parked', shots:[['img/metal-capture.webp','Capture interface: camera or upload for on-the-spot classification',1],['img/metal-verify.webp','AI prediction with expert verification: correct or reclassify to retrain',1],['img/nyckel-dashboard.webp','ML dashboard: accuracy across material categories',0]],
+    body:['A prototype mobile classification tool built to help yard workers identify scrap metal grades on the spot. Trained on 15,000+ images using Nyckel, reaching 98 to 99% accuracy on broad material categories and 78%+ on subcategories and contamination detection. It was designed to improve with use: expert corrections on the floor feed back into the training pipeline. Parked for now.'],
     tech:'Custom ML image classification (Nyckel) · On-device inference · Continuous learning from expert corrections · Workflow-integrated capture/classify/confirm UX · Ferrous + non-ferrous multi-grade taxonomy'},
   vr: {t:'VRespite', c:'parked', s:'Parked', shots:[['img/vrespite-lockup-480.webp','VRespite logo',2],['img/vr-headset.svg','VR headset, ink and stipple',0]],
     body:['VR applications with two focus areas: rapid-access sensory environments for students experiencing autism-related sensory overloads at school, and custom-built immersive experiences for long-term and palliative care patients. Validated ROI thesis with Peel Region special education teachers and a Toronto District School Board senior manager.','Three-person founding team: prototyping and production (Luke), business development (Sr. Director, Canadian division of a publicly traded company), and operations/legal (M.B.A., Chief of Staff, global IT company).'],
