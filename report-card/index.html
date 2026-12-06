@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Report Card &middot; philomath.is</title>
+<meta name="description" content="Is your AI driving you nuts? Paste one prompt into Claude, ChatGPT or Gemini and get an honest report card on how the two of you work together, with three fixes. Free, no sign-up.">
+<meta property="og:title" content="AI Report Card &middot; philomath.is">
+<meta property="og:description" content="One prompt for Claude, ChatGPT or Gemini. An honest report card and three fixes. Free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://philomath.is/report-card/">
+<meta property="og:image" content="https://philomath.is/img/og.png">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Outfit:wght@300;400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f1eb;--paper-2:#ebe6dc;--paper-3:#e3ddd1;
+  --ink:#2c2825;--ink-2:#5a534c;--ink-3:#6e675f;--ink-4:#8a8279;
+  --terra:#c05e2f;--terra-deep:#9e4a22;--terra-soft:rgba(192,94,47,.12);
+  --rule:#8a7d6f;--rule-2:#b8b0a6;--ok:#3a6142;
+  --display:'Outfit','Helvetica Neue',Arial,sans-serif;
+  --body:'DM Sans','Helvetica Neue',Arial,sans-serif;
+  --mono:'DM Mono','Consolas','Menlo',monospace;
+  --wide:1080px;--gutter:clamp(1.25rem,4vw,2.5rem);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.grid-fine{position:fixed;inset:-24px 0;z-index:0;pointer-events:none;background-image:radial-gradient(circle,rgba(138,125,111,.17) 0 .8px,transparent 1.1px);background-size:24px 24px}
+.paper{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .44 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");background-size:300px 300px}
+a{color:var(--terra-deep);text-decoration:none;border-bottom:1px solid rgba(158,74,34,.35);transition:border-color .2s}
+a:hover{border-bottom-color:currentColor}
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:1rem;top:-3rem;background:var(--ink);color:var(--paper);padding:.5rem .9rem;font-family:var(--mono);font-size:.7rem;z-index:50;border-radius:3px}
+.skip:focus{top:1rem}
+.container{max-width:var(--wide);margin:0 auto;padding:0 var(--gutter)}
+main,header,footer{position:relative;z-index:1}
+.rule{height:3px;background:radial-gradient(circle,var(--rule) 0 1px,transparent 1.3px) 0 50%/9px 3px repeat-x}
+.label{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--terra-deep);display:flex;align-items:center;gap:.7rem;margin-bottom:1.4rem}
+.label::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--terra);flex:none}
+.hnav{position:fixed;top:0;left:0;right:0;z-index:40;height:54px;display:flex;align-items:center;gap:1.4rem;padding:0 var(--gutter);background:rgba(244,241,235,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(138,125,111,.35)}
+.hnav .mark{font-family:var(--display);font-weight:800;font-size:1.25rem;color:var(--ink);border:0;line-height:1}
+.hnav ul{list-style:none;display:flex;gap:1.2rem;margin-left:auto}
+.hnav li a{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);border:0;padding:.35rem 0;position:relative}
+.hnav li a::after{content:'';position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--terra);transition:right .35s var(--ease)}
+.hnav li a.on{color:var(--ink)}.hnav li a.on::after{right:0}
+.hero{padding:clamp(6rem,14vh,8.5rem) 0 2.2rem}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-bottom:1.2rem}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,5.6vw,3.6rem);line-height:.98;letter-spacing:-.045em;text-wrap:balance}
+h1 .dot{color:var(--terra)}
+.lede{max-width:40rem;font-size:1.08rem;color:var(--ink-2);margin-top:1.3rem}
+.meta{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin-top:1.4rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;color:var(--ink-4)}
+section{padding:2.2rem 0}
+h2{font-family:var(--display);font-size:clamp(1.7rem,3.6vw,2.3rem);font-weight:700;letter-spacing:-.03em;line-height:1.12;margin-bottom:1rem;text-wrap:balance}
+p.sub{max-width:42rem;color:var(--ink-2);margin-bottom:1.2rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.4rem}
+.step{padding:1.1rem 1.2rem;background:var(--paper-2);border-radius:6px;border-top:2px solid var(--rule)}
+.step .n{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;color:var(--terra-deep);margin-bottom:.4rem}
+.step .t{font-family:var(--display);font-weight:700;font-size:1.02rem;margin-bottom:.3rem}
+.step .d{font-size:.88rem;color:var(--ink-2);line-height:1.55}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:1.2rem 0 0}
+.tab{font:inherit;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;background:transparent;color:var(--ink-3);border:1px solid var(--rule-2);border-radius:3px;padding:.45rem .8rem;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.howto{border:1px solid var(--rule-2);border-radius:6px;padding:1.1rem 1.25rem;margin-top:.8rem;background:var(--paper)}
+.howto ol{padding-left:1.2rem;display:flex;flex-direction:column;gap:.35rem;font-size:.93rem}
+.howto .why{font-size:.82rem;color:var(--ink-3)}
+.promptbox{background:#1a1816;border-radius:6px;margin-top:1.4rem;position:relative}
+.promptbox .bar{display:flex;justify-content:space-between;align-items:center;padding:.6rem .9rem;border-bottom:1px solid #3a3531}
+.promptbox .bar span{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:#8a8279}
+.promptbox pre{white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:.74rem;line-height:1.65;color:#e2ddd5;padding:1rem 1rem 1.1rem;max-height:22rem;overflow:auto}
+.copy{font:inherit;font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:#e2ddd5;background:transparent;border:1px solid #5a534c;border-radius:3px;padding:.35rem .65rem;cursor:pointer}
+.copy:hover,.copy:focus-visible{border-color:var(--terra);color:#fff}
+.copy.ok{border-color:#3a6142;color:#9fd3a6}
+form{display:grid;gap:1rem;max-width:44rem;margin-top:1.2rem}
+label{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:.35rem}
+input[type=email],select,textarea{width:100%;font:inherit;font-weight:400;color:var(--ink);background:#fbfaf7;border:1px solid var(--rule-2);border-radius:4px;padding:.65rem .75rem}
+textarea{min-height:14rem;font-family:var(--mono);font-size:.78rem;line-height:1.55}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-size:.9rem;color:var(--ink-2)}
+.check input{margin-top:.35rem}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn{justify-self:start;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--paper);background:var(--ink);border:0;border-radius:3px;padding:.75rem 1.1rem;cursor:pointer}
+.btn:hover{background:var(--terra-deep)}
+.btn[disabled]{opacity:.5;cursor:wait}
+.msg{font-size:.95rem;padding:.8rem 1rem;border-radius:4px;display:none}
+.msg.show{display:block}.msg.good{background:rgba(58,97,66,.1);color:var(--ok)}.msg.bad{background:var(--terra-soft);color:var(--terra-deep)}
+.closed{border:1px dashed var(--rule-2);border-radius:6px;padding:1rem 1.2rem;color:var(--ink-2);max-width:44rem}
+.privacy{max-width:44rem;display:flex;flex-direction:column;gap:.7rem;font-size:.94rem;color:var(--ink-2)}
+.privacy b{color:var(--ink);font-weight:500}
+footer{padding:2rem 0 2.6rem}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.4rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;color:var(--ink-3)}
+.foot b{font-family:var(--display);font-weight:700;font-size:.9rem;color:var(--ink);letter-spacing:0}
+.foot a{color:var(--ink-3);border:0}
+@media(max-width:760px){.steps{grid-template-columns:1fr}.hnav{gap:1rem}.hnav ul{gap:.6rem;overflow-x:auto;scrollbar-width:none;white-space:nowrap;min-width:0}.hnav li a{font-size:.58rem;letter-spacing:.1em}.foot{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
+</style>
+</head>
+<!-- Service switch: set data-open="true" and the Turnstile site key once the Worker at api.philomath.is is live (RUNBOOK step 9). -->
+<body data-api="https://api.philomath.is" data-open="false" data-sitekey="REPLACE_WITH_TURNSTILE_SITE_KEY">
+
+<div class="grid-fine" aria-hidden="true"></div>
+<div class="paper" aria-hidden="true"></div>
+<a class="skip" href="#get">Skip to content</a>
+
+<nav class="hnav" aria-label="Sections">
+  <a class="mark" href="../" aria-label="philomath.is home">&phi;</a>
+  <ul>
+    <li><a href="../#workshop">House</a></li>
+    <li><a href="../#about">About</a></li>
+    <li><a href="../#sketchbook">Sketchbook</a></li>
+    <li><a href="../#projects">Projects</a></li>
+    <li><a href="../notes/">Notes</a></li>
+    <li><a href="../free/" class="on" aria-current="page">Free</a></li>
+    <li><a href="../#connect">Connect</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <p class="eyebrow">share the crayons &middot; for Claude, ChatGPT and Gemini</p>
+    <h1>Is your AI driving you nuts<span class="dot">?</span></h1>
+    <p class="lede">Paste one message into the AI app you already use. It writes an honest report card on how the two of you work together: where you get stuck, what it keeps guessing about, and the three changes that would help most. It asks you nothing and changes nothing.</p>
+    <div class="meta"><span>free</span><span>no sign-up to read your report</span><span>about 3 minutes</span><span>adults only: some memory features are 18+</span></div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="container">
+      <div class="rule" style="margin-bottom:2rem"></div>
+      <div class="label">How it works</div>
+      <div class="steps">
+        <div class="step"><div class="n">01</div><div class="t">Run the prompt</div><div class="d">Copy the prompt below into a new chat in your AI app. It looks back at how you two work and writes a report card.</div></div>
+        <div class="step"><div class="n">02</div><div class="t">Read it and try a fix</div><div class="d">The report ends with three fixes. Most take under ten minutes. Start with the first one.</div></div>
+        <div class="step"><div class="n">03</div><div class="t">Want a second opinion?</div><div class="d">Paste the report below and get a free, deeper review by email, written by AI models from the same company as your app and checked by another.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="get">
+    <div class="container">
+      <div class="rule" style="margin-bottom:2rem"></div>
+      <div class="label">Step 1: get your report card</div>
+      <h2>Pick your app, then copy the prompt</h2>
+      <div class="tabs" role="tablist" aria-label="Your AI app">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="how-claude" id="tab-claude" data-app="claude">Claude</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="how-chatgpt" id="tab-chatgpt" data-app="chatgpt" tabindex="-1">ChatGPT</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="how-gemini" id="tab-gemini" data-app="gemini" tabindex="-1">Gemini</button>
+      </div>
+      <div class="howto" role="tabpanel" id="how-claude" aria-labelledby="tab-claude">
+        <ol>
+          <li>Start a normal new chat, not inside a project.</li>
+          <li>For the best report, turn on Settings, "Search and reference chats".</li>
+          <li>Paste the prompt, send it, then click the copy button on the grey box it makes.</li>
+        </ol>
+        <p class="why">Why a normal chat: from a normal chat Claude can only look back at chats outside projects.</p>
+      </div>
+      <div class="howto" role="tabpanel" id="how-chatgpt" aria-labelledby="tab-chatgpt" hidden>
+        <ol>
+          <li>Start a normal new chat. Not a Temporary Chat: those don't use memory.</li>
+          <li>For the best report, turn on Settings, Personalization, Memory, "Reference chat history".</li>
+          <li>Paste the prompt, send it, then click the copy button on the grey box it makes.</li>
+        </ol>
+      </div>
+      <div class="howto" role="tabpanel" id="how-gemini" aria-labelledby="tab-gemini" hidden>
+        <ol>
+          <li>Start a normal chat, not inside a Gem: memory of past chats doesn't work in Gems.</li>
+          <li>For the best report, turn on memory of past chats in Settings, Personal context (Google is renaming this area; it may say Personal Intelligence or Memory).</li>
+          <li>Paste the prompt, send it, then click the copy button on the grey box it makes.</li>
+        </ol>
+      </div>
+      <div class="promptbox">
+        <div class="bar"><span>The prompt</span><button class="copy" type="button" id="copyPrompt">Copy</button></div>
+        <pre id="prompt">Please give me an honest report card on how you and I work together. I want to use you better and get frustrated less.
+
+Rules for this:
+- Don't ask me any questions. Work from what you can see: our past chats (if you can look back at them), anything you remember about me, my settings and instructions, and this chat. If you can't see something, say so in one line and keep going.
+- Don't change anything. Don't create, edit or delete any projects, files, memories or settings while doing this.
+- Keep my private stuff out. No names of other people, no addresses, phone numbers, account numbers, money amounts, health details, or details of personal situations. Describe what I was doing in general terms only, like "filling out an online form" or "writing a hard email".
+- Be honest, not polite. Include the times I got frustrated or rude. Don't soften it and don't judge me.
+- Use plain words. If you need a technical term, explain it in brackets.
+
+Put the whole report inside ONE code block so I can copy it with one click. The first line must be exactly:
+AI REPORT CARD v1
+Then today's date, then these headings:
+
+1. MY SETUP
+- Which AI app this is, and which version or plan, if you can tell. Phone, computer or both.
+- Memory: is it on? Can you look back at past chats? What topics do you have saved about me (topics only)?
+- Do I have custom instructions or preferences set? Summarize them.
+- Projects, Gems, custom GPTs or anything similar: which exist, which I made and which you made or suggested, and whether I actually use them.
+- Connected apps (email, calendar, files and so on), and anything you tried to use but couldn't.
+
+2. WHAT I USE YOU FOR
+My top 5 kinds of tasks, roughly how often, and which went well or badly.
+
+3. HOW I TALK TO YOU
+My usual style: how long my messages are, how much background I give, whether I say what the finished result should look like, and how I react when you get it wrong. Give 2 or 3 short made-up examples that show my pattern (not real quotes).
+
+4. WHERE I GET FRUSTRATED
+Up to 6 patterns, worst first. For each: what you did, what I did next, and what was really going wrong underneath (you were missing information, I didn't know a feature existed, you asked too many questions, you did something I didn't ask for, a safety rule you had to follow, or something else).
+
+5. WHAT YOU NEEDED FROM ME BUT DIDN'T GET
+The information you most often had to guess at or ask me for.
+
+6. WORDS AND FEATURES I DON'T KNOW YET
+Terms or features in this app that would help me and that I don't seem to know. One plain line each.
+
+7. YOUR TOP 3 FIXES
+The three changes that would cut my frustration the most. For each: what to change, exactly where (a setting, instruction text I could paste in, or a habit), and why. Only name settings you are sure exist in this app.
+
+8. HOW SURE YOU ARE
+One line: how many past chats you could actually look at, and what you couldn't see.</pre>
+      </div>
+      <p class="sub" style="margin-top:1rem">Before you share the report with anyone, skim it and delete anything you'd rather keep to yourself. The prompt is also on <a href="https://github.com/lukemccarter-ux/share-the-crayons/blob/main/start-here/report-card.md">GitHub</a>.</p>
+    </div>
+  </section>
+
+  <section id="review">
+    <div class="container">
+      <div class="rule" style="margin-bottom:2rem"></div>
+      <div class="label">Step 2 (optional): a free second opinion by email</div>
+      <h2>Get a deeper review, written for your app</h2>
+      <p class="sub">Paste your report card and we'll email you a review: what's really going on, three fixes with text you can paste, your next step, and three prompts to keep going. It usually arrives within ten minutes. You'll get a confirmation email first.</p>
+      <div class="closed" id="closedNote">Email reviews open soon. For now, your report card is yours to use: start with its first fix.</div>
+      <form id="rcForm" hidden novalidate>
+        <div><label for="rcEmail">Your email</label><input id="rcEmail" type="email" autocomplete="email" required maxlength="254"></div>
+        <div><label for="rcApp">The app you used</label>
+          <select id="rcApp" required><option value="claude">Claude</option><option value="chatgpt">ChatGPT</option><option value="gemini">Gemini</option></select></div>
+        <div><label for="rcReport">Your report card (the whole grey box)</label><textarea id="rcReport" required maxlength="20000" placeholder="AI REPORT CARD v1 ..."></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="rcWebsite">Leave this empty</label><input id="rcWebsite" type="text" tabindex="-1" autocomplete="off"></div>
+        <label class="check" style="text-transform:none;letter-spacing:0;font-family:var(--body);font-size:.9rem"><input id="rcConsent" type="checkbox" required> <span>I've read <a href="#privacy">what happens to my report</a> and I'm 18 or over.</span></label>
+        <div id="rcTurnstile"></div>
+        <button class="btn" id="rcSend" type="submit">Send my report card</button>
+        <div class="msg" id="rcMsg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="container">
+      <div class="rule" style="margin-bottom:2rem"></div>
+      <div class="label">What happens to your report</div>
+      <h2>Plainly</h2>
+      <div class="privacy">
+        <p><b>Running the prompt</b> happens entirely inside your own AI app. Nothing comes to this site unless you paste it into the form.</p>
+        <p><b>If you send it for review,</b> we collect two things: your email address and the report. Before anything else happens, phone numbers, email addresses, web links, postal codes and long numbers are removed from the report automatically.</p>
+        <p><b>Where it goes:</b> the report is held for up to 24 hours until you click the confirmation link, then sent to two AI models through OpenRouter: one from the company that makes your app writes the review, and one from a different company checks it. We ask for settings where the model company keeps nothing. Our own systems are set not to save it.</p>
+        <p><b>What is kept:</b> nothing from your report. Your email address is deleted as soon as the review is sent (or after an hour if something goes wrong), apart from a scrambled code that limits sends per day and expires in two days.</p>
+        <p><b>Who reads it:</b> no person. The service is set up so that Luke, who built it, never sees reports or reviews. If you reply to the review email, your reply reaches him, and only if you choose to write.</p>
+        <p><b>What it is not:</b> professional, legal, medical or financial advice. It is a free, best-effort review of how you use an AI app. Please don't paste anything you wouldn't want an AI model to read.</p>
+        <p>Questions: <a href="mailto:luke@philomath.is">luke@philomath.is</a>. Last updated 2026-12-06.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container foot"><b>&phi; philomath.is</b><span><a href="../free/">More free tools</a> &middot; <a href="https://github.com/lukemccarter-ux/share-the-crayons">source on GitHub</a> &middot; MIT</span></div>
+</footer>
+
+<script>
+(function(){
+  var body=document.body, api=body.getAttribute('data-api'), open=body.getAttribute('data-open')==='true', sitekey=body.getAttribute('data-sitekey');
+  // Tabs: the chosen app also preselects the form.
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  function pick(t){ tabs.forEach(function(x){ var on=x===t; x.setAttribute('aria-selected',on?'true':'false'); x.tabIndex=on?0:-1; document.getElementById(x.getAttribute('aria-controls')).hidden=!on; });
+    var sel=document.getElementById('rcApp'); if(sel){ sel.value=t.getAttribute('data-app'); } }
+  tabs.forEach(function(t,i){ t.addEventListener('click',function(){pick(t)}); t.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length]; pick(n); n.focus(); } }); });
+  // Copy button.
+  var cp=document.getElementById('copyPrompt');
+  cp.addEventListener('click',function(){
+    var txt=document.getElementById('prompt').textContent;
+    var done=function(){cp.textContent='Copied';cp.classList.add('ok');setTimeout(function(){cp.textContent='Copy';cp.classList.remove('ok')},1800)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback(txt);done()})}else{fallback(txt);done()}
+  });
+  function fallback(t){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta)}
+  if(!open||!sitekey||sitekey.indexOf('REPLACE')===0){ return; }
+  // Service open: show the form and load the bot check.
+  document.getElementById('closedNote').hidden=true;
+  var form=document.getElementById('rcForm'); form.hidden=false;
+  var token='', msg=document.getElementById('rcMsg'), send=document.getElementById('rcSend');
+  window.rcTurnstileReady=function(){ window.turnstile.render('#rcTurnstile',{sitekey:sitekey,callback:function(t){token=t},'expired-callback':function(){token=''}}); };
+  var s=document.createElement('script'); s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=rcTurnstileReady&render=explicit'; s.async=true; s.defer=true; document.head.appendChild(s);
+  function say(text,good){ msg.textContent=text; msg.className='msg show '+(good?'good':'bad'); }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=document.getElementById('rcEmail').value.trim(), report=document.getElementById('rcReport').value;
+    if(!email||email.indexOf('@')<1){ return say('Please check your email address.',false); }
+    if(report.indexOf('AI REPORT CARD v1')===-1){ return say('That does not look like a report card. Its first line should read "AI REPORT CARD v1".',false); }
+    if(!document.getElementById('rcConsent').checked){ return say('Please tick the box first.',false); }
+    if(!token){ return say('Please wait for the bot check to finish, then try again.',false); }
+    send.disabled=true; say('Sending...',true);
+    fetch(api+'/report-card/submit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email,app:document.getElementById('rcApp').value,report:report,consent:true,turnstile:token,website:document.getElementById('rcWebsite').value})})
+      .then(function(r){return r.json().catch(function(){return {ok:false,message:'Something went wrong. Please try again later.'}})})
+      .then(function(j){ say(j.message||(j.ok?'Check your email.':'Something went wrong.'),!!j.ok); if(j.ok){ form.reset(); } })
+      .catch(function(){ say('Could not reach the review service. Please try again later.',false); })
+      .then(function(){ send.disabled=false; token=''; if(window.turnstile){ window.turnstile.reset('#rcTurnstile'); } });
+  });
+})();
+</script>
+</body>
+</html>

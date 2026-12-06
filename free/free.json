@@ -1,8 +1,37 @@
 {
-  "updated": "2026-10-07",
+  "updated": "2026-12-06",
   "repo": "https://github.com/lukemccarter-ux/share-the-crayons",
-  "intro": "Practical Claude skills, given away. Built by a maintenance controller who got tired of re-explaining his job to a model every morning. Everything here is MIT licensed, free, and does not ask for your email.",
+  "intro": "Practical AI help, given away. Mostly for Claude, and the AI Report Card works with ChatGPT and Gemini too. Built by a maintenance controller who got tired of re-explaining his job to a model every morning. Everything here is MIT licensed, free, and does not ask for your email.",
   "items": [
+    {
+      "id": "report-card",
+      "state": "live",
+      "kind": "Paste-in prompt, no install",
+      "title": "AI Report Card",
+      "for": "Anyone whose AI app is driving them nuts: Claude, ChatGPT or Gemini, no technical knowledge needed.",
+      "what": "One prompt. Paste it into a new chat in the app you already use and it writes an honest report card on how the two of you work together: your setup, what you use it for, how you talk to it, where you get frustrated and why, what it keeps having to guess, and the three changes that would help most. It asks you nothing and changes nothing. Optional: send the report for a free, deeper review by email.",
+      "get": [
+        "Where you get stuck, worst first, and what is really going wrong underneath",
+        "Three fixes with exactly where to make them",
+        "The words and features in your app you don't know yet",
+        "A free second opinion by email, written for your app (when the service is open)"
+      ],
+      "take": {
+        "type": "link",
+        "note": "Open the page, pick your app, copy the prompt, paste it into a new chat, and send. About three minutes.",
+        "url": "https://philomath.is/report-card/"
+      },
+      "links": [
+        {
+          "label": "Open the AI Report Card page",
+          "url": "https://philomath.is/report-card/"
+        },
+        {
+          "label": "Read report-card.md",
+          "url": "https://github.com/lukemccarter-ux/share-the-crayons/blob/main/start-here/report-card.md"
+        }
+      ]
+    },
     {
       "id": "context-vault",
       "state": "live",
