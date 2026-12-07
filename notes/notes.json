@@ -1,8 +1,41 @@
 {
   "title": "Field notes",
   "intro": "Once a week I go through the newsletters I follow on agents, automation and AI tooling and keep the parts a maintenance or operations person could actually use: a sentence or two on the week, then the takeaways, each linked to where it came from.",
-  "updated": "2026-11-29",
+  "updated": "2026-12-07",
   "entries": [
+    {
+      "id": "2026-12-07",
+      "week_of": "2026-12-01",
+      "state": "live",
+      "lede": "This week’s common thread: keep the checks outside the thing being checked. Limits, reviews and lessons hold up best when they live in a separate system that the agent doing the work cannot edit, skip or argue its way past.",
+      "points": [
+        {
+          "t": "Let the agent prepare the request, and have a separate rules check decide. Caps, record matching and exception approvals should sit in a system the agent has no rights to change. This week, confirm that no agent account can edit its own limits or switch off its own monitoring.",
+          "via": "Nate’s Newsletter",
+          "url": "https://natesnewsletter.substack.com/p/future-of-ai-and-humanity"
+        },
+        {
+          "t": "Run a blast radius check on each automation account: if its login were stolen, what could it read, change or delete? Look hard at two traps: one account that can erase every backup copy, and several sites that all rely on the same vendor’s remote access.",
+          "via": "Nate’s Newsletter",
+          "url": "https://natesnewsletter.substack.com/p/future-of-ai-and-humanity"
+        },
+        {
+          "t": "When you correct an AI draft, do not stop at the fix. Write the correction into the guidelines the tool reads before it starts, and add an automated check that flags the same mistake. That way a mistake gets corrected once, not on every new request.",
+          "via": "Design with AI",
+          "url": "https://designwithai.substack.com/p/the-design-os-for-early-stage-startups"
+        },
+        {
+          "t": "Organize agent work around each piece of work, not around a fixed roster of agents by department. Give every job its own folder and one page showing status, the next check date and a dated decision log, so a task that spans two areas is never split between them.",
+          "via": "Claude Code for Non-Coders",
+          "url": "https://claudecodefornoncoders.substack.com/p/your-personal-ai-will-outgrow-your"
+        },
+        {
+          "t": "Build failure handling into any workflow that calls a model: retry with a growing wait when the service is busy, reject output that does not match a strict schema, and log cost and response time for every run so a quiet failure shows up in the numbers.",
+          "via": "The Headless Brief",
+          "url": "https://www.headlesshiro.com/rest-assured-your-elliptic-curve-keys-will-survive-quantum-decrypts-past-2030/"
+        }
+      ]
+    },
     {
       "id": "2026-11-29",
       "week_of": "2026-11-23",
