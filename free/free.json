@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-06",
   "repo": "https://github.com/lukemccarter-ux/share-the-crayons",
-  "intro": "Practical AI help, given away. Mostly for Claude, and the AI Report Card works with ChatGPT and Gemini too. Built by a maintenance controller who got tired of re-explaining his job to a model every morning. Everything here is MIT licensed, free, and does not ask for your email.",
+  "intro": "Please help yourself to some tools created to help my friends with their AI setups!",
   "items": [
     {
       "id": "report-card",
@@ -9,7 +9,7 @@
       "kind": "Paste-in prompt, no install",
       "title": "AI Report Card",
       "for": "Anyone whose AI app is driving them nuts: Claude, ChatGPT or Gemini, no technical knowledge needed.",
-      "what": "One prompt. Paste it into a new chat in the app you already use and it writes an honest report card on how the two of you work together: your setup, what you use it for, how you talk to it, where you get frustrated and why, what it keeps having to guess, and the three changes that would help most. It asks you nothing and changes nothing. Optional: send the report for a free, deeper review by email.",
+      "what": "One prompt. Paste it into a new chat in the app you already use and it writes an honest report card on how the two of you work together: your setup, what you use it for, how you talk to it, where you get frustrated and why, what it keeps having to guess, and the three changes that would help most, including any chore it could run for you on a schedule. It asks you nothing and changes nothing. Optional: send the report for a free, deeper review by email.",
       "get": [
         "Where you get stuck, worst first, and what is really going wrong underneath",
         "Three fixes with exactly where to make them",
@@ -42,6 +42,7 @@
       "get": [
         "context-vault-starter: a seven-question interview, about twenty minutes",
         "context-vault-boot: freshness check and minimum load, every session",
+        "An optional 90-day review reminder for your calendar",
         "Four templates: _precedence.md, how-i-work.md, who-i-am.md, index.md",
         "Plain markdown throughout; readable without installing anything"
       ],
@@ -74,12 +75,12 @@
       "kind": "Paste-in prompt, no install",
       "title": "Setup Coach",
       "for": "People who use the Claude app on the web, desktop or phone, and would not call themselves technical.",
-      "what": "One prompt. Paste it into a new chat and it interviews you one question at a time, then helps you set up three layers: always-on rules in Claude's settings, one hub for your notes (a Google Drive folder, a Notion page, or a Claude project), and a three-line door sign on each project pointing back to the hub. About an hour, in two parts, and you can stop and pick it up later. Nothing is saved without you seeing it first.",
+      "what": "One prompt. Paste it into a new chat and it interviews you one question at a time, then helps you set up three layers: always-on rules in Claude's settings, one hub for your notes (a Google Drive folder, a Notion page, or a Claude project), and a three-line door sign on each project pointing back to the hub. About an hour, in two parts, and you can stop and pick it up later. Anything meant to repeat, it offers to put on a schedule for you. Nothing is saved without you seeing it first.",
       "get": [
         "A settings text that carries how you want to be worked with into every chat",
         "A hub with Who I am, How I work, and an Inbox for things worth keeping",
         "A door sign for each project, three lines long",
-        "A weekly habit: say \"sort my inbox\" and approve what goes where"
+        "A weekly inbox sort that comes to you: a scheduled task on paid plans with a Google Drive or Notion hub, a reminder otherwise"
       ],
       "take": {
         "type": "copy",
@@ -99,9 +100,10 @@
       "kind": "Paste-in prompt, no install",
       "title": "Check-up",
       "for": "Anyone who ran Setup Coach a few weeks ago.",
-      "what": "Paste it into a new chat inside one of your everyday projects. It tests that the three layers still work, fixes what does not, one step at a time, and only when everything passes offers exactly one next step: first the weekly habit, then a first Skill for something you ask Claude to do the same way every week, then one more connection if you need it. It keeps a short log in your hub so the next check-up knows where you are.",
+      "what": "Paste it into a new chat inside one of your everyday projects. It tests that the three layers still work, fixes what does not, one step at a time, and only when everything passes offers exactly one next step: first a weekly inbox sort that comes to you, as a scheduled task where your plan and hub allow, then a first Skill for something you ask Claude to do the same way every week, then one more connection if you need it. It keeps a short log in your hub so the next check-up knows where you are.",
       "get": [
         "A pass or fix for each of the three layers",
+        "A check that your weekly sort is still running",
         "One next step, never a list",
         "A check-up log in your hub"
       ],
