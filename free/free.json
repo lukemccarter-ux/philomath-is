@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "repo": "https://github.com/lukemccarter-ux/share-the-crayons",
-  "intro": "Please help yourself to some tools created to help my friends with their AI setups!",
+  "intro": "Practical help with your AI tools: mostly Claude-focused, but the AI Report Card works with ChatGPT and Gemini as well. Built to get the most out of these new super-tools by building libraries and instruction sets to ensure high accuracy and efficient token usage. Everything here is MIT licensed, free, and does not ask for your email.",
   "items": [
     {
       "id": "report-card",
