@@ -1,8 +1,41 @@
 {
   "title": "Field notes",
   "intro": "Once a week I go through the newsletters I follow on agents, automation and AI tooling and keep the parts a maintenance or operations person could actually use: a sentence or two on the week, then the takeaways, each linked to where it came from.",
-  "updated": "2026-12-07",
+  "updated": "2026-12-14",
   "entries": [
+    {
+      "id": "2026-12-14",
+      "week_of": "2026-12-08",
+      "state": "live",
+      "lede": "This week’s sources agree on where to put controls on AI agents: at the point where an agent acts and at the finished result, not at every step in between. Tight permissions and one clear finish line beat constant supervision.",
+      "points": [
+        {
+          "t": "Split what an agent can do by risk. Give it a key that can only create drafts, keep send and write actions behind a human approval, and log the input, the draft and who approved it.",
+          "via": "The Headless Brief",
+          "url": "https://www.headlesshiro.com/nano-banana-3-unstacking-raw-image-layers-is-unfortunately-quite-impressive/"
+        },
+        {
+          "t": "Read through your agent prompts and rule files for step-by-step checking instructions. Replace them with one success test at the end and a token budget. Per The Headless Brief, guidance it attributes to Anthropic says per-step checks add 23 to 89 per cent to cost with no accuracy gain.",
+          "via": "The Headless Brief",
+          "url": "https://www.headlesshiro.com/having-lean-4-mathematically-prove-my-code-is-flawless-feels-deeply-disrespectful/"
+        },
+        {
+          "t": "Harden the build pipeline against a compromised automation account: commit dependency lockfiles so nothing unverified gets pulled in, set bot workflows to read-only permissions by default, and rotate any key or deploy token that a build log could have exposed.",
+          "via": "The Headless Brief",
+          "url": "https://www.headlesshiro.com/please-stop-letting-claude-mcp-servers-rebuild-gohighlevel-landing-pages-unprompted/"
+        },
+        {
+          "t": "Before counting hours saved by AI, look at the next queue downstream. If one step now produces work faster but reviews or approvals have not sped up, the backlog just moves. Measure the gain where the work is finished, not where it starts.",
+          "via": "Nate’s Newsletter",
+          "url": "https://natesnewsletter.substack.com/p/future-of-ai-predictions"
+        },
+        {
+          "t": "Try a new agent tool on low-stakes work first, where no deadline or customer depends on it. For long runs, set two short check-ins a day instead of watching, and expect several rounds of plain feedback before the output is worth keeping.",
+          "via": "Design with AI",
+          "url": "https://designwithai.substack.com/p/how-an-ai-tool-co-founder-builds-with-ai-agents"
+        }
+      ]
+    },
     {
       "id": "2026-12-07",
       "week_of": "2026-12-01",
