@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 838" role="img" aria-label="Illustration of the Mission Control board: counts and tabs across the top, one open card with its recommended next action, a snooze note, a question and the reply that came back with a linked document, buttons to save, mark done, snooze, and add instructions, a doc, a message or a prompt, and two collapsed cards. Sample cards, not real data">
+<rect width="1000" height="838" fill="#1c2028"/>
+<text x="28" y="36" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="15" font-weight="700" fill="#7fb4e6">&gt;</text>
+<text x="48" y="36" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="15" font-weight="700" fill="#e3e6ec" letter-spacing="2.4">MISSION CONTROL</text>
+<text x="262" y="36" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="400" fill="#8d96a8">board as of Mon 06:50</text>
+<text x="438" y="36" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="400" fill="#8d96a8">next pickup</text>
+<text x="524" y="36" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="600" fill="#e9c35c">today 14:25</text>
+<text x="916.8" y="64" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="400" fill="#7fb4e6">answered</text>
+<line x1="902.9" x2="972.0" y1="69" y2="69" stroke="#6b7386" stroke-dasharray="1 2"/>
+<text x="902.9" y="64" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="700" fill="#e3e6ec">5</text>
+<text x="811.0" y="64" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="400" fill="#8d96a8">+ 3 snoozed</text>
+<text x="726.0" y="64" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="400" fill="#8d96a8">= 52 open,</text>
+<text x="675.5" y="64" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="400" fill="#e9c35c">Stuck</text>
+<line x1="661.6" x2="710.0" y1="69" y2="69" stroke="#6b7386" stroke-dasharray="1 2"/>
+<text x="661.6" y="64" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="700" fill="#e3e6ec">2</text>
+<text x="604.2" y="64" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="400" fill="#e9c35c">Parked</text>
+<line x1="590.3" x2="645.6" y1="69" y2="69" stroke="#6b7386" stroke-dasharray="1 2"/>
+<text x="590.3000000000001" y="64" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="700" fill="#e3e6ec">4</text>
+<text x="484.6000000000001" y="64" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="400" fill="#7fb4e6">Claude's move</text>
+<line x1="470.7" x2="574.3" y1="69" y2="69" stroke="#6b7386" stroke-dasharray="1 2"/>
+<text x="470.7000000000001" y="64" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="700" fill="#e3e6ec">9</text>
+<text x="371.9000000000001" y="64" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="400" fill="#7fb4e6">Your backlog</text>
+<line x1="351.1" x2="454.7" y1="69" y2="69" stroke="#6b7386" stroke-dasharray="1 2"/>
+<text x="351.1000000000001" y="64" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="700" fill="#e3e6ec">31</text>
+<text x="273.0000000000001" y="64" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="400" fill="#e2666e">Your move</text>
+<line x1="259.1" x2="335.1" y1="69" y2="69" stroke="#6b7386" stroke-dasharray="1 2"/>
+<text x="259.10000000000014" y="64" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="700" fill="#e3e6ec">6</text>
+<text x="28" y="90" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="400" fill="#8d96a8">board age</text>
+<text x="100" y="90" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="700" fill="#e3e6ec">4 h</text>
+<text x="138" y="90" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="400" fill="#8d96a8">handoffs not yet read</text>
+<text x="296" y="90" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="700" fill="#e9c35c">2</text>
+<text x="320" y="90" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="400" fill="#8d96a8">system</text>
+<text x="370" y="90" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="600" fill="#a5d48d">all green</text>
+<text x="28" y="132" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="400" fill="#e3e6ec" letter-spacing="1.6">TODAY</text>
+<text x="74.5" y="132" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="700" fill="#e3e6ec">6</text>
+<line x1="20" x2="89.4" y1="146" y2="146" stroke="#7fb4e6" stroke-width="2"/>
+<text x="107.4" y="132" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="400" fill="#8d96a8" letter-spacing="1.6">CALENDAR</text>
+<text x="205.4" y="132" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="400" fill="#8d96a8" letter-spacing="1.6">WORK</text>
+<text x="243.4" y="132" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="700" fill="#e3e6ec">24</text>
+<text x="283.2" y="132" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="400" fill="#8d96a8" letter-spacing="1.6">PERSONAL</text>
+<text x="355.2" y="132" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="700" fill="#e3e6ec">11</text>
+<text x="395.0" y="132" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="400" fill="#8d96a8" letter-spacing="1.6">PROJECTS</text>
+<text x="467.0" y="132" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="700" fill="#e3e6ec">9</text>
+<text x="499.9" y="132" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="400" fill="#8d96a8" letter-spacing="1.6">SNOOZED</text>
+<text x="563.4" y="132" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="700" fill="#e3e6ec">3</text>
+<text x="596.3" y="132" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="400" fill="#8d96a8" letter-spacing="1.6">DONE</text>
+<text x="634.3" y="132" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="700" fill="#e3e6ec">148</text>
+<text x="681.0" y="132" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="400" fill="#8d96a8" letter-spacing="1.6">DECISIONS</text>
+<text x="787.5" y="132" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11.5" font-weight="400" fill="#8d96a8" letter-spacing="1.6">SYSTEM</text>
+<line x1="28" x2="972" y1="147" y2="147" stroke="#39404d"/>
+<rect x="590" y="158" width="262" height="28" rx="2" fill="#232833" stroke="#39404d"/>
+<text x="602" y="176" font-family="'Public Sans','Helvetica Neue',Arial,sans-serif" font-size="11" font-weight="400" fill="#6b7386">search every card, note and decision</text>
+<rect x="860" y="158" width="63.5" height="28" rx="2" fill="none" stroke="#39404d"/>
+<text x="873" y="175.8" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="10.5" font-weight="600" fill="#8d96a8" letter-spacing="1.2">CLEAR</text>
+<rect x="28" y="158" width="101.0" height="28" rx="2" fill="none" stroke="#39404d"/>
+<text x="41" y="175.8" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="10.5" font-weight="600" fill="#8d96a8" letter-spacing="1.2">EXPAND ALL</text>
+<rect x="137.0" y="158" width="116.0" height="28" rx="2" fill="none" stroke="#39404d"/>
+<text x="150.0" y="175.8" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="10.5" font-weight="600" fill="#8d96a8" letter-spacing="1.2">MINIMIZE ALL</text>
+<rect x="841.0" y="196" width="131.0" height="28" rx="2" fill="none" stroke="#e9c35c"/>
+<text x="854.0" y="213.8" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="10.5" font-weight="600" fill="#e9c35c" letter-spacing="1.2">RUN PICKUP NOW</text>
+<rect x="732.0" y="196" width="101.0" height="28" rx="2" fill="none" stroke="#a5d48d"/>
+<text x="745.0" y="213.8" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="10.5" font-weight="600" fill="#a5d48d" letter-spacing="1.2">+ ADD CARD</text>
+<rect x="28" y="198" width="688.0" height="24" rx="2" fill="#2a2620" stroke="#6b5a2e"/>
+<text x="40" y="214" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="10.5" font-weight="700" fill="#e9c35c" letter-spacing="1.4">CHECK</text>
+<text x="96" y="214" font-family="'Public Sans','Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="400" fill="#cfc7b2">2 handoff notes will be read at the next pickup</text>
+<text x="28" y="254" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11" font-weight="600" fill="#8d96a8" letter-spacing="2">YOUR MOVE</text>
+<text x="118" y="254" font-family="'Public Sans','Helvetica Neue',Arial,sans-serif" font-size="11" font-weight="400" fill="#6b7386">3 of 6 cards: urgent, due within a week, back from snooze, or an answer is waiting</text>
+<line x1="28" x2="972" y1="264" y2="264" stroke="#39404d"/>
+<rect x="28" y="274" width="944" height="452" fill="#232833" stroke="#39404d"/>
+<rect x="28" y="274" width="3" height="452" fill="#e2666e"/>
+<rect x="46" y="288" width="12" height="12" fill="#e2666e" stroke="#e2666e" opacity="0.75"/>
+<rect x="63" y="288" width="12" height="12" fill="none" stroke="#6b7386" opacity="1"/>
+<rect x="80" y="288" width="12" height="12" fill="none" stroke="#6b7386" opacity="1"/>
+<rect x="97" y="288" width="12" height="12" fill="none" stroke="#6b7386" opacity="1"/>
+<rect x="46" y="312" width="58.0" height="18" rx="2" fill="none" stroke="#e2666e"/>
+<text x="54" y="324.5" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="10" font-weight="600" fill="#e2666e" letter-spacing="1">URGENT</text>
+<rect x="46" y="338" width="67.1" height="18" rx="2" fill="#1b1f27" stroke="#39404d"/>
+<text x="54" y="350.5" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="10.5" font-weight="600" fill="#e3e6ec" letter-spacing="1">MC-0412</text>
+<text x="46" y="374" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="10.5" font-weight="400" fill="#6b7386">created Dec 11</text>
+<rect x="46" y="386" width="128.0" height="18" rx="2" fill="none" stroke="#e9c35c"/>
+<text x="54" y="398.5" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="10" font-weight="600" fill="#e9c35c" letter-spacing="1">BACK FROM SNOOZE</text>
+<rect x="938" y="286" width="18" height="18" fill="none" stroke="#39404d"/>
+<text x="947" y="299" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="12" font-weight="400" fill="#8d96a8" text-anchor="middle">-</text>
+<text x="206" y="301" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="10.5" font-weight="600" fill="#6b7386" letter-spacing="1.6">HOUSEHOLD</text>
+<text x="302" y="302" font-family="'Public Sans','Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="700" fill="#e3e6ec">Renew the car insurance before it lapses</text>
+<text x="206" y="324" font-family="'Public Sans','Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="400" fill="#8d96a8">Two quotes came in by email on Dec 10. The current policy ends Friday.</text>
+<rect x="206" y="338" width="2" height="44" fill="#7fb4e6"/>
+<rect x="208" y="338" width="736" height="44" fill="#1f242d"/>
+<text x="220" y="354" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="9.5" font-weight="600" fill="#8d96a8" letter-spacing="1.5">RECOMMENDED NEXT ACTION</text>
+<text x="220" y="373" font-family="'Public Sans','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="400" fill="#e3e6ec">Pick one of the two quotes in the comparison doc, then press Done.</text>
+<rect x="206" y="392" width="112.4" height="22" rx="2" fill="none" stroke="#39404d"/>
+<text x="216" y="408.5" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11" font-weight="600" fill="#7fb4e6">Source handoff</text>
+<text x="206" y="434" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11" font-weight="400" fill="#7fb4e6">You</text>
+<text x="244" y="434" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11" font-weight="600" fill="#e2666e">due Fri (in 2 days)</text>
+<text x="386" y="434" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11" font-weight="400" fill="#8d96a8">src handoff Dec 11 16:05</text>
+<text x="568" y="434" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11" font-weight="400" fill="#8d96a8">since Dec 11</text>
+<text x="668" y="434" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11" font-weight="400" fill="#8d96a8">evidence 3d old</text>
+<text x="206" y="454" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11" font-weight="400" fill="#6b7386">inferred P1: rule 3: money or a payment; due within a week</text>
+<line x1="206" x2="944" y1="468" y2="468" stroke="#39404d" stroke-dasharray="3 3"/>
+<rect x="206" y="480" width="738" height="50" fill="#1b1f27"/>
+<rect x="206" y="480" width="2" height="50" fill="#e9c35c"/>
+<rect x="218" y="489" width="163.8" height="16" rx="2" fill="none" stroke="#e08fc0"/>
+<text x="224" y="499.5" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="9.5" font-weight="600" fill="#e08fc0" letter-spacing="1.2">SNOOZE, SYNCS NEXT RUN</text>
+<text x="390.8" y="501.5" font-family="'Public Sans','Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="400" fill="#e3e6ec">snoozed until Monday from the dashboard</text>
+<text x="218" y="521" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="10.5" font-weight="400" fill="#6b7386">saved Dec 12 11:55</text>
+<rect x="206" y="536" width="738" height="50" fill="#1b1f27"/>
+<rect x="206" y="536" width="2" height="50" fill="#8d96a8"/>
+<rect x="218" y="545" width="74.1" height="16" rx="2" fill="none" stroke="#8d96a8"/>
+<text x="224" y="555.5" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="9.5" font-weight="600" fill="#8d96a8" letter-spacing="1.2">YOUR NOTE</text>
+<text x="301.1" y="557.5" font-family="'Public Sans','Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="400" fill="#e3e6ec">Which quote has the lower deductible?</text>
+<text x="218" y="577" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="10.5" font-weight="400" fill="#6b7386">saved Mon 08:10</text>
+<rect x="206" y="592" width="738" height="50" fill="#1b1f27"/>
+<rect x="206" y="592" width="2" height="50" fill="#a5d48d"/>
+<rect x="218" y="601" width="115.5" height="16" rx="2" fill="none" stroke="#a5d48d"/>
+<text x="224" y="611.5" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="9.5" font-weight="600" fill="#a5d48d" letter-spacing="1.2">REPLY AT PICKUP</text>
+<text x="342.5" y="613.5" font-family="'Public Sans','Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="400" fill="#e3e6ec">Quote B: lower deductible and less a month. Comparison saved as a doc.</text>
+<text x="218" y="633" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="10.5" font-weight="400" fill="#6b7386">answered Mon 14:25</text>
+<rect x="345.4" y="621" width="200.0" height="16" rx="2" fill="none" stroke="#7fb4e6"/>
+<text x="352.4" y="631.5" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="10" font-weight="600" fill="#7fb4e6">doc: Insurance quote comparison</text>
+<rect x="206" y="654" width="590" height="28" rx="2" fill="#1b1f27" stroke="#39404d"/>
+<text x="217" y="672" font-family="'Public Sans','Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="400" fill="#6b7386">note or question; you get a reply here at a pickup...</text>
+<rect x="804" y="654" width="56.0" height="28" rx="2" fill="none" stroke="#39404d"/>
+<text x="817" y="671.8" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="10.5" font-weight="600" fill="#8d96a8" letter-spacing="1.2">SAVE</text>
+<rect x="866.0" y="654" width="56.0" height="28" rx="2" fill="none" stroke="#a5d48d"/>
+<text x="879.0" y="671.8" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="10.5" font-weight="600" fill="#a5d48d" letter-spacing="1.2">DONE</text>
+<rect x="206" y="690" width="150" height="26" rx="2" fill="#1b1f27" stroke="#39404d"/>
+<text x="217" y="707" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11" font-weight="600" fill="#e3e6ec" letter-spacing="1">ZZZZ...</text>
+<path d="M338,700 l5,6 l5,-6" fill="none" stroke="#8d96a8" stroke-width="1.5"/>
+<rect x="364" y="690" width="131.0" height="26" rx="2" fill="none" stroke="#39404d"/>
+<text x="377" y="706.8" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="10.5" font-weight="600" fill="#8d96a8" letter-spacing="1.2">+ INSTRUCTIONS</text>
+<rect x="501.0" y="690" width="63.5" height="26" rx="2" fill="none" stroke="#39404d"/>
+<text x="514.0" y="706.8" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="10.5" font-weight="600" fill="#8d96a8" letter-spacing="1.2">+ DOC</text>
+<rect x="570.5" y="690" width="93.5" height="26" rx="2" fill="none" stroke="#39404d"/>
+<text x="583.5" y="706.8" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="10.5" font-weight="600" fill="#8d96a8" letter-spacing="1.2">+ MESSAGE</text>
+<rect x="670.0" y="690" width="86.0" height="26" rx="2" fill="none" stroke="#39404d"/>
+<text x="683.0" y="706.8" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="10.5" font-weight="600" fill="#8d96a8" letter-spacing="1.2">+ PROMPT</text>
+<rect x="28" y="734" width="944" height="30" fill="#232833" stroke="#39404d"/>
+<rect x="28" y="734" width="3" height="30" fill="#e9c35c"/>
+<rect x="46" y="740" width="67.1" height="18" rx="2" fill="#1b1f27" stroke="#39404d"/>
+<text x="54" y="752.5" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="10.5" font-weight="600" fill="#e3e6ec" letter-spacing="1">MC-0398</text>
+<text x="123.1" y="753.5" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="10.5" font-weight="400" fill="#6b7386">created Dec 9</text>
+<rect x="215.0" y="740" width="128.0" height="18" rx="2" fill="none" stroke="#e9c35c"/>
+<text x="223.0" y="752.5" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="10" font-weight="600" fill="#e9c35c" letter-spacing="1">BACK FROM SNOOZE</text>
+<text x="355.0" y="753.5" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="10.5" font-weight="600" fill="#6b7386" letter-spacing="1.6">PROJECTS</text>
+<text x="428.2" y="754" font-family="'Public Sans','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#e3e6ec">Decide: nightly or weekly backup</text>
+<text x="770" y="753.5" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11" font-weight="400" fill="#7fb4e6">You</text>
+<text x="806" y="753.5" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11" font-weight="600" fill="#8d96a8">due Mon</text>
+<rect x="912" y="740" width="22.0" height="18" rx="2" fill="none" stroke="#e9c35c"/>
+<text x="917" y="752.5" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="10" font-weight="600" fill="#e9c35c">P2</text>
+<rect x="946" y="740" width="18" height="18" fill="none" stroke="#39404d"/>
+<text x="955" y="753" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="12" font-weight="400" fill="#8d96a8" text-anchor="middle">+</text>
+<rect x="28" y="770" width="944" height="30" fill="#232833" stroke="#39404d"/>
+<rect x="28" y="770" width="3" height="30" fill="#7fb4e6"/>
+<rect x="46" y="776" width="67.1" height="18" rx="2" fill="#1b1f27" stroke="#39404d"/>
+<text x="54" y="788.5" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="10.5" font-weight="600" fill="#e3e6ec" letter-spacing="1">MC-0377</text>
+<text x="123.1" y="789.5" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="10.5" font-weight="400" fill="#6b7386">created Dec 8</text>
+<text x="215.0" y="789.5" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="10.5" font-weight="600" fill="#6b7386" letter-spacing="1.6">WRITING</text>
+<text x="280.3" y="790" font-family="'Public Sans','Helvetica Neue',Arial,sans-serif" font-size="13" font-weight="700" fill="#e3e6ec">Review this week's field-note draft</text>
+<text x="770" y="789.5" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11" font-weight="400" fill="#7fb4e6">You</text>
+<text x="806" y="789.5" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="11" font-weight="600" fill="#8d96a8">due Tue</text>
+<rect x="912" y="776" width="22.0" height="18" rx="2" fill="none" stroke="#e9c35c"/>
+<text x="917" y="788.5" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="10" font-weight="600" fill="#e9c35c">P2</text>
+<rect x="946" y="776" width="18" height="18" fill="none" stroke="#39404d"/>
+<text x="955" y="789" font-family="'DM Mono','Consolas','Menlo',monospace" font-size="12" font-weight="400" fill="#8d96a8" text-anchor="middle">+</text>
+<text x="28" y="824" font-family="'Public Sans','Helvetica Neue',Arial,sans-serif" font-size="11" font-weight="400" fill="#6b7386">illustration with sample cards; the real board stays private</text>
+</svg>
