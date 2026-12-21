@@ -1,6 +1,6 @@
 # philomath.is
 
-Personal site for Luke McCarter. Static, single page, served by GitHub Pages from `main`
+Personal site for Luke McCarter. Static pages, served by GitHub Pages from `main`
 (custom domain in `CNAME`). No build step: push to `main` and the site is live within a minute
 or two.
 
@@ -8,10 +8,11 @@ or two.
 
 | Path | What it is | Edit it? |
 |---|---|---|
-| `index.html` | The whole page: markup, CSS, JS. The master file. | Yes, for design or copy changes |
-| `now.json` | The Now strip and the rotating hero completions | Yes, by hand, any time |
-| `gallery.json` | The Sketchbook strip; the importer mixes subjects evenly, newest first within each (`note` = longer blurb shown in the lightbox) | Usually via the importer; by hand to fix a caption |
-| `notes/notes.json` | Field notes: one entry per week, `state` `live` or `draft` (drafts show only at `notes/?all`); the newest live entry also shows as one line in Now | Written by the weekly field-notes task; edit by hand to fix wording |
+| `index.html` | The home page: the work first (kHub record, other projects, this week's field note, free tools), then a short personal section and contact | Yes, for design or copy changes |
+| `about.html` | The About page: the two bios, the house walk, and the Sketchbook | Yes, for design or copy changes |
+| `now.json` | The endings of "philomath is ...": rotating on the About page, listed on the home page | Yes, by hand, any time |
+| `gallery.json` | The Sketchbook strip on the About page; the importer mixes subjects evenly, newest first within each (`note` = longer blurb shown in the lightbox) | Usually via the importer; by hand to fix a caption |
+| `notes/notes.json` | Field notes: one entry per week, `state` `live` or `draft` (drafts show only at `notes/?all`); the newest live entry also shows on the home page | Written by the weekly field-notes task; edit by hand to fix wording |
 | `notes/index.html` | The Field notes page | For design or copy changes |
 | `gallery/` | Sketchbook images (WebP, 1600 px long edge) and clips (mp4 + WebP poster) | Via the importer |
 | `img/` | Project screenshots, marks, diagrams used by the Projects cards | Rarely |
@@ -97,8 +98,9 @@ never quoted, and carry no workplace detail.
 
 ### 5. Anything else (copy, a new project card, design)
 
-Edit `index.html` directly, run `python build.py` and open `dist\philomath-standalone.html` to eyeball it,
-then commit and push. `dist\philomath-artifact.html` is the same page trimmed for the Claude Artifact tool
+Edit `index.html` (home) or `about.html` (the house and the Sketchbook) directly, run `python build.py` and open
+`dist\philomath-standalone.html` or `dist\philomath-about-standalone.html` to eyeball it, then commit and push.
+`dist\philomath-artifact.html` is the home page trimmed for the Claude Artifact tool
 (for a shareable preview before it goes live). `dist/` is ignored by git.
 
 ## Conventions
