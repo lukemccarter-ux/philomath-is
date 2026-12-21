@@ -1,783 +1,359 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-CA">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>philomath.is</title>
-<meta name="description" content="Luke McCarter: twenty years in heavy industry, now building the tools I always imagined, surrounded by instruments, cameras, a pen full of dots, and a workbench of half-finished watches. Sketchbook, projects, and what's on the bench now.">
-<meta property="og:title" content="philomath.is">
-<meta property="og:description" content="A lover of learning. Sketchbook, projects, and what's on the bench now.">
+<title>philomath.is rebuild preview: The Working Record</title>
+<meta name="description" content="Luke McCarter: twenty-five years in industrial maintenance, now building practical AI and automation tools for the work I know. Projects, weekly field notes, and free tools.">
+<meta property="og:title" content="Luke McCarter &middot; philomath.is">
+<meta property="og:description" content="Twenty-five years in industrial maintenance. Now building tools for the work I know.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://philomath.is/">
 <meta property="og:image" content="https://philomath.is/img/og.png">
-<meta name="theme-color" content="#f4f1eb">
+<meta name="theme-color" content="#f8f5ed">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Outfit:wght@300;400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:wght@400;500;600&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#f4f1eb;--paper-2:#ebe6dc;--paper-3:#e3ddd1;
-  --ink:#2c2825;--ink-2:#5a534c;--ink-3:#6e675f;--ink-4:#8a8279;
-  --terra:#c05e2f;--terra-deep:#9e4a22;--terra-soft:rgba(192,94,47,.12);
-  --rule:#8a7d6f;--rule-2:#b8b0a6;
-  --display:'Outfit','Helvetica Neue',Arial,sans-serif;
-  --body:'DM Sans','Helvetica Neue',Arial,sans-serif;
-  --mono:'DM Mono','Consolas','Menlo',monospace;
-  --col:760px;--wide:1080px;--gutter:clamp(1.25rem,4vw,2.5rem);
-  --ease:cubic-bezier(.22,.61,.36,1);
+  --paper:#f8f5ed;--paper-2:#efede4;--paper-3:#e6e2d6;
+  --ink:#292925;--ink-2:#45443e;--ink-3:#5c5b53;--ink-4:#6f6d63;
+  --terra:#813c37;--terra-deep:#6f302c;--blue:#426075;--brown:#4a3d37;
+  --rule:#a8a291;--rule-2:#cec9bb;
+  --display:'Literata',Georgia,'Times New Roman',serif;
+  --body:'Public Sans','Helvetica Neue',Arial,sans-serif;
+  --wide:1120px;--gutter:clamp(1.25rem,4vw,2.5rem);
   color-scheme:light;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{font-size:16px;-webkit-text-size-adjust:100%}
-body{
-  background:var(--paper);
-  color:var(--ink);font-family:var(--body);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;
-}
+html{font-size:16px;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 clamp(1rem,1.1vw,1.125rem)/1.65 var(--body);-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
-a{color:var(--terra-deep);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
-a:hover{border-bottom-color:currentColor}
-:focus-visible{outline:2px solid var(--terra);outline-offset:3px;border-radius:2px}
-.skip{position:absolute;left:1rem;top:-3rem;background:var(--ink);color:var(--paper);padding:.5rem .9rem;font-family:var(--mono);font-size:.7rem;z-index:50;border-radius:3px}
+a{color:inherit;text-underline-offset:.25em}
+a:hover{color:var(--terra)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.skip{position:absolute;left:1rem;top:-4rem;background:var(--ink);color:var(--paper);padding:.5rem .9rem;font-size:.85rem;z-index:50}
 .skip:focus{top:1rem}
-.container{max-width:var(--col);margin:0 auto;padding:0 var(--gutter)}
-.container.wide{max-width:var(--wide)}
+.wrap{max-width:var(--wide);margin:0 auto;padding:0 var(--gutter)}
+h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance}
+h1{font-size:clamp(2rem,4.1vw,3.45rem);line-height:1.08;letter-spacing:-.045em;max-width:21ch}
+h2{font-size:clamp(1.9rem,3.2vw,2.75rem);line-height:1.15;letter-spacing:-.035em}
+h3{font-size:1.4rem;line-height:1.2;letter-spacing:-.02em}
+p{max-width:64ch}
+ul,ol{list-style:none}
+section{padding:clamp(3rem,6vw,5rem) 0;border-bottom:1px solid var(--rule-2);scroll-margin-top:1rem}
+.label,.kicker{color:var(--brown);font-size:.8rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin-bottom:1rem}
+.btn{display:inline-block;padding:.75rem 1.2rem;border:1px solid var(--brown);color:var(--brown);font-size:.95rem;font-weight:600;text-decoration:none}
+.btn.primary,.btn:hover{background:var(--terra);color:#fff}
+.btn.primary{background:#4a3d37;border-color:#4a3d37}
+.btn.primary:hover{background:#2f2825;border-color:#2f2825;color:#fff}
+.more{display:inline-block;color:var(--brown);font-weight:700;margin:1rem 1.6rem 0 0}
+.more:hover{color:var(--blue)}
+.status{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1.5;padding:.15rem .55rem;background:#e2dfd3;color:#4b4a44}
+.status.live{background:#dbe7de;color:#24543a}
+.status.wip{background:#f1e3c8;color:#734a08}
+
+/* first screen: who, what, where to go */
+.hero{padding:clamp(3rem,8vw,6rem) 0}
+.lede{font-family:var(--body);font-size:1.18em;line-height:1.6;max-width:56ch;margin:1.5rem 0 2rem}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.h1-sub{display:block;margin-top:.7rem;font-size:clamp(1.3rem,2.2vw,1.75rem);line-height:1.3;letter-spacing:-.02em;color:var(--ink-2)}
+
+/* the featured project, as a record: four questions, four answers */
+.case,.tools{background:var(--paper-2)}
+.case .wrap{display:grid;grid-template-columns:1fr;gap:2.6rem;align-items:start}
+.case-top{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem;margin-bottom:1rem}
+.case-top .label{margin-bottom:0}
+.case-head{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem}
+.khub-mark{width:clamp(2.6rem,4.2vw,3.3rem);height:auto;flex:none}
+.intro{margin-top:.9rem;font-size:1.08em}
+.record{margin-top:1.6rem}
+.record div{border-top:1px solid var(--rule-2);padding:1rem 0}
+.record dt{font-family:var(--display);font-weight:600;font-size:1.1rem;letter-spacing:-.01em}
+.record dd{margin-top:.25rem;max-width:58ch}
+.shot{margin-top:0}
+.shot img{width:100%;height:auto;border:1px solid var(--rule-2);background:#f4f1eb}
+figcaption{font-size:.85rem;color:var(--ink-3);margin-top:.5rem}
+
+/* other projects: status first, long version on demand */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2rem}
+.card{border-top:3px solid var(--terra);padding-top:1.2rem;display:flex;flex-direction:column;align-items:flex-start;cursor:pointer}
+.card .status{margin:.7rem 0 .8rem}
+.also{margin-top:1.4rem;font-size:.95rem;color:var(--ink-3)}
+.also a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+.card .tech{margin-top:auto;padding-top:1.1rem;font-size:.85rem;line-height:1.5;color:var(--ink-3)}
+.card .open{margin-top:.8rem;font-size:.92rem;font-weight:700;color:var(--brown)}
+.card:hover .open,.card:focus-visible .open{color:var(--blue)}
+
+/* this week's field note */
+.note .label{color:var(--blue)}
+.note-head{margin-bottom:1rem}
+.note-date{font-family:var(--body);font-size:.8rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--blue);vertical-align:middle;margin-left:.3rem;white-space:nowrap}
+.note-lede{font-family:var(--display);font-weight:500;font-size:1.4rem;line-height:1.2;letter-spacing:-.02em;max-width:34em}
+.note-points{list-style:disc;padding-left:1.25rem;margin-top:.9rem}
+.note-points li{margin:.35rem 0;max-width:64ch}
+.note-points:empty{display:none}
+
+/* free tools */
+.tools-head{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem}
+.philo-mark{height:clamp(3rem,4.8vw,3.8rem);width:auto;aspect-ratio:1;object-fit:cover;border-radius:23%;flex:none}
+.tools .tools-head+p{margin-top:.75rem}
+.tool-list{margin-top:1.75rem}
+.tool-list li{display:grid;grid-template-columns:1fr 2fr auto;align-items:center;gap:2rem;border-top:1px solid var(--rule-2);padding:1rem 0}
+.tool-list .take{color:var(--brown);font-weight:700;white-space:nowrap}
+.tool-list .take:hover{color:var(--blue)}
+
+/* the person: the sentence that never finishes, said once and left alone */
+.personal h2+p{margin-top:.9rem}
+.ends{margin-top:1rem;color:var(--ink-3);max-width:62ch}
+.personal .tw-line{font-family:var(--display);font-weight:500;font-size:clamp(1.3rem,2.2vw,1.75rem);line-height:1.3;letter-spacing:-.02em;color:var(--brown);margin:.5rem 0 1.1rem;min-height:1.3em;max-width:none}
+.tw-caret{display:inline-block;width:2px;height:.9em;margin-left:3px;vertical-align:-.08em;background:currentColor;animation:twBlink 1s steps(1) infinite}
+@keyframes twBlink{50%{opacity:0}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ends li{display:inline}
+.ends li:not(:last-child)::after{content:' \00b7 ';color:var(--rule)}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2.2rem}
+.photos figure{min-width:0}
+.photos img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+
+/* say hello */
+.contact{position:relative;overflow:hidden;isolation:isolate;background:#20201d;color:#fff;border-bottom:0}
+.contact::before{content:'';position:absolute;inset:-20%;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(217,119,87,.17),transparent) 12% 22%/60% 95% no-repeat,
+    radial-gradient(closest-side,rgba(93,134,163,.2),transparent) 86% 78%/70% 105% no-repeat,
+    radial-gradient(closest-side,rgba(248,245,237,.08),transparent) 50% 50%/45% 70% no-repeat,
+    radial-gradient(circle,rgba(248,245,237,.085) 0 1.8px,transparent 2.2px) 0 0/44px 44px;
+  animation:contactHaze 26s ease-in-out infinite alternate}
+.contact::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;box-shadow:inset 0 0 150px rgba(0,0,0,.42)}
+@keyframes contactHaze{to{transform:translate(4%,-3%)}}
+.contact :focus-visible{outline-color:#D97757}
+.contact a{color:#fff}
+.contact a:hover{color:#fff;text-decoration-thickness:3px}
+.links{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;margin-top:1.5rem;font-weight:600}
+.foot{padding:1.5rem 0;font-size:.85rem;color:var(--ink-3)}
+
+/* the long version of a project */
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;margin:auto;color:var(--ink)}
+dialog::backdrop{background:rgba(41,41,37,.55)}
+.sheet{position:relative;background:var(--paper);width:min(820px,92vw);max-height:88vh;overflow:auto;padding:clamp(1.5rem,3vw,2.6rem);border:1px solid var(--rule-2)}
+.sheet .x{position:absolute;top:.5rem;right:.8rem;border:0;background:none;font-size:1.9rem;line-height:1;cursor:pointer;color:var(--ink-3)}
+.sheet .head{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem;margin-bottom:1rem;padding-right:2rem}
+.sheet .head h3{font-size:1.9rem}
+.sheet .shots{display:flex;gap:.8rem;overflow-x:auto;margin:1rem 0 1.2rem}
+.sheet .shots img{height:300px;width:auto;max-width:none;border:1px solid var(--rule-2)}
+.sheet .shots img.wide{height:auto;max-height:340px;max-width:100%}
+.sheet .shots img.logo{height:110px;border:0}
+.sheet .shots img.full{width:100%;min-width:620px;height:auto;max-height:none;max-width:none}
+.sheet p{margin:.85rem 0}
+.sheet .tech{font-size:.85rem;line-height:1.6;color:var(--ink-3);border-top:1px solid var(--rule-2);padding-top:.8rem;margin-top:1.1rem}
+
+@media(max-width:720px){
+  .case .wrap,.grid,.photos,.tool-list li{grid-template-columns:1fr;gap:1.5rem}
+  .tool-list li{gap:.4rem}
+  .shot{margin-top:0;overflow-x:auto}
+  .shot img{min-width:680px}
+  .sheet .shots img{height:220px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.contact::before{animation:none}.tw-caret{animation:none}}
+
+/* site nav: one plain bar on every page, in the flow of the page, wrapping on small screens */
+nav.hnav{background:rgba(74,61,55,.08)}
+nav.hnav li a{font-family:var(--body);letter-spacing:0}
+.hnav{position:relative;transform:none;height:auto;display:block;padding:0;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:1px solid var(--rule-2);z-index:2}
+.hnav-in{max-width:var(--wide);margin:0 auto;padding:1.05rem var(--gutter);display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 1.6rem}
+.hnav .mark{font-family:var(--display);font-weight:500;font-size:1.4rem;letter-spacing:-.035em;color:var(--ink);border:0;text-decoration:none;line-height:1.2}
+.hnav ul{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:.2rem 1.7rem;margin:0 0 0 auto;padding:0}
+.hnav li a{font-family:var(--body);font-size:.95rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink);border:0;text-decoration:none;padding:.3rem 0;position:relative}
+.hnav li a:hover{color:var(--terra)}
+.hnav li a.cta{color:var(--terra);font-weight:700;border-bottom:1px solid currentColor;padding-bottom:.1rem}
+.hnav li a.cta::after{display:none}
+@media(max-width:640px){.hnav ul{margin-left:0;gap:.1rem 1.15rem}.hnav li a{font-size:.9rem}.hnav .mark{flex-basis:100%}}
+
+/* the ground: two dot grids that slide at different depths as the page scrolls, and a paper grain laid over everything */
 .grid-fine{position:fixed;inset:-24px 0;z-index:0;pointer-events:none;
-  background-image:radial-gradient(circle,rgba(138,125,111,.17) 0 .8px,transparent 1.1px);
+  background-image:radial-gradient(circle,rgba(150,144,128,.17) 0 .8px,transparent 1.1px);
   background-size:24px 24px;will-change:transform}
 .grid-deep{position:fixed;inset:-96px 0;z-index:0;pointer-events:none;
-  background-image:radial-gradient(circle,rgba(138,125,111,.17) 0 1.3px,transparent 1.7px);
+  background-image:radial-gradient(circle,rgba(150,144,128,.17) 0 1.3px,transparent 1.7px);
   background-size:96px 96px;will-change:transform}
-main,header,footer{position:relative;z-index:1}
-.paper{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;mix-blend-mode:multiply;
+.paper{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .44 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");background-size:300px 300px}
-
-
-/* the house: one cutaway drawing, every room a door; each room has its own sketch */
-.ws{position:relative}
-.ws-track{height:calc(var(--stops,7) * 112vh);min-height:100vh}
-.ws-stage{position:sticky;top:0;height:100vh;overflow:hidden}
-.ws-art{position:absolute;left:0;top:0;width:1448px;height:1086px;transform-origin:0 0;will-change:transform}
-.ws-map{display:block;width:1448px;height:1086px;-webkit-mask-image:radial-gradient(ellipse 70% 68% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 70% 68% at 50% 50%,#000 58%,transparent 100%)}
-.ws-hots{position:absolute;inset:0}
-.ws-hots a{position:absolute;display:block;border-radius:6px;transition:box-shadow .3s,background .3s}
-.ws-hots a:hover,.ws-hots a:focus-visible{background:rgba(192,94,47,.07);box-shadow:inset 0 0 0 2px rgba(192,94,47,.55)}
-.ws-detail{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .12s linear}
-.ws-detail img{will-change:transform;width:min(100%,calc(100vh * 1.333));height:auto;max-height:100%;display:block;-webkit-mask-image:radial-gradient(ellipse 62% 62% at 50% 50%,#000 64%,transparent 100%);mask-image:radial-gradient(ellipse 62% 62% at 50% 50%,#000 64%,transparent 100%)}
-.ws-copy{position:absolute;max-width:min(34ch,calc(100% - 2*var(--gutter)));padding:.2rem .4rem;pointer-events:none;transition:opacity .2s linear;background:rgba(244,241,235,.86);box-shadow:0 0 34px 26px rgba(244,241,235,.86);border-radius:2px}
-.ws-copy .k{font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--terra-deep);margin-bottom:.5rem;display:flex;align-items:center;gap:.6rem}
-.ws-copy .k::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--terra)}
-.ws-copy h2{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,3.2vw,2.3rem);letter-spacing:-.03em;line-height:1.05;margin:0 0 .5rem}
-.ws-copy p{font-size:clamp(.92rem,1.3vw,1.05rem);line-height:1.55;color:var(--ink-3);margin:0 0 .7rem}
-.ws-copy a{pointer-events:auto;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--terra-deep);border-bottom:1px solid var(--terra)}
-.ws-copy.l{left:var(--gutter);top:50%;transform:translateY(-50%)}
-.ws-copy.r{right:var(--gutter);top:50%;transform:translateY(-50%);text-align:right}.ws-copy.r .k{justify-content:flex-end}
-.ws-copy.b{left:var(--gutter);bottom:calc(var(--gutter) + 2.6rem)}
-.ws-copy.t{left:var(--gutter);top:calc(var(--gutter) + 3.4rem)}
-.ws-dots{position:absolute;right:var(--gutter);bottom:var(--gutter);display:flex;gap:8px;list-style:none;margin:0;padding:0}
-.ws-dots button{width:22px;height:22px;border:0;background:transparent;padding:0;cursor:pointer;display:grid;place-items:center}
-.ws-dots button i{width:7px;height:7px;border-radius:50%;border:1px solid var(--rule-2);background:transparent;transition:background .25s,transform .25s;display:block}
-.ws-dots button.on i{background:var(--terra);border-color:var(--terra);transform:scale(1.25)}
-.ws-hint{position:absolute;left:50%;bottom:var(--gutter);transform:translateX(-50%);font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-4);transition:opacity .4s;white-space:nowrap}
-.ws-hint span{display:inline-block;animation:nudge 2.2s var(--ease) infinite}
-@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
-.ws.still .ws-track{height:auto}.ws.still .ws-stage{position:static;height:auto;overflow:visible}
-.ws.still .ws-art{position:static;width:100%;height:auto;transform:none!important}.ws.still .ws-map{width:100%;height:auto}
-.ws.still .ws-copy,.ws.still .ws-dots,.ws.still .ws-hint,.ws.still .ws-detail{display:none}
-.ws-list{display:none;flex-wrap:wrap;gap:.6rem 1.4rem;padding:1rem var(--gutter) 2rem;list-style:none;margin:0}
-.ws.still .ws-list{display:flex}
-.ws-list a{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--terra-deep)}
-@media(max-width:640px){.ws-copy{max-width:calc(100% - 2*var(--gutter))}.ws-copy.l,.ws-copy.r{top:auto;bottom:calc(var(--gutter) + 2.6rem);transform:none;text-align:left}.ws-copy.r .k{justify-content:flex-start}.ws-dots{right:auto;left:var(--gutter);bottom:.6rem}.ws-hint{display:none}.ws-detail{align-items:start;padding-top:4rem}}
-
-
-/* blown-up About cards, opened from the house (study: the technical, music room: the creative) */
-.sheet.big{width:min(780px,92vw);padding:clamp(1.8rem,4vw,3rem)}
-.sheet.big .k{font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--terra-deep);display:flex;align-items:center;gap:.6rem;margin-bottom:.9rem}
-.sheet.big .k::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--terra)}
-.sheet.big h3{font-size:clamp(2rem,4.4vw,3rem);letter-spacing:-.035em;line-height:1;margin-bottom:1.1rem}
-.sheet.big p{font-size:clamp(1.08rem,1.8vw,1.34rem);line-height:1.7;color:var(--ink-2)}
-.sheet.big .go{display:flex;gap:1.4rem;flex-wrap:wrap;margin-top:1.4rem}
-.sheet.big .go a{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--terra-deep);border-bottom:1px solid var(--terra)}
-.ws-copy .spec{list-style:none;margin:.1rem 0 .2rem;padding:0;font-family:var(--mono);font-size:.64rem;line-height:1.65;letter-spacing:.02em;color:var(--ink-3)}
-.ws-copy .spec li:first-child{color:var(--ink-2);font-weight:400}
-.ws-copy.r .spec{text-align:right}
-
-/* Now: records row, the backlog, music I made (now.json; empty or "(placeholder)" rows never publish) */
-.now-sub{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--terra-deep);display:flex;align-items:center;gap:.7rem;margin:3rem 0 1.4rem}
-.now-sub::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--terra);flex:none}
-.now-item.record .cover{width:86px;height:86px}
-.now-item.record .v b{font-weight:500}.now-item.record .v .by{color:var(--ink-3)}
-.pile{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 2.4rem}
-.pile h4{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:400;margin-bottom:.7rem;display:flex;align-items:baseline;gap:.5rem}
-.pile h4::after{content:'';flex:1;border-bottom:1px dotted var(--rule-2);transform:translateY(-.25em)}
-.pile ul{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
-.pile li{line-height:1.45}.pile li b{font-weight:500;color:var(--ink)}.pile li .by{color:var(--ink-3)}.pile li .note{display:block;font-size:.9rem;color:var(--ink-3)}
-.made{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
-.made li{display:grid;gap:.15rem}.made li b{font-weight:500}.made li .note{color:var(--ink-3);font-size:.95rem}
-.made audio{width:min(100%,420px);margin-top:.3rem}
-@media(max-width:640px){.pile{grid-template-columns:1fr}}
-/* Now: the latest field note (notes/notes.json; drafts never show here) */
-.fnote{max-width:46rem}
-.fnote .fn-when{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-4);margin-bottom:.4rem}
-.fnote p{color:var(--ink-2);line-height:1.6;margin:0 0 .7rem}
-.fnote a{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;margin-right:1.4rem}
-
-/* dotted rule: the site's unit is the dot */
-.rule{height:3px;background:radial-gradient(circle,var(--rule) 0 1px,transparent 1.3px) 0 50%/9px 3px repeat-x;transform-origin:left;transform:scaleX(1)}
-.rv .rule{transform:scaleX(0)}
-.rv.in .rule{animation:draw 1.1s var(--ease) forwards}
-@keyframes draw{to{transform:scaleX(1)}}
-
-/* eyebrow labels */
-.label{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--terra-deep);display:flex;align-items:center;gap:.7rem;margin-bottom:1.6rem}
-.label::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--terra);flex:none}
-.label .dim{color:var(--ink-4);letter-spacing:.06em;text-transform:none;margin-left:auto;font-size:.68rem}
-
-/* nav */
-.hnav{position:fixed;top:0;left:0;right:0;z-index:40;height:54px;display:flex;align-items:center;gap:1.4rem;padding:0 var(--gutter);
-  background:rgba(244,241,235,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  border-bottom:1px solid rgba(138,125,111,.35);transform:translateY(-110%);transition:transform .45s var(--ease)}
-.hnav.show{transform:translateY(0)}
-.hnav .mark{font-family:var(--display);font-weight:800;font-size:1.25rem;color:var(--ink);border:0;line-height:1}
-.hnav ul{list-style:none;display:flex;gap:1.2rem;margin-left:auto}
-.hnav li a{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);border:0;padding:.35rem 0;position:relative}
-.hnav li a::after{content:'';position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--terra);transition:right .35s var(--ease)}
-.hnav li a.on{color:var(--ink)}.hnav li a.on::after{right:0}
-.hnav .pd{display:flex;gap:7px;margin-left:.4rem}
-.hnav .pd i{width:6px;height:6px;border-radius:50%;border:1px solid var(--rule);background:transparent;transition:background .3s,border-color .3s}
-.hnav .pd i.f{background:var(--terra);border-color:var(--terra)}
-.hnav .bar{position:absolute;left:0;top:0;height:2px;width:100%;background:var(--terra);transform-origin:left;transform:scaleX(0)}
-
-/* hero */
-.hero{position:relative;min-height:min(68vh,660px);display:flex;align-items:center;padding:clamp(4.5rem,10vh,7rem) 0 2rem;overflow:hidden}
-.hero-inner{position:relative;width:100%}
-.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-bottom:1.6rem;animation:fadeUp .9s var(--ease) both}
-.hero h1{font-family:var(--display);font-weight:800;line-height:.95;letter-spacing:-.045em;color:var(--ink);text-wrap:balance}
-.hero .word{display:block;font-size:clamp(2.35rem,6.5vw,4.85rem);transition:opacity .2s,color .5s;animation:settle 1.1s var(--ease) both}
-@keyframes settle{from{opacity:0;filter:blur(2px);transform:translateY(6px)}to{opacity:1;filter:none;transform:none}}
-.hero .trail{display:block;position:relative;font-weight:300;font-size:clamp(.95rem,2.05vw,1.5rem);letter-spacing:-.02em;color:var(--ink-3);margin-top:.5rem;line-height:1.3;animation:fadeUp .9s var(--ease) .15s both}
-.hero .trail .sizer{display:block;visibility:hidden}
-.hero .trail .live{position:absolute;left:0;top:0;right:0}
-.hero .trail .tw{color:var(--ink);font-weight:300}
-.hero .trail .caret{display:inline-block;width:2px;height:.95em;background:var(--terra);vertical-align:-.12em;margin-left:2px;animation:blink 1s steps(2,start) infinite}
-.greek{font-family:var(--body);font-size:.8rem;color:var(--terra-deep);letter-spacing:.06em;margin:1.4rem 0 0;opacity:.85;animation:fadeUp .9s var(--ease) .3s both}
-.lede{max-width:40rem;font-size:1.08rem;color:var(--ink-2);margin-top:1.4rem;animation:fadeUp .9s var(--ease) .45s both}
-@keyframes blink{to{visibility:hidden}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-
-/* sections */
-section{padding:clamp(3.5rem,8vw,5.5rem) 0}
-.hero .about-cols{margin-top:2rem;scroll-margin-top:5rem;animation:fadeUp .9s var(--ease) .6s both}
-h2{font-family:var(--display);font-size:clamp(1.9rem,4vw,2.5rem);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:1.2rem;text-wrap:balance}
-p{color:var(--ink-2)}
-.rv{opacity:1}
-.rv.in{animation:rise .8s var(--ease) both}
-.rv.in > .stag > *{animation:rise .7s var(--ease) both;animation-delay:calc(var(--i,0) * 80ms)}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-
-/* now */
-.now{background:var(--paper-2);padding:clamp(2.6rem,6vw,4rem) 0;border-top:1px solid rgba(138,125,111,.35);border-bottom:1px solid rgba(138,125,111,.35)}
-.now-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1.6rem 2.4rem}
-.now-item.w2{grid-column:span 2}.now-item.w3{grid-column:span 3}
-.now-item{display:grid;gap:.35rem}
-.now-item .k{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);display:flex;align-items:baseline;gap:.5rem}
-.now-item .k::after{content:'';flex:1;border-bottom:1px dotted var(--rule-2);transform:translateY(-.25em)}
-.now-item .v{font-size:1rem;color:var(--ink);line-height:1.5}
-.now-item .v.todo{color:var(--ink-4);font-style:italic}
-.now-item.book .row{display:flex;gap:1rem;align-items:flex-start}
-.now-item .cover{flex:none;width:58px;height:86px;position:relative;border-radius:2px;box-shadow:2px 3px 0 -1px var(--rule-2),0 8px 16px -10px rgba(44,40,37,.5);overflow:hidden;background:var(--paper)}
-.now-item .cover img{width:100%;height:100%;object-fit:cover;display:block}
-.now-item .cover .ph{display:none;position:absolute;inset:0;padding:.45rem .4rem;font-family:var(--display);font-weight:700;font-size:.58rem;line-height:1.15;letter-spacing:-.01em;color:var(--ink);border:1px solid var(--rule-2);border-left:4px solid var(--terra);border-radius:2px;background:radial-gradient(circle,rgba(138,125,111,.35) 0 .6px,transparent .9px) 0 0/5px 5px,var(--paper)}
-.now-item .cover.fallback img{display:none}.now-item .cover.fallback .ph{display:block}
-
-/* sketchbook strip */
-.strip-wrap{padding:clamp(3.5rem,8vw,5.5rem) 0 0}
-.strip{position:relative;margin-top:1.8rem;overflow:hidden;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.track{display:flex;width:max-content;animation:drift 70s linear infinite}
-.strip:hover .track,.strip:focus-within .track{animation-play-state:paused}
-@keyframes drift{to{transform:translateX(-50%)}}
-.sk{flex:none;padding-right:14px;position:relative;border:0;background:none;cursor:zoom-in;text-align:left;font:inherit;color:inherit}
-.sk img{height:clamp(170px,26vw,290px);width:auto;border-radius:4px;border:1px solid var(--rule-2);transition:transform .45s var(--ease),box-shadow .45s var(--ease);background:var(--paper-2)}
-.sk:hover img,.sk:focus-visible img{transform:translateY(-6px);box-shadow:0 14px 30px -12px rgba(44,40,37,.35)}
-.sk .cap{position:absolute;left:0;bottom:-1.5rem;font-family:var(--mono);font-size:.66rem;color:var(--ink-3);letter-spacing:.04em;opacity:0;transition:opacity .3s;white-space:nowrap}
-.sk:hover .cap,.sk:focus-visible .cap{opacity:1}
-.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.4rem}
-.chips button{font:inherit;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);background:none;border:1px solid var(--rule-2);border-radius:999px;padding:.35rem .8rem;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
-.chips button:hover{border-color:var(--rule);color:var(--ink)}
-.chips button.on{color:var(--terra-deep);border-color:var(--terra);background:var(--terra-soft)}
-.strip-foot{display:flex;justify-content:space-between;gap:1rem;font-family:var(--mono);font-size:.68rem;color:var(--ink-4);letter-spacing:.06em;margin-top:2.4rem}
-
-/* about */
-.about-cols{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem 3rem;margin-top:2.2rem;max-width:56rem}
-.about-cols h3{font-family:var(--display);font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-bottom:.7rem;display:inline-flex;align-items:center;gap:.5rem}
-.about-cols h3::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--terra)}
-.about-cols p{font-size:.94rem;line-height:1.75}
-.about-lead{font-size:1.06rem;line-height:1.8;max-width:38rem}
-
-/* projects grid */
-.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem;margin-top:2rem}
-.card{position:relative;background:var(--paper);border:1px solid var(--rule-2);border-radius:6px;padding:1.15rem 1.2rem 1.1rem;display:flex;flex-direction:column;gap:.7rem;cursor:pointer;
-  transition:transform .35s var(--ease),border-color .35s,box-shadow .35s var(--ease);min-height:100%}
-.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:var(--terra);box-shadow:0 18px 34px -20px rgba(44,40,37,.45)}
-.card.wide{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr;grid-template-areas:'head head' 'term side';gap:.8rem 1.6rem;align-items:start}
-.card.wide .head{grid-area:head}.card.wide .term,.card.wide .thumb{grid-area:term}.card.wide .thumb{align-self:start}.card.wide .thumb.mark{aspect-ratio:auto;height:11rem}.card.wide .thumb.mark img{height:6.5rem;width:auto}.card.wide .side{grid-area:side;display:flex;flex-direction:column;gap:.7rem;height:100%}.card.wide .side .tech{margin-top:auto}
-.card .thumb.art{padding:0;align-items:center;background:var(--paper-2)}.card .thumb.art img{width:100%;height:100%;border:0;border-radius:0;box-shadow:none;object-fit:cover}
-.card .thumb.mark{padding:0;align-items:center;justify-content:center;background:var(--paper-2)}
-.card .thumb.mark img{width:auto;height:58%;border:0;border-radius:0;box-shadow:none;object-fit:contain}
-.card .thumb{border-radius:4px;overflow:hidden;background:var(--paper-2);border:1px solid rgba(138,125,111,.3);aspect-ratio:16/9;display:flex;align-items:flex-end;justify-content:center;gap:.5rem;padding:.7rem .7rem 0}
-.card .thumb img{height:100%;width:auto;object-fit:cover;object-position:top;border-radius:6px 6px 0 0;border:1px solid var(--rule-2);border-bottom:0;box-shadow:0 8px 20px -14px rgba(0,0,0,.5)}
-.card .thumb.one img{width:100%;height:auto;max-height:100%;border-radius:4px 4px 0 0}
-.card .head{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem}
-.card h3{font-family:var(--display);font-size:1.15rem;font-weight:700;letter-spacing:-.015em;line-height:1.2}
-.chip{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .5rem;border-radius:3px;white-space:nowrap;background:rgba(90,83,76,.1);color:var(--ink-2)}
-.chip.oss{background:var(--terra-soft);color:var(--terra-deep)}.chip.live{background:rgba(58,97,66,.13);color:#3a6142}.chip.parked{background:rgba(138,130,122,.12);color:var(--ink-3)}
-.card p{font-size:.9rem;line-height:1.6}
-.card .tech{font-family:var(--mono);font-size:.68rem;color:var(--ink-3);letter-spacing:.02em;line-height:1.6;margin-top:auto;padding-top:.7rem;border-top:1px dotted var(--rule-2)}
-.card .open{position:absolute;right:1rem;top:1rem;font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;color:var(--terra-deep);opacity:0;transform:translateX(4px);transition:opacity .3s,transform .3s}
-.card:hover .open,.card:focus-visible .open{opacity:1;transform:none}
-/* living terminal */
-.term{background:#1a1816;border-radius:4px;padding:.9rem 1rem;font-family:var(--mono);font-size:.66rem;color:#8a8279;line-height:1.55;flex:1;display:grid;grid-template-columns:1.1fr 1fr;gap:.8rem 1.2rem;align-items:start}
-.term .th{color:#c05e2f;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;grid-column:1/-1;display:flex;align-items:center;gap:.4rem}
-.term .th::after{content:'';flex:1;height:1px;background:#2d2926}
-.term .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem}
-.term .st{background:#242019;border-radius:3px;padding:.3rem .45rem}
-.term .st small{display:block;color:#7a7168;font-size:.56rem;letter-spacing:.08em;text-transform:uppercase}
-.term .st b{display:block;color:#e2ddd5;font-family:var(--display);font-weight:600;font-size:.9rem;font-variant-numeric:tabular-nums}
-.term .bars{display:grid;grid-template-columns:64px 1fr 38px;gap:3px 6px;align-items:center;color:#b3aba1;white-space:nowrap}
-.term .bar{height:8px;background:#2a2623;border-radius:2px;overflow:hidden}
-.term .bar i{display:block;height:100%;width:var(--w);border-radius:2px;transform-origin:left}
-.term.go .bar i{animation:grow 1.2s var(--ease) both}
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.term .n{text-align:right;font-variant-numeric:tabular-nums}
-
-/* dialog */
-dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:none;max-height:none;width:100vw;height:100vh;margin:0;top:0;left:0;position:fixed}
-dialog::backdrop{background:rgba(26,24,22,.72)}
-dialog[open]{display:grid;place-items:center}
-.sheet{color:var(--ink);width:min(940px,92vw);max-height:88vh;overflow:auto;background:var(--paper);border-radius:8px;padding:clamp(1.4rem,3vw,2.4rem);position:relative;border:1px solid var(--rule-2);box-shadow:0 40px 80px -30px rgba(0,0,0,.5);animation:pop .35s var(--ease)}
-@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.985)}}
-.sheet .x{position:absolute;right:.9rem;top:.9rem;width:36px;height:36px;border-radius:50%;border:1px solid var(--rule-2);background:var(--paper);color:var(--ink);font-size:1.1rem;cursor:pointer;font-family:var(--body)}
-.sheet .x:hover{border-color:var(--terra);color:var(--terra-deep)}
-.sheet .head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;margin-bottom:1rem;padding-right:3rem}
-.sheet h3{font-family:var(--display);font-size:1.6rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
-.sheet .head .chip{color:var(--ink-2)}.sheet .head .chip.oss{color:var(--terra-deep)}.sheet .head .chip.live{color:#3a6142}.sheet .head .chip.parked{color:var(--ink-3)}
-.sheet .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.8rem;margin:1rem 0 1.2rem;align-items:start}
-.sheet .shots img{width:100%;border-radius:6px;border:1px solid var(--rule-2)}
-.sheet .shots img.phone{max-width:230px;margin:0 auto}
-.sheet .shots img.wide{grid-column:1/-1;width:auto;max-width:100%;max-height:520px;margin:0 auto}
-.sheet .shots img.logo{grid-column:1/-1;width:auto;max-width:min(100%,340px);max-height:220px;margin:.4rem auto;border:0}
-.sheet p{font-size:.96rem;line-height:1.75;margin-bottom:.9rem}
-.sheet .tech{font-family:var(--mono);font-size:.68rem;color:var(--ink-3);border-top:1px dotted var(--rule-2);padding-top:.8rem;line-height:1.7}
-.sheet .more{display:inline-block;margin-top:1rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
-#lb .sheet{background:transparent;border:0;box-shadow:none;padding:0;width:auto;max-width:92vw;display:grid;gap:.6rem;justify-items:center}
-#lb figure.has-note img,#lb figure.has-note video{max-height:66vh}
-#lb img,#lb video{max-width:92vw;max-height:84vh;width:auto;height:auto;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#1a1816}
-.sk.vid::after{content:'';position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(244,241,235,.88) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23c05e2f'/%3E%3C/svg%3E") 55% 50%/22px no-repeat;box-shadow:0 6px 18px -8px rgba(0,0,0,.5);pointer-events:none;transition:transform .3s}
-.sk.vid:hover::after{transform:scale(1.08)}
-#lb figcaption{font-family:var(--mono);font-size:.7rem;color:#d4cfc8;letter-spacing:.04em;text-align:center;max-width:min(92vw,62ch)}
-#lb figcaption .n{display:block;margin-top:.45rem;font-family:var(--body);font-size:.84rem;letter-spacing:0;line-height:1.55;color:#b8b0a6;white-space:pre-line}
-#lb .x{position:fixed;right:1.2rem;top:1.2rem;background:rgba(244,241,235,.9)}
-
-/* connect */
-/* free to take band */
-.free-band{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:'k t go' 'k d go';gap:.15rem 1.6rem;align-items:center;margin-top:1.4rem;padding:1.1rem 1.3rem;background:var(--paper-2);border-radius:6px;border:1px solid transparent;border-left:3px solid var(--terra);color:var(--ink);transition:transform .3s var(--ease),border-color .3s}
-.free-band:hover{transform:translateY(-3px);border-color:var(--rule-2);border-left-color:var(--terra);border-bottom-color:var(--rule-2)}
-.free-band .fb-k{grid-area:k;font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--terra-deep);align-self:center}
-.free-band .fb-t{grid-area:t;font-family:var(--display);font-weight:700;font-size:1.1rem;letter-spacing:-.015em;line-height:1.25}
-.free-band .fb-dot{color:var(--terra)}
-.free-band .fb-d{grid-area:d;font-size:.88rem;color:var(--ink-2);line-height:1.55;max-width:60ch}
-.free-band .fb-go{grid-area:go;font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--terra-deep);white-space:nowrap;align-self:center}
-.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.8rem}
-.cc{display:block;padding:1.1rem 1.2rem;background:var(--paper-2);border-radius:6px;border:1px solid transparent;border-top:2px solid var(--rule);transition:transform .3s var(--ease),border-color .3s}
-.cc:hover{transform:translateY(-3px);border-top-color:var(--terra)}
-.cc .k{font-family:var(--display);font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:.3rem}
-.cc .v{font-family:var(--mono);font-size:.78rem;color:var(--ink);word-break:break-all}
-
-/* footer */
-footer{overflow:hidden;padding:1.6rem 0 2rem;border-top:1px solid rgba(138,125,111,.35)}
-.wm{white-space:nowrap;font-family:var(--mono);font-weight:300;font-size:.74rem;letter-spacing:.18em;color:var(--ink-4);line-height:1;user-select:none}
-.wm span{display:inline-block;padding-right:4rem;animation:drift 60s linear infinite}
-.wm .g{color:var(--terra-deep);opacity:.8;font-style:normal}
-.foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.6rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;color:var(--ink-3)}
-.foot b{font-family:var(--display);font-weight:700;font-size:.9rem;color:var(--ink);letter-spacing:0}
-
-@media(max-width:900px){.pgrid{grid-template-columns:1fr 1fr}.cgrid{grid-template-columns:1fr 1fr}.now-grid{grid-template-columns:1fr 1fr}.now-item.w2{grid-column:span 1}.now-item.w3{grid-column:span 2}}
-@media(max-width:640px){
-  html{font-size:16px}
-  .pgrid{grid-template-columns:1fr}.card.wide{grid-template-columns:1fr;grid-template-areas:'head' 'term' 'side'}
-  .about-cols,.now-grid{grid-template-columns:1fr}.now-item.w2,.now-item.w3{grid-column:span 1}
-  .hnav{gap:1rem}.hnav ul{gap:.6rem}.hnav li a{font-size:.58rem;letter-spacing:.1em}.hnav .pd{display:none}
-  .term{grid-template-columns:1fr}
-  .hero{min-height:0;padding-top:4.5rem}
-  .foot{flex-direction:column;align-items:flex-start}
-  .free-band{grid-template-columns:1fr;grid-template-areas:'k' 't' 'd' 'go';gap:.35rem}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .track{animation:none;width:auto;overflow-x:auto}
-  .strip{mask-image:none;-webkit-mask-image:none;overflow-x:auto}
-  .rv .rule{transform:none}
-}
+.hnav,main,footer{position:relative;z-index:1}
+.case,.tools{background:rgba(239,237,228,.72)}
+/* brand mark beside the name and in the footer */
+.hnav .mark{display:inline-flex;align-items:center;gap:.6rem}
+.brand{display:block;width:1.75rem;height:1.75rem;border-radius:23%;flex:none}
+.foot p{display:flex;align-items:center;gap:.5rem}.foot .brand{width:1.15rem;height:1.15rem}
 </style>
 </head>
 <body>
-
-
-<a class="skip" href="#about">Skip to content</a>
 <div class="grid-fine" id="gridFine" aria-hidden="true"></div>
 <div class="grid-deep" id="gridDeep" aria-hidden="true"></div>
 <div class="paper" aria-hidden="true"></div>
-
-<nav class="hnav" id="hnav" aria-label="Sections">
-  <div class="bar" id="pbar"></div>
-  <a class="mark" href="#top" aria-label="Top of page">&phi;</a>
-  <ul>
-    <li><a href="#about" data-s="about">About</a></li>
-    <li><a href="#workshop" data-s="workshop">House</a></li>
-    <li><a href="#sketchbook" data-s="sketchbook">Sketchbook</a></li>
-    <li><a href="#projects" data-s="projects">Projects</a></li>
-    <li><a href="#notes" data-s="notes">Field notes</a></li>
-    <li><a href="free/">Free</a></li>
-    <li><a href="#connect" data-s="connect">Connect</a></li>
-  </ul>
-  <div class="pd" id="pdots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="hnav" aria-label="Site">
+  <div class="hnav-in">
+    <a class="mark" href="./"><img class="brand" src="favicon-192.png" alt="" width="192" height="192">Luke McCarter</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="notes/">Field notes</a></li>
+      <li><a href="about.html#sketchbook">Sketchbook</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="free/" class="cta">Free AI tools</a></li>
+    </ul>
+  </div>
 </nav>
 
-<header class="hero" id="top">
-  <div class="container wide hero-inner">
-    <p class="eyebrow">Luke McCarter &middot; Toronto</p>
-    <h1><span class="word" id="word">philomath</span><span class="trail"><span class="sizer" id="twSizer" aria-hidden="true">is &hellip;a lover of learning</span><span class="live">is <span class="tw" id="tw">&hellip;a lover of learning</span><span class="caret" aria-hidden="true"></span></span></span></h1>
-    <p class="greek" lang="el">&phi;&iota;&#769;&lambda;&omicron;&sigmaf; &mu;&alpha;&nu;&theta;&alpha;&#769;&nu;&epsilon;&iota;&nu;</p>
-    <p class="lede">Twenty years building maintenance operations in heavy industry: CMMS implementation, predictive maintenance, environmental compliance, and the data pipelines that make the invisible parts of an operation visible. Now empowered to build the tools I always imagined, surrounded by instruments, cameras, a pen full of dots, and a workbench of half-finished watches. This is the sentence I keep adding to&hellip;</p>
-    <div class="about-cols" id="about">
-      <div>
-        <h3>The creative</h3>
-        <p>Lifelong violinist and drummer, playing in Oakville Symphony and indie-rock bands. Listening habits run from Mozart to Meshuggah, Grappelli to Gojira, Brahms to Beastie Boys. Stipple artist and VW tuning enthusiast. Custom watchmaker creating full builds from sourced movements, cases, and hand-painted dials. Trained audio engineer with a project studio. The thread connecting all of it is curiosity: how things work, and how far the tools within reach can take you.</p>
-      </div>
-      <div>
-        <h3>The technical</h3>
-        <p>Self-taught technologist since my first DOS command on a Commodore 64. Built Geocities sites in HTML before Google existed. Decades of hands-on experience across personal, business, and creative software categories. Now building AI-assisted tools, industrial IoT pipelines, and workflow automation for heavy industry. Still just as curious about what the next command does. Active member of the Association for the Advancement of Artificial Intelligence (AAAI).</p>
-      </div>
-    </div>
+<main id="main">
+<section class="hero"><div class="wrap">
+  <p class="kicker">Toronto &middot; heavy industry maintenance &middot; practical AI tools</p>
+  <h1>Twenty-five years in industrial maintenance. <span class="h1-sub">Now building tools for the work I know.</span></h1>
+  <p class="lede">CMMS implementation, predictive maintenance, environmental compliance, and the data pipelines that make the invisible parts of an operation visible. Now I build practical automations, using AI tools for narrow analysis to improve workflow security and efficiency.</p>
+  <div class="actions"><a class="btn primary" href="#projects">See the projects</a><a class="btn" href="free/">Free AI tools</a></div>
+</div></section>
+
+<section class="case" id="projects"><div class="wrap">
+  <div class="case-text">
+    <div class="case-top"><p class="label">Featured project</p><span class="status live">In daily use</span></div>
+    <div class="case-head"><svg class="khub-mark" viewBox="-100 -100 200 200" aria-hidden="true"><rect x="-100" y="-100" width="200" height="200" rx="46" fill="#1b1b19" stroke="rgba(248,245,237,.2)" stroke-width="2"/><circle r="72" fill="none" stroke="rgba(248,245,237,.16)" stroke-width="2"/><g stroke-width="7" stroke-linecap="round"><line x1="0" y1="-53.3" x2="0" y2="-72" stroke="#D97757"/><line x1="46.1" y1="-26.6" x2="62.4" y2="-36" stroke="#a9c6d8"/><line x1="46.1" y1="26.6" x2="62.4" y2="36" stroke="#7fa3bd"/><line x1="0" y1="53.3" x2="0" y2="72" stroke="#7fb5ad"/><line x1="-46.1" y1="26.6" x2="-62.4" y2="36" stroke="#a9c6d8"/><line x1="-46.1" y1="-26.6" x2="-62.4" y2="-36" stroke="#5d86a3"/></g><circle cx="0" cy="-72" r="16" fill="#D97757" opacity=".3"/><circle cx="0" cy="-72" r="11" fill="#D97757"/><circle cx="62.4" cy="-36" r="11" fill="#a9c6d8"/><circle cx="62.4" cy="36" r="11" fill="#7fa3bd"/><circle cx="0" cy="72" r="11" fill="#7fb5ad"/><circle cx="-62.4" cy="36" r="11" fill="#a9c6d8"/><circle cx="-62.4" cy="-36" r="11" fill="#5d86a3"/><path d="M-17,-33 V31 M-17,9 L15,-13 M-4,0 L17,31" fill="none" stroke="#f8f5ed" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>kHub</h2></div>
+    <p class="intro">A knowledge hub that gives an AI assistant a durable, checkable memory of a job.</p>
+    <dl class="record">
+      <div><dt>What went wrong?</dt><dd>It started with the simple annoyance we're all now familiar with: having to re-explain context, no matter what memory functions were enabled, and watching the model guess what it should have known.</dd></div>
+      <div><dt>What did I build?</dt><dd>A folder of plain markdown notes I own, with one rule about which copy is the source of truth. It isn't tied to any one model: Claude, ChatGPT or Gemini read the same notes, and a single table says which model does which job, so swapping one out costs an afternoon, not a rebuild. Every session checks the notes are fresh, loads only what the question needs, and leaves a written handoff when it stops. What one session learns, the next one starts with, so the knowledge compounds instead of resetting.</dd></div>
+      <div><dt>What does it do today?</dt><dd>A chief-of-staff agent takes each ask and hands it to the helper best suited to the work, and nothing comes back until it has been checked. Scheduled helpers sit around the notes, one job each: a daily brief, a reader that summarizes documents as they arrive, a board of open work, and a health check that confirms the others ran and what they cost. Before a new learning is saved, a freshness and security check makes sure it doesn't contradict what's already there. Compute isn't getting cheaper, so the instructions are kept lean and tuned for token efficiency.</dd></div>
+      <div><dt>Where must a person step in?</dt><dd>Before anything is sent or written somewhere that matters. Every change leaves a written receipt, a second reviewer sees only the requirement and the result, and spending has limits.</dd></div>
+    </dl>
+    <a class="more" href="#" data-p="khub" role="button" aria-haspopup="dialog">More info</a><a class="more" href="free/">The pieces you can take</a>
   </div>
-</header>
+  <figure class="shot" id="khubFilm"><img src="img/khub-flow.svg" alt="Animated diagram: a prompt from any chat pulls context from the kHub vault, n8n routes it by a rules table through OpenRouter to sub-agents for research, the work, a QA check and a context-free review, and after a person approves, the results land back in kHub, on the open-work board, in the daily brief and in the receipt log" width="1040" height="440"><figcaption>One prompt, start to finish: context from the vault, routing by rules, sub-agents that check each other, and a person at the gate before anything lands. The readings illustrate a typical run.</figcaption></figure>
+</div></section>
 
-<main>
-<section class="ws" id="workshop" aria-label="The house, drawn">
-  <div class="ws-track" id="wsTrack">
-    <div class="ws-stage" id="wsStage">
-      <div class="ws-art" id="wsArt"><img class="ws-map" id="wsMap" src="img/rooms/cutaway.webp" alt="A cutaway sketch of the house: a guitar workshop, a music room, a study with two screens and the cameras, and a garage with the car and a mountain bike" width="1448" height="1086" decoding="async"><div class="ws-hots" id="wsHots"></div></div>
-      <div class="ws-detail" id="wsDetail" aria-hidden="true"></div>
-      <div class="ws-copy" id="wsCopy" aria-live="polite"></div>
-      <ol class="ws-dots" id="wsDots" aria-label="Rooms"></ol>
-      <div class="ws-hint" id="wsHint"><span>scroll to walk the house</span></div>
-    </div>
+<section class="projects"><div class="wrap">
+  <h2>Other projects</h2>
+  <div class="grid">
+    <article class="card" tabindex="0" role="button" data-p="mc" aria-haspopup="dialog"><h3>Mission Control</h3><span class="status live">In daily use</span><p>One board of open work across every chat. Each session ends with a short handoff note, and a scheduled helper turns their open items into one numbered, ranked list, so no single chat owns the to-do list.</p><p class="tech">n8n aggregator &middot; handoff notes as the source &middot; stable item ids &middot; private dashboard</p><span class="open">More info</span></article>
+    <article class="card" tabindex="0" role="button" data-p="diag" aria-haspopup="dialog"><h3>Diagnostic Assistant</h3><span class="status wip">In progress</span><p>An AI coach that walks technicians through faults on niche industrial equipment, citing the service manual as it goes.</p><p class="tech">RAG over service manuals &middot; multi-turn UI &middot; image analysis &middot; guided decision trees</p><span class="open">More info</span></article>
+    <article class="card" tabindex="0" role="button" data-p="metal" aria-haspopup="dialog"><h3>Scrap Metal ID</h3><span class="status">Parked</span><p>A prototype: point a phone at the pile and get the grade. Pre-trained on 15,000+ notated images, with corrections from the floor feeding the retraining. Parked for now.</p><p class="tech">Nyckel image classification &middot; on-device inference &middot; continuous learning</p><span class="open">More info</span></article>
   </div>
-</section>
-  <section class="strip-wrap" id="sketchbook">
-    <div class="container wide rv">
-      <div class="label">Sketchbook <span class="dim" id="skCount"></span></div>
-      <h2>Made, played, driven, drawn.</h2>
-      <p style="max-width:36rem">Sorted by the room it came out of: builds off the workbench, dots and ink off the easel, whatever is in the garage, and the photography practice that happens when a camera leaves the study. Newest first within each, and it keeps growing.</p>
-      <div class="chips" id="chips" role="group" aria-label="Filter the sketchbook"></div>
-    </div>
-    <div class="strip" id="strip">
-      <div class="track" id="track"></div>
-    </div>
-    <div class="container wide">
-      <div class="strip-foot"><span>hover to pause &middot; click to look closer</span><span>@dotmatrixwatch on Instagram</span></div>
-    </div>
-  </section>
+  <p class="also">Also parked, not forgotten: <a href="#" data-p="vr" role="button" aria-haspopup="dialog">VRespite</a>, VR sensory rooms for students who need a fast exit from overload, and immersive experiences for palliative care.</p>
+</div></section>
 
-  <section id="projects">
-    <div class="container wide rv">
-      <div class="rule" style="margin-bottom:2.4rem"></div>
-      <div class="label">Projects <span class="dim">click a card for the long version</span></div>
-      <h2>Things I'm working on</h2>
-      <div class="pgrid stag" id="pgrid">
+<section class="note" id="notes"><div class="wrap">
+  <h2 class="note-head">Field notes <span class="note-date" id="notesDate"></span></h2>
+  <p class="note-lede" id="noteLede">One short entry a week on using AI agents carefully at work: five takeaways, each linked to its source.</p>
+  <ul class="note-points" id="notePoints"></ul>
+  <a class="more" id="noteTake" href="notes/">The five takeaways</a><a class="more" href="notes/">Every week</a>
+</div></section>
 
-        <article class="card wide" tabindex="0" role="button" data-p="khub" style="--i:1" aria-haspopup="dialog">
-          <span class="open">open &rarr;</span>
-          <div class="head"><h3>kHub</h3><span class="chip live">In daily use</span></div>
-          <div class="thumb art"><img src="img/khub.svg" alt="" loading="lazy" width="640" height="360"></div>
-          <div class="side">
-            <p>A knowledge hub that gives an AI assistant a durable, checkable memory of a job. The notes are plain markdown I own; each session checks they are fresh, loads only what the question needs, and leaves a written handoff when it stops.</p>
-            <p>Around the notes sit scheduled helpers, one job each: a daily brief, a document reader, a board of open work, and a health check that confirms the others ran and what they cost. Nothing is sent or changed without a person approving it.</p>
-            <div class="tech">Plain markdown vault &middot; scheduled workflows &middot; model-agnostic gateway &middot; a receipt for every change &middot; human approval gates</div>
-          </div>
-        </article>
+<section class="tools"><div class="wrap">
+  <div class="tools-head"><img class="philo-mark" src="favicon-192.png" alt="" aria-hidden="true" width="192" height="192"><h2>Free tools</h2></div>
+  <p>Practical help with your AI tools. Everything is MIT licensed, free, and does not ask for your email.</p>
+  <ul class="tool-list">
+    <li><h3>AI Report Card</h3><p class="for">For anyone whose AI app is driving them nuts: Claude, ChatGPT or Gemini. No technical knowledge needed.</p><a class="take" href="report-card/">Get the prompt</a></li>
+    <li><h3>Setup Coach</h3><p class="for">For people who use the Claude app and would not call themselves technical.</p><a class="take" href="free/">Get the prompt</a></li>
+    <li><h3>Limble MCP: the first hour</h3><p class="for">For maintenance people who keep hearing about AI tools without anyone showing them where to start.</p><a class="take" href="free/">Open the guide</a></li>
+  </ul>
+  <a class="more" href="free/">Everything in the box</a>
+</div></section>
 
-        <article class="card" tabindex="0" role="button" data-p="diag" style="--i:2" aria-haspopup="dialog">
-          <span class="open">open &rarr;</span>
-          <div class="thumb">
-            <img src="img/da-welcome.webp" alt="" loading="lazy" width="326" height="644">
-            <img src="img/da-coach.webp" alt="" loading="lazy" width="326" height="644">
-            <img src="img/da-resources.webp" alt="" loading="lazy" width="326" height="644">
-          </div>
-          <div class="head"><h3>Diagnostic Assistant</h3><span class="chip">In progress</span></div>
-          <p>An AI coach that walks technicians through faults on niche industrial equipment, citing the service manual as it goes.</p>
-          <div class="tech">RAG over service manuals &middot; multi-turn UI &middot; image analysis &middot; guided decision trees</div>
-        </article>
+<section class="personal"><div class="wrap">
+  <h2>philomath is</h2>
+  <p class="tw-line" aria-hidden="true"><span id="tw">&hellip;a lover of learning</span><span class="tw-caret"></span></p>
+  <p>From the Greek for a lover of learning. Violinist and drummer, stipple artist, weekend watchmaker, gearhead. The thread connecting all of it is curiosity: how things work, and how far the tools within reach can take you. This is the sentence I keep adding to.</p>
+  <ul class="ends sr" id="ends"><li>a lover of learning</li><li>a weekend watchmaker</li><li>a sketch and stipple artist</li><li>a violinist and a drummer</li><li>a gearhead</li><li>always curious</li></ul>
+  <div class="photos">
+    <figure><img src="gallery/2026-movement-macro-engraved-bridge-and-balance.webp" alt="Macro photograph of a watch movement" loading="lazy" width="1600" height="960"><figcaption>Movement macro: engraved bridge and balance</figcaption></figure>
+    <figure><img src="gallery/2025-stipple-bernese-portrait.webp" alt="Stipple drawing of a dog in profile" loading="lazy"><figcaption>Stipple portrait: dog in profile</figcaption></figure>
+    <figure><img src="gallery/2026-violin-f-hole-and-bridge.webp" alt="Close photograph of a violin's f-hole and bridge" loading="lazy"><figcaption>Violin: f-hole and bridge</figcaption></figure>
+  </div>
+  <a class="more" href="about.html">Walk the house</a><a class="more" href="about.html#sketchbook">Open the sketchbook</a>
+</div></section>
 
-        <article class="card" tabindex="0" role="button" data-p="metal" style="--i:3" aria-haspopup="dialog">
-          <span class="open">open &rarr;</span>
-          <div class="thumb">
-            <img src="img/metal-capture.webp" alt="" loading="lazy" width="326" height="644">
-            <img src="img/metal-verify.webp" alt="" loading="lazy" width="326" height="644">
-          </div>
-          <div class="head"><h3>Scrap Metal ID</h3><span class="chip parked">Parked</span></div>
-          <p>A prototype: point a phone at the pile and get the grade. Trained on 15,000+ images, with corrections from the floor feeding the retraining. Parked for now.</p>
-          <div class="tech">Nyckel image classification &middot; on-device inference &middot; continuous learning &middot; ferrous + non-ferrous taxonomy</div>
-        </article>
-
-        <article class="card wide" tabindex="0" role="button" data-p="vr" style="--i:4" aria-haspopup="dialog">
-          <span class="open">open &rarr;</span>
-          <div class="head"><h3>VRespite</h3><span class="chip parked">Parked</span></div>
-          <div class="thumb mark"><img src="img/vrespite-mark-512.webp" alt="" loading="lazy" width="512" height="512"></div>
-          <div class="side">
-            <p>VR sensory rooms for students who need a fast exit from overload, and immersive experiences for palliative care. Parked, not forgotten.</p>
-            <div class="tech">360&deg; video production &middot; purpose-built VR environments &middot; clinical + educational deployment</div>
-          </div>
-        </article>
-
-      </div>
-
-      <a class="free-band rv" href="free/" id="freeBand" style="--i:5">
-        <div class="fb-k">Stuff I made for you to take</div>
-        <div class="fb-t">Practical Claude skills, given away<span class="fb-dot">.</span></div>
-        <div class="fb-d">A plugin that gives Claude durable memory of your job, a paste-in setup coach for the Claude app, and the checklist that keeps work details out of both. MIT, no email.</div>
-        <div class="fb-go">see what is in the box &rarr;</div>
-      </a>
-    </div>
-  </section>
-
-  <section class="now" id="notes">
-    <div class="container wide rv">
-      <div class="label">Field notes <span class="dim" id="notesDate"></span></div>
-      <div id="nowNotes"></div>
-    </div>
-  </section>
-
-  <section id="connect">
-    <div class="container wide rv">
-      <div class="rule" style="margin-bottom:2.4rem"></div>
-      <div class="label">Connect</div>
-      <h2>Say hello</h2>
-      <div class="cgrid stag">
-        <a class="cc" style="--i:1" href="mailto:luke@philomath.is"><div class="k">Email</div><div class="v">luke@philomath.is</div></a>
-        <a class="cc" style="--i:2" href="https://github.com/lukemccarter-ux"><div class="k">GitHub</div><div class="v">lukemccarter-ux</div></a>
-        <a class="cc" style="--i:3" href="https://linkedin.com/in/lukemccarter"><div class="k">LinkedIn</div><div class="v">lukemccarter</div></a>
-        <a class="cc" style="--i:4" href="https://www.instagram.com/dotmatrixwatch/"><div class="k">Instagram</div><div class="v">@dotmatrixwatch</div></a>
-      </div>
-    </div>
-  </section>
+<section class="contact" id="connect"><div class="wrap">
+  <h2>Say hello</h2>
+  <ul class="links">
+    <li><a href="mailto:luke@philomath.is">Email</a></li>
+    <li><a href="https://github.com/lukemccarter-ux">GitHub</a></li>
+    <li><a href="https://linkedin.com/in/lukemccarter">LinkedIn</a></li>
+    <li><a href="https://www.instagram.com/dotmatrixwatch/">Instagram</a></li>
+  </ul>
+</div></section>
 </main>
 
-<footer>
-  <div class="wm" aria-hidden="true"><span><em class="g">&phi;&iota;&#769;&lambda;&omicron;&sigmaf; &mu;&alpha;&nu;&theta;&alpha;&#769;&nu;&epsilon;&iota;&nu;</em> &nbsp;&middot;&nbsp; the sentence never finishes &nbsp;&middot;&nbsp; one dot at a time &nbsp;&middot;&nbsp; </span><span><em class="g">&phi;&iota;&#769;&lambda;&omicron;&sigmaf; &mu;&alpha;&nu;&theta;&alpha;&#769;&nu;&epsilon;&iota;&nu;</em> &nbsp;&middot;&nbsp; the sentence never finishes &nbsp;&middot;&nbsp; one dot at a time &nbsp;&middot;&nbsp; </span></div>
-  <div class="container wide foot"><b>&phi; philomath.is</b><span>Toronto &middot; 2026</span></div>
-</footer>
+<footer class="foot"><div class="wrap"><p><img class="brand" src="favicon-192.png" alt="" width="192" height="192">philomath.is &middot; Toronto &middot; 2026</p></div></footer>
 
-<dialog id="cardBig" aria-label="About"><div class="sheet big" id="cardSheet"></div></dialog>
 <dialog id="pd" aria-label="Project details"><div class="sheet" id="pdSheet"></div></dialog>
-<dialog id="lb" aria-label="Artwork"><figure class="sheet"><img id="lbImg" src="" alt=""><video id="lbVid" controls playsinline preload="none" hidden></video><figcaption id="lbCap"></figcaption><button class="x" id="lbX" aria-label="Close">&times;</button></figure></dialog>
-
-<script type="application/json" id="gallery-data"></script>
 
 <script type="application/json" id="now-data"></script>
-
+<script type="application/json" id="notes-data"></script>
 <script>
 (function(){
 'use strict';
-var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 var $ = function(s,c){return (c||document).querySelector(s)}, $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}); }
 
 /* ---------- content loader ----------
-   now.json and gallery.json are plain files in the repo, fetched at runtime on the live site.
-   build.py can inline a copy into the #now-data / #gallery-data script tags (for the Claude
-   preview and for opening the file straight from disk); an inline copy always wins. */
-function loadJSON(id, file, fallback){
+   now.json and notes/notes.json are plain files in the repo, fetched at runtime on the live site.
+   build.py can inline a copy into the #now-data / #notes-data script tags (for previews and for
+   opening the file straight from disk); an inline copy always wins. The page reads fine without either. */
+function loadJSON(id, file){
   var el = $('#'+id), txt = el ? el.textContent.trim() : '';
   if(txt){ try { return Promise.resolve(JSON.parse(txt)); } catch(e){ console.error(id+': inline JSON is invalid', e); } }
-  if(location.protocol === 'file:') return Promise.resolve(fallback);
+  if(location.protocol === 'file:') return Promise.resolve(null);
   return fetch(file, {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(file+' '+r.status); return r.json(); })
-    .catch(function(e){ console.error(file+' failed to load; check it is valid JSON', e); return fallback; });
+    .catch(function(e){ console.error(file+' failed to load; check it is valid JSON', e); return null; });
 }
 
-/* ---------- content: Now strip + hero completions (now.json) ---------- */
-var NOW = {completions:['…a lover of learning'], now:[]};
-/* ---------- typewriter: the sentence never finishes ---------- */
-function typewriter(){
-  var el = $('#tw'), list = NOW.completions||[]; if(!el||!list.length) return;
-  var sz = $('#twSizer');
-  if(sz){ sz.textContent = 'is ' + list.reduce(function(a,b){ return b.length>a.length? b : a; }, ''); }
-  if(RM){ el.textContent = list[0]; return; }
-  var i=0, txt='', dir=1, hold=0;
+/* ---------- field notes: the newest approved week (notes/notes.json); drafts never show ---------- */
+loadJSON('notes-data', 'notes/notes.json').then(function(d){
+  var e = d && (d.entries||[]).filter(function(x){ return x && x.state==='live' && x.lede; }).sort(function(a,b){ return a.id<b.id? 1 : -1; })[0];
+  if(!e) return;
+  var wk = new Date(e.week_of+'T12:00:00');
+  if(!isNaN(wk)) $('#notesDate').textContent = '\u00b7 week of '+wk.toLocaleDateString('en-CA',{month:'long',day:'numeric'});
+  var m = String(e.lede).match(/^([^:]+:)\s*([\s\S]+)$/);
+  $('#noteLede').textContent = m ? m[1] : e.lede;
+  if(m){
+    var parts = (m[2].match(/[^.!?]+[.!?]*/g)||[]).map(function(s){ s=s.trim(); return s.charAt(0).toUpperCase()+s.slice(1); }).filter(Boolean);
+    $('#notePoints').innerHTML = parts.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('');
+  }
+  $('#noteTake').href = 'notes/#'+encodeURIComponent(e.id);
+});
+
+/* ---------- the sentence that never finishes: its endings come from now.json, shown as a plain list ---------- */
+loadJSON('now-data', 'now.json').then(function(d){
+  var c = d && d.completions; if(!c || !c.length) return;
+  $('#ends').innerHTML = c.map(function(x){ return '<li>'+esc(String(x).replace(/^\u2026\s*/,''))+'</li>'; }).join('');
+  typewriter(c);
+});
+
+/* ---------- typewriter: the sentence never finishes, same rhythm as the About page ---------- */
+function typewriter(list){
+  var el = $('#tw'); if(!el || !list.length) return;
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ el.textContent = list[0]; return; }
+  var i=0, txt=list[0], dir=0, hold=0;
+  el.textContent = txt;
   function step(){
     var target = list[i];
     if(dir===1){ txt = target.slice(0, txt.length+1); el.textContent = txt;
       if(txt===target){ dir=0; hold = 2300; } return setTimeout(step, hold||(38+Math.random()*40)); }
     if(dir===0){ dir=-1; hold=0; return setTimeout(step, 2300); }
-    txt = txt.slice(0,-1); el.textContent = txt.length? txt : '…';
+    txt = txt.slice(0,-1); el.textContent = txt.length? txt : '\u2026';
     if(txt.length<=1){ dir=1; i=(i+1)%list.length; txt=''; return setTimeout(step, 320); }
     setTimeout(step, 22);
   }
   setTimeout(step, 2600);
 }
-/* ---------- field notes section: the newest approved week (notes/notes.json); the section
-   hides itself, and drops its nav item, when there is no live note yet ---------- */
-function hideNotes(){ var sec=$('#notes'); if(sec) sec.hidden=true; var nl=$('.hnav a[data-s="notes"]'); if(nl) nl.parentNode.hidden=true; }
-function renderNotes(d){
-  var box=$('#nowNotes'); if(!box) return;
-  var e=d&&(d.entries||[]).filter(function(x){ return x && x.state==='live' && x.lede; }).sort(function(a,b){ return a.id<b.id? 1 : -1; })[0];
-  if(!e){ hideNotes(); return; }
-  function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}); }
-  var wk=new Date(e.week_of+'T12:00:00'), when=isNaN(wk)? '' : 'week of '+wk.toLocaleDateString('en-CA',{month:'long',day:'numeric'});
-  var dd=$('#notesDate'); if(dd) dd.textContent=when;
-  box.innerHTML='<div class="fnote"><p>'+esc(e.lede)+'</p><a href="notes/#'+esc(e.id)+'">the takeaways &rarr;</a><a href="notes/">every week &rarr;</a></div>';
-}
-loadJSON('notes-data', 'notes/notes.json', null).then(renderNotes);
-
-loadJSON('now-data', 'now.json', NOW).then(function(data){
-  if(data && data.completions && data.completions.length) NOW = data;
-  typewriter();
-});
-
-/* ---------- title fade: the word lets go as you scroll into the room ---------- */
-(function titleFade(){ var im=$('.hero .word'), h=$('#top'); if(!im||RM) return; var last=-1;
-  function tick(){ var y=window.scrollY; if(y!==last){ var H=h.offsetHeight||600; im.style.opacity=Math.max(0,1-y/(H*.85)); last=y; } requestAnimationFrame(tick); }
-  requestAnimationFrame(tick);
-})();
-
-
-/* ---------- About cards: the creative / the technical, blown up ---------- */
-function openCard(which){
-  var dlg=$('#cardBig'), sh=$('#cardSheet'); if(!dlg||!sh) return;
-  var cols=$$('#about > div'), col=cols[which==='technical'? 1 : 0]; if(!col) return;
-  var h=$('h3',col), p=$('p',col);
-  var go = which==='technical'? '<a href="#projects">the projects &rarr;</a><a href="notes/">field notes &rarr;</a><a href="free/">stuff I made for you to take &rarr;</a>' : '<a href="#sketchbook">the sketchbook &rarr;</a>';
-  sh.innerHTML='<button class="x" type="button" aria-label="Close">&times;</button><div class="k">'+(which==='technical'? 'The study' : 'The loud room')+'</div><h3></h3><p></p><div class="go">'+go+'</div>';
-  $('h3',sh).textContent=h? h.textContent : ''; $('p',sh).textContent=p? p.textContent : '';
-  $('.x',sh).addEventListener('click',function(){ dlg.close(); });
-  $$('.go a',sh).forEach(function(a){ a.addEventListener('click',function(){ dlg.close(); }); });
-  if(!dlg._wired){ dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); }); dlg._wired=true; }
-  dlg.showModal();
-}
-
-/* ---------- the house: scroll zooms the cutaway from room to room; each room has its own sketch ---------- */
-(function house(){
-  var sec=$('#workshop'), track=$('#wsTrack'), stage=$('#wsStage'), art=$('#wsArt'), map=$('#wsMap'), hots=$('#wsHots'), det=$('#wsDetail'), copy=$('#wsCopy'), dots=$('#wsDots'), hint=$('#wsHint');
-  if(!sec) return;
-  var IW=1448, IH=1086;
-  /* box: x,y,w,h in the cutaway's pixels. img: the room's own sketch, shown when the camera settles there. */
-  var STOPS=[
-    {id:'house',  k:'The house',   h:'Everything under one roof.',          t:'Obvz not a real floor plan, but an overview of the rooms I like to spend time working away in&hellip;', pos:'t', cover:true},
-    {id:'study',  k:'Projects',    h:'The study.',                           t:'A dedicated workspace for playing with workflows, with the tools required for photo and 360 video editing: a Canon R10, an Insta360 R1 and the liquid-cooled case required to keep all the good editing software running.', pos:'r', box:[70,420,530,410], img:'img/rooms/study.webp', href:'#projects', card:'technical', f:[43,39], extra:'<a href="#sketchbook" data-room="lens">through the lens &rarr;</a>'},
-    {id:'shelf',  k:'To take',    h:'The shelf.',                           t:'Where the things I&rsquo;ve built go to be taken: practical Claude skills, free and with no sign-up. A few are up now, more going on the shelf soon.', pos:'r', box:[590,340,280,320], href:'free/'},
-    {id:'bench',  k:'Builds',      h:'The workbench.',                       t:'Where the guitars get rewired and the watches get taken apart, usually at the same time. There is always a build or two on the go and a dial waiting on paint. Nothing on this bench is ever quite finished, and I&rsquo;m fine with that.', pos:'l', box:[90,90,700,370], img:'img/rooms/guitar-bench.webp', href:'#sketchbook', room:'workbench', f:[46,52]},
-    {id:'easel',  k:'Sketchbook',  h:'The easel.',                           t:'Stipple, pencil, the occasional watch dial. Whatever is under the pen right now, and everything before it.', pos:'r', box:[540,80,110,160], href:'#sketchbook', room:'easel', z:1.5},
-    {id:'music',  k:'Music',       h:'The loud room.',                       t:'A rehearsal and recording space, ready for whenever inspiration may strike.', pos:'l', box:[780,60,620,340], img:'img/rooms/music-room.webp', href:'#about', card:'creative', f:[52,46]},
-    {id:'garage', k:'',            h:'The Garage',                           t:'My GTI project, mountain bike and the tools to get greasy.', pos:'l', box:[900,330,520,490], img:'img/rooms/garage.webp', href:'#sketchbook', room:'garage', f:[45,62],
-      notes:['2017 Volkswagen GTI Performance','EQT Stage 2 ECU Tune, 93 Oct','EQT TCU Tune','APR Open Intake','APR Turbo Inlet','IE Downpipe','CTS Exhaust','H&amp;R Sport Springs on OEM DCC']}
-  ];
-  sec.style.setProperty('--stops', STOPS.length);
-  var cams=[], cur=-1, SW=0, SH=0, raf=0, lastP=-1, imgs={};
-  function smooth(t){ return t*t*(3-2*t); }
-  /* dwell easing: hold near each room (flat shoulders), move briskly through the middle.
-     DWELL is the fraction of each room-to-room span spent parked at each end. */
-  var DWELL=0.30, PUSH=0.16;
-  var CREEP=0.14;   /* share of each span the camera keeps drifting through while it is parked: always some motion */
-  function dwell(u){ var d; if(u<=DWELL) d=0; else if(u>=1-DWELL) d=1; else { var m=(u-DWELL)/(1-2*DWELL); d=m*m*(3-2*m); } return d*(1-CREEP)+u*CREEP; }
-  function fit(){
-    SW=stage.clientWidth; SH=stage.clientHeight; cams=[];
-    STOPS.forEach(function(st){
-      var sc, cx, cy;
-      if(st.cover){ sc=Math.min(SW/IW, SH/IH)*1.02; cx=IW/2; cy=IH/2; }
-      else { var bx=st.box, pad=SW<700? 1.15:1.35; sc=Math.min(SW/(bx[2]*pad), SH/(bx[3]*pad)); sc=Math.min(sc, 2.2*(st.z||1)); sc=Math.max(sc, Math.min(SW/IW,SH/IH)); cx=bx[0]+bx[2]/2; cy=bx[1]+bx[3]/2; }
-      var shift = st.pos==='l'? SW*.13 : st.pos==='r'? -SW*.13 : 0; if(SW<700||st.cover) shift=0;
-      cams.push({s:sc, x:SW/2-cx*sc+shift, y:SH/2-cy*sc});
-    });
-    lastP=-1; render();
-  }
-  function setCopy(i){
-    if(i===cur) return; cur=i; var st=STOPS[i];
-    copy.className='ws-copy '+st.pos;
-    copy.innerHTML=(st.k? '<div class="k">'+st.k+'</div>':'')+'<h2>'+st.h+'</h2><p>'+st.t+'</p>'+(st.notes? '<ul class="spec">'+st.notes.map(function(n){return '<li>'+n+'</li>'}).join('')+'</ul>':'')+(st.href? '<a href="'+st.href+'"'+(st.card? ' data-card="'+st.card+'"':'')+(st.room? ' data-room="'+st.room+'"':'')+'>'+(st.room? 'see the work':'enter')+' &rarr;</a>':'')+(st.extra? ' &nbsp; '+st.extra:'');
-    $$('button',dots).forEach(function(b,k){ b.classList.toggle('on',k===i); b.setAttribute('aria-current', k===i? 'true':'false'); });
-    hint.style.opacity = i===0? 1 : 0;
-    if(st.img && !imgs[st.id]){ var im=new Image(); im.src=st.img; im.alt=''; im.decoding='async'; imgs[st.id]=im; det.innerHTML=''; det.appendChild(im); }
-    else if(st.img){ det.innerHTML=''; det.appendChild(imgs[st.id]); }
-  }
-  function render(){
-    raf=0; if(!cams.length) return;
-    var r=track.getBoundingClientRect(), span=r.height-SH, p=span>0? Math.min(1,Math.max(0,-r.top/span)):0;
-    p*=(STOPS.length-1); if(p===lastP) return; lastP=p;
-    var i=Math.min(STOPS.length-2, Math.floor(p)), t=dwell(p-i), a=cams[i], b=cams[i+1];
-    var s=a.s+(b.s-a.s)*t, x=a.x+(b.x-a.x)*t, y=a.y+(b.y-a.y)*t;
-    art.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) scale('+s.toFixed(4)+')';
-    /* copy and room sketch stay full through the dwell band, then fade in the moving middle */
-    var near=Math.round(p), w=Math.max(0, 1-Math.max(0, Math.abs(p-near)-DWELL*.8)/.22);
-    setCopy(near);
-    copy.style.opacity=w.toFixed(2);
-    /* the room's own sketch fades in as the camera settles; the cutaway dims under it */
-    var st=STOPS[near], dw = st.img? Math.max(0, (w-.35)/.65) : 0;
-    det.style.opacity=dw.toFixed(2);
-    /* push in on the room sketch for as long as it is on screen: 1.00 as it fades in, about 1.16 as it fades away */
-    var im=imgs[st.id]; if(im && dw>0){ var fo=st.f||[50,50], k=1+PUSH*Math.min(1,Math.max(0,(p-near+.5))); im.style.transformOrigin=fo[0]+'% '+fo[1]+'%'; im.style.transform='scale('+k.toFixed(4)+')'; }
-    map.style.opacity=(1-dw*.85).toFixed(2);
-  }
-  function go(i){ var top=track.getBoundingClientRect().top+scrollY, span=track.offsetHeight-SH; glideTo(top+span*i/(STOPS.length-1)); }
-  if(RM || !('IntersectionObserver' in window)){ sec.classList.add('still');
-    var ul=document.createElement('ul'); ul.className='ws-list'; ul.innerHTML=STOPS.filter(function(s){return s.href}).map(function(s){return '<li><a href="'+s.href+'">'+s.k+'</a></li>'}).join(''); sec.appendChild(ul); return; }
-  /* hit areas over the rooms: click when the camera is there enters the section, otherwise walks there */
-  STOPS.forEach(function(st,i){ if(!st.box) return; var h=document.createElement('a'); h.href=st.href||'#'; h.setAttribute('aria-label',st.k||st.h);
-    h.style.left=st.box[0]+'px'; h.style.top=st.box[1]+'px'; h.style.width=st.box[2]+'px'; h.style.height=st.box[3]+'px';
-    h.addEventListener('click',function(e){ if(cur!==i){ e.preventDefault(); go(i); } else if(st.card){ e.preventDefault(); openCard(st.card); } else if(!st.href){ e.preventDefault(); } else if(st.room && window.skRoom){ window.skRoom(st.room); } }); hots.appendChild(h); });
-  dots.innerHTML=STOPS.map(function(st){ return '<li><button type="button" aria-label="'+(st.k||st.h)+'"><i></i></button></li>'; }).join('');
-  copy.addEventListener('click',function(e){ var a=e.target.closest('[data-card]'); if(a){ e.preventDefault(); openCard(a.getAttribute('data-card')); return; } var r=e.target.closest('[data-room]'); if(r && window.skRoom) window.skRoom(r.getAttribute('data-room')); });
-  $$('button',dots).forEach(function(b,i){ b.addEventListener('click',function(){ go(i); }); });
-  STOPS.forEach(function(st){ if(st.img){ var im=new Image(); im.src=st.img; im.alt=''; im.decoding='async'; imgs[st.id]=im; } });   /* warm the cache */
-  if(map.complete) fit(); else map.addEventListener('load', fit);
-  addEventListener('resize',function(){ clearTimeout(fit._t); fit._t=setTimeout(fit,120); });
-  addEventListener('scroll',function(){ if(!raf) raf=requestAnimationFrame(render); },{passive:true});
-})();
-
-/* ---------- eased glide: the browser finishes a native smooth jump in well under a second
-   whatever the distance, which sprints the camera across the house. Anchor clicks glide
-   instead: ~1.0s short hops up to ~2.3s long jumps, gentle in and out. Hand scrolling,
-   wheel, touch and keys cancel a glide immediately and are never intercepted. */
-var glideRaf=0;
-function glideCancel(){ if(glideRaf){ cancelAnimationFrame(glideRaf); glideRaf=0; } }
-['wheel','touchstart'].forEach(function(ev){ addEventListener(ev, glideCancel, {passive:true}); });
-addEventListener('keydown', function(e){ if(['PageUp','PageDown','Home','End','ArrowUp','ArrowDown',' '].indexOf(e.key)>=0) glideCancel(); });
-function glideTo(y){
-  y=Math.max(0, Math.min(y, document.documentElement.scrollHeight-innerHeight));
-  if(RM){ scrollTo(0,y); return; }
-  glideCancel();
-  var from=scrollY, dist=y-from; if(Math.abs(dist)<2) return;
-  var dur=Math.min(2300, Math.max(1000, Math.abs(dist)*.62)), t0=performance.now();
-  (function step(now){
-    var t=Math.min(1,(now-t0)/dur), e=t<.5? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
-    scrollTo(0, from+dist*e);
-    glideRaf = t<1? requestAnimationFrame(step) : 0;
-  })(t0);
-}
-document.addEventListener('click', function(e){
-  if(e.defaultPrevented || e.button!==0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-  var a=e.target.closest('a[href^="#"]'); if(!a) return;
-  var id=a.getAttribute('href').slice(1), t=id && document.getElementById(id); if(!t) return;
-  e.preventDefault();
-  glideTo(t.getBoundingClientRect().top + scrollY);
-  if(history.pushState) history.pushState(null,'','#'+id);
-});
-
-/* ---------- grid depth: the dot layers drift slower than the page (fine .12x, coarse .3x),
-   so page, near dots and far dots read as three planes. Each translate wraps at its own
-   pattern period, so the fixed layers never run out of slack however long the page gets. */
-(function depth(){
-  var fine=$('#gridFine'), deep=$('#gridDeep'); if(RM||(!fine&&!deep)) return; var last=-1;
-  function tick(){ var y=window.scrollY; if(y!==last){
-    if(fine) fine.style.transform='translateY('+(-((y*.12)%24)).toFixed(2)+'px)';
-    if(deep) deep.style.transform='translateY('+(-((y*.3)%96)).toFixed(2)+'px)';
-    last=y; } requestAnimationFrame(tick); }
-  requestAnimationFrame(tick);
-})();
-
-/* ---------- nav: show after hero, active section, progress ---------- */
-(function nav(){
-  var nav=$('#hnav'), bar=$('#pbar'), links=$$('.hnav li a[data-s]'), pd=$$('#pdots i'), hero=$('#top');
-  var secs = links.map(function(a){return $('#'+a.dataset.s)});
-  new IntersectionObserver(function(en){ nav.classList.toggle('show', !en[0].isIntersecting && window.scrollY>200); },{threshold:0, rootMargin:'-60px 0px 0px 0px'}).observe(hero);
-  var io = new IntersectionObserver(function(en){ en.forEach(function(e){ if(e.isIntersecting){ var id=e.target.id; links.forEach(function(a){a.classList.toggle('on', a.dataset.s===id)}); } }); },{rootMargin:'-45% 0px -50% 0px'});
-  secs.forEach(function(s){ if(s) io.observe(s); });
-  function prog(){ var max=document.documentElement.scrollHeight-innerHeight, p=max>0? Math.min(1, scrollY/max):0; bar.style.transform='scaleX('+p+')';
-    var y=scrollY+innerHeight*.5; secs.forEach(function(s,i){ if(!s||!pd[i]) return; pd[i].classList.toggle('f', s.offsetTop<=y); }); }
-  addEventListener('scroll', prog, {passive:true}); prog();
-})();
-
-/* ---------- reveal on scroll (only for what starts below the fold) ---------- */
-(function reveal(){
-  var els=$$('.rv'); if(RM){ els.forEach(function(e){e.classList.add('in')}); return; }
-  var io=new IntersectionObserver(function(en){ en.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.12});
-  els.forEach(function(e){ if(e.getBoundingClientRect().top < innerHeight*.9){ e.classList.add('in'); e.style.animation='none'; $$('.stag > *',e).forEach(function(c){c.style.animation='none'}); } else io.observe(e); });
-  /* living terminal */
-  var term=$('#term'); if(!term) return;
-  if(term.getBoundingClientRect().top < innerHeight) return; /* already on screen: leave it at rest */
-  var tio=new IntersectionObserver(function(en){ if(!en[0].isIntersecting) return; term.classList.add('go'); tio.disconnect();
-    $$('[data-n]',term).forEach(function(b){ var n=+b.dataset.n, s=performance.now(); (function up(now){ var p=Math.min(1,(now-s)/1400); b.textContent=Math.round(n*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(up); else b.textContent=n; })(s); });
-  },{threshold:.4}); tio.observe(term);
-})();
-
-/* ---------- sketchbook strip: driven by gallery.json ----------
-   Image entry:  src = gallery/file.webp, cap, tags (art, watches, guitars, music, cars, projects), date, optional rooms (workbench, easel, garage, lens)
-   Video entry:  type = video, src = gallery/clip.mp4, poster = gallery/clip.webp, cap, tags, date
-   Newest first; tools/import_media.py writes these for you. */
-var GAL = [];
-function esc(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function strip(){
-  var tr=$('#track'), chips=$('#chips'), count=$('#skCount'); if(!tr) return;
-  /* The chips are the rooms of the house. An entry can name its rooms itself ("rooms": ["workbench"]);
-     otherwise they follow from its tags: anything hand-drawn goes on the easel; watches and guitars being
-     worked on go to the workbench; cars to the garage; and the photography practice (instruments, bands,
-     whatever the camera from the study was pointed at) goes under Through the lens. */
-  var TAGS=[['all','All'],['workbench','Workbench'],['easel','Easel'],['garage','Garage'],['lens','Through the lens']];
-  function rooms(g){ if(g.rooms && g.rooms.length) return g.rooms; var t=g.tags||[], has=function(x){ return t.indexOf(x)>=0; }, r=[];
-    if(has('art')) return ['easel'];
-    if(has('watches') || (has('guitars') && !has('music')) || has('projects')) r.push('workbench');
-    if(has('music')) r.push('lens');
-    if(has('cars')) r.push('garage');
-    return r; }
-  var present = {}; GAL.forEach(function(g){ rooms(g).forEach(function(t){ present[t]=1; }); });
-  var cur='all';
-  function isVid(g){ return g.type==='video' || /\.(mp4|webm|mov)$/i.test(g.src||''); }
-  function thumb(g){ return isVid(g) ? (g.poster||'') : g.src; }
-  function items(){ return cur==='all'? GAL : GAL.filter(function(g){ return rooms(g).indexOf(cur)>=0; }); }
-  function render(){
-    /* copies is always even so translateX(-50%) lands on a whole copy and the loop is seamless */
-    var list=items(), n=list.length, copies = RM? 1 : 2*Math.max(1, Math.ceil(7/Math.max(1,n))), html='';
-    for(var c=0;c<copies;c++) list.forEach(function(g,i){
-      var dim = (g.w && g.h) ? ' width="'+(+g.w)+'" height="'+(+g.h)+'"' : '';
-      html += '<button class="sk'+(isVid(g)?' vid':'')+'" type="button" data-i="'+GAL.indexOf(g)+'"'+(c>0?' tabindex="-1" aria-hidden="true"':'')+'><img src="'+esc(thumb(g))+'" alt="'+esc(g.cap)+'"'+dim+' loading="'+(i<4?'eager':'lazy')+'"><span class="cap">'+esc(g.cap)+'</span></button>';
-    });
-    tr.innerHTML = html;
-    if(count) count.textContent = n+' of '+GAL.length;
-    /* constant drift speed (px per second) whatever the filter: the loop travels half the track, so duration = (track/2)/SPEED.
-       The duration must be set AFTER the animation restart; the shorthand reset would wipe it otherwise. */
-    var SPEED = 44;
-    function pace(){ if(RM) return; tr.style.animationDuration = Math.max(20, (tr.scrollWidth/2)/SPEED)+'s'; }
-    requestAnimationFrame(function(){ if(RM) return; tr.style.animation='none'; void tr.offsetWidth; tr.style.animation=''; pace();
-      /* width/height attributes make the layout right before the images arrive; re-pace once they have, for entries without them */
-      var imgs=$$('img',tr), left=imgs.length; if(!left) return;
-      imgs.forEach(function(im){ function done(){ if(--left===0) pace(); } if(im.complete) done(); else { im.addEventListener('load',done,{once:true}); im.addEventListener('error',done,{once:true}); } });
-    });
-  }
-  if(chips){ chips.innerHTML=''; TAGS.forEach(function(t){ if(t[0]!=='all' && !present[t[0]]) return;
-    var b=document.createElement('button'); b.type='button'; b.textContent=t[1]; b.dataset.t=t[0]; if(t[0]===cur) b.className='on';
-    b.addEventListener('click', function(){ pick(t[0]); });
-    chips.appendChild(b); }); }
-  function pick(t){ if(t!=='all' && !present[t]) t='all'; cur=t; if(chips) $$('button',chips).forEach(function(x){ x.classList.toggle('on', x.dataset.t===cur); }); render(); }
-  window.skRoom=pick;   /* the house rooms open the sketchbook already filtered to their own work */
-  render();
-  var lb=$('#lb'), img=$('#lbImg'), vid=$('#lbVid'), cap=$('#lbCap');
-  function closeLb(){ lb.close(); }
-  tr.addEventListener('click', function(e){ var b=e.target.closest('.sk'); if(!b) return; var g=GAL[+b.dataset.i]; if(!g) return;
-    if(isVid(g)){ img.hidden=true; img.removeAttribute('src'); vid.hidden=false; vid.poster=g.poster||''; vid.src=g.src; vid.load(); }
-    else { vid.hidden=true; vid.pause(); vid.removeAttribute('src'); img.hidden=false; img.src=g.src; img.alt=g.cap||''; }
-    lb.querySelector('figure').classList.toggle('has-note', !!g.note); cap.innerHTML = '<span class="c"></span>'+(g.note? '<span class="n"></span>':''); $('.c',cap).textContent=(g.cap||'')+(g.date? ' · '+g.date : ''); if(g.note) $('.n',cap).textContent=g.note; lb.showModal();
-    if(isVid(g)){ var pl = vid.play(); if(pl && pl.catch) pl.catch(function(){}); } });
-  $('#lbX').addEventListener('click', closeLb);
-  lb.addEventListener('click', function(e){ if(e.target===lb) closeLb(); });
-  lb.addEventListener('close', function(){ vid.pause(); vid.removeAttribute('src'); vid.load(); });
-}
-loadJSON('gallery-data', 'gallery.json', []).then(function(data){ GAL = Array.isArray(data)? data : []; strip(); });
 
 /* ---------- project sheets ---------- */
 var P = {
+  mc: {t:'Mission Control', c:'live', s:'In daily use', shots:[['img/mission-control.svg','Illustration of the Mission Control board: counts and tabs across the top, one open card with its recommended next action, a snooze note, a question and the reply that came back with a linked document, buttons to save, mark done, snooze and add a doc, and two collapsed cards. Sample cards, not real data',3]],
+    body:['AI chats forget, and the work they start does not finish itself. Mission Control is the board that holds what is still open. Every session ends by writing a short handoff note. Each weekday a scheduled helper reads those notes, files every open item once under a stable id, ranks them, and writes one status file. A private dashboard shows that file. Nothing on the board is typed there by hand.','What makes it useful is what it refuses to do. It never invents an item: every line traces back to a dated note. An item closes when a later note says it is closed, or when I press done. It marks the items that have gone stale, and it says which decisions are waiting on me rather than on the system. The board itself stays private; the picture above is an illustration with sample items, not a screenshot.'],
+    tech:'n8n scheduled aggregator · Handoff notes as the single source · Stable ids and priority bands · Stale-item detection · Private dashboard',
+    link:['mission-control/','watch it run and take the starter kit']},
   diag: {t:'Diagnostic Assistant', c:'', s:'In progress', shots:[['img/da-welcome.webp','First-run onboarding: user guide walkthrough and diagnostic setup',1],['img/da-coach.webp','AI diagnostic in action: photo submitted, visual guide with manual reference returned',1],['img/da-resources.webp','Resources: manuals, troubleshooting guides, remediation history with verified resolutions',1]],
     body:['An AI diagnostic coach that walks maintenance technicians through fault identification and repair on niche industrial equipment. Built around manufacturer service manuals for an industrial wire strapping system; the kind of machine where institutional knowledge lives in one person’s head until they retire. The interface guides rather than guesses: asking for specific photos mid-conversation, presenting conditional decision trees, and citing exact manual references.'],
     tech:'RAG over manufacturer service manuals · Multi-turn conversational UI · In-context image analysis · Guided decision trees with conditional branching · Per-equipment knowledge base'},
@@ -788,7 +364,7 @@ var P = {
     tech:'Plain markdown vault \u00b7 scheduled workflows \u00b7 model-agnostic gateway \u00b7 a receipt for every change \u00b7 independent review \u00b7 spending limits \u00b7 human approval gates',
     link:['free/','the pieces you can take']},
   metal: {t:'Scrap Metal ID', c:'parked', s:'Parked', shots:[['img/metal-capture.webp','Capture interface: camera or upload for on-the-spot classification',1],['img/metal-verify.webp','AI prediction with expert verification: correct or reclassify to retrain',1],['img/nyckel-dashboard.webp','ML dashboard: accuracy across material categories',0]],
-    body:['A prototype mobile classification tool built to help yard workers identify scrap metal grades on the spot. Trained on 15,000+ images using Nyckel, reaching 98 to 99% accuracy on broad material categories and 78%+ on subcategories and contamination detection. It was designed to improve with use: expert corrections on the floor feed back into the training pipeline. Parked for now.'],
+    body:['A prototype mobile classification tool built to help yard workers identify scrap metal grades on the spot. Pre-trained on 15,000+ notated images using Nyckel, reaching 98 to 99% accuracy on broad material categories and 78%+ on subcategories and contamination detection. It was designed to improve with use: expert corrections on the floor feed back into the training pipeline. Parked for now.'],
     tech:'Custom ML image classification (Nyckel) · On-device inference · Continuous learning from expert corrections · Workflow-integrated capture/classify/confirm UX · Ferrous + non-ferrous multi-grade taxonomy'},
   vr: {t:'VRespite', c:'parked', s:'Parked', shots:[['img/vrespite-lockup-480.webp','VRespite logo',2],['img/vr-headset.svg','VR headset, ink and stipple',0]],
     body:['VR applications with two focus areas: rapid-access sensory environments for students experiencing autism-related sensory overloads at school, and custom-built immersive experiences for long-term and palliative care patients. Validated ROI thesis with Peel Region special education teachers and a Toronto District School Board senior manager.','Three-person founding team: prototyping and production (Luke), business development (Sr. Director, Canadian division of a publicly traded company), and operations/legal (M.B.A., Chief of Staff, global IT company).'],
@@ -797,18 +373,36 @@ var P = {
 (function sheets(){
   var dlg=$('#pd'), sh=$('#pdSheet'), lastFocus=null;
   function open(key){ var p=P[key]; if(!p) return;
-    var h='<button class="x" aria-label="Close">&times;</button><div class="head"><h3>'+p.t+'</h3><span class="chip '+p.c+'">'+p.s+'</span></div>';
-    if(p.shots.length){ h+='<div class="shots">'+p.shots.map(function(s){return '<img src="'+s[0]+'" alt="'+s[1]+'" class="'+(s[2]===1?'phone':s[2]===2?'logo':'wide')+'" loading="lazy">'}).join('')+'</div>'; }
+    var h='<button class="x" aria-label="Close">&times;</button><div class="head"><h3>'+p.t+'</h3><span class="status '+(p.c==='live'?'live':p.c==='parked'?'':'wip')+'">'+p.s+'</span></div>';
+    if(p.shots.length){ h+='<div class="shots">'+p.shots.map(function(s){return '<img src="'+s[0]+'" alt="'+s[1]+'" class="'+(s[2]===1?'phone':s[2]===2?'logo':s[2]===3?'full':'wide')+'" loading="lazy">'}).join('')+'</div>'; }
     h+=p.body.map(function(b){return '<p>'+b+'</p>'}).join('');
     h+='<div class="tech">'+p.tech+'</div>';
-    if(p.link) h+='<a class="more" href="'+p.link[0]+'" target="_blank" rel="noopener">'+p.link[1]+' &rarr;</a>';
+    if(p.link) h+='<a class="more" href="'+p.link[0]+'">'+p.link[1]+'</a>';
     sh.innerHTML=h; lastFocus=document.activeElement; dlg.showModal(); sh.scrollTop=0; $('.x',sh).focus();
   }
-  $$('.card').forEach(function(c){ c.addEventListener('click', function(){open(c.dataset.p)}); c.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(c.dataset.p); } }); });
+  $$('[data-p]').forEach(function(c){
+    c.addEventListener('click', function(e){ e.preventDefault(); open(c.dataset.p); });
+    c.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(c.dataset.p); } });
+  });
   dlg.addEventListener('click', function(e){ if(e.target===dlg || e.target.classList.contains('x')) dlg.close(); });
   dlg.addEventListener('close', function(){ if(lastFocus&&lastFocus.focus) lastFocus.focus(); });
 })();
 })();
 </script>
+<script>
+/* the dot grids slide a little as the page scrolls, the far one faster than the near one. Each moves by less than one
+   pattern period, so the fixed layers never run out of slack however long the page gets. */
+(function depth(){
+  var fine=document.getElementById('gridFine'), deep=document.getElementById('gridDeep'),
+      RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches; if(RM||(!fine&&!deep)) return; var last=-1;
+  function tick(){ var y=window.scrollY; if(y!==last){
+    if(fine) fine.style.transform='translateY('+(-((y*.12)%24)).toFixed(2)+'px)';
+    if(deep) deep.style.transform='translateY('+(-((y*.3)%96)).toFixed(2)+'px)';
+    last=y; } requestAnimationFrame(tick); }
+  requestAnimationFrame(tick);
+})();
+</script>
+<script src="js/khub-film.js" defer></script>
+<script src="js/khub-map.js" defer></script>
 </body>
 </html>
