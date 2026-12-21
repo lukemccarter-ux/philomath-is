@@ -1,0 +1,35 @@
+# Mission Control starter kit
+
+A small board for the work your AI chats start and do not finish. One page, no account, no install. MIT licensed.
+
+## What is in the kit
+
+- `board.html`: the board. Open it in a browser. It comes with sample cards and keeps your cards in that browser.
+- `pickup-prompt.txt`: the prompt that turns any AI chat into the board's helper. The board has a button that copies it.
+- `guide.txt`: this page.
+
+## The daily rhythm
+
+1. **End a chat with a handoff note.** Ask the chat: "Write a handoff note: what is still open, in plain words." Keep the note.
+2. **Run a pickup.** On the board press "Export board file". In an AI chat, paste the pickup prompt, attach the file, and paste your handoff notes under it. The chat returns the board with new cards filed, your questions answered and the documents you asked for written.
+3. **Import.** Press "Import board file" and choose the file the chat gave you (save its JSON as `board.json`).
+4. **Work your cards.** Open a card, read the recommended next action, then do one of four things: type a note or a question, ask for a document, snooze it to a date, or press Done.
+
+## Working a card
+
+- **Note or question.** Type it and press Save. A question gets its answer at the next pickup, on the same card.
+- **+ Instructions, + Doc, + Message, + Prompt.** Type what you want in the box and press one of these. The request waits on the card; the next pickup writes it and attaches it. Click the document's name to read or copy it.
+- **Snooze.** Pick when it should come back. It leaves the Today list and returns on that date, marked "back from snooze".
+- **Done.** Closes the card. It stays in the Done list.
+
+## What the helper may and may not do
+
+The pickup prompt tells the AI: never invent a card, never mark anything done, never delete, never change your notes. You stay the one who closes things. If a pickup comes back wrong, do not import it; your board is unchanged until you do.
+
+## Where your data lives
+
+In your browser's storage for the address you opened `board.html` from, and in the board files you export. Nothing is sent anywhere by the page. Clearing your browser data clears the board, so export a board file now and then; that file is your backup.
+
+## Going further
+
+The page is plain HTML and JavaScript in one file, so you can read it and change it. The same idea scales up: a scheduled job can read handoff notes from a folder and write the board file for you, which is how the author's own board runs.
