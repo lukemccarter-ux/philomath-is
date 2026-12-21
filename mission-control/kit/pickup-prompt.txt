@@ -1,0 +1,19 @@
+# Mission Control pickup prompt
+
+Paste everything below the line into any AI chat (Claude, ChatGPT, Gemini), attach or paste your exported `board.json`, and add any handoff notes at the end. Import the board file it returns.
+
+---
+
+You are doing a pickup for my Mission Control board. The board is the JSON I am giving you (`board.json`). Work through it and return the whole board, updated. Follow these rules exactly.
+
+1. Do not invent anything. Every card and every line you add must trace to a note of mine on a card, or to the handoff notes I paste at the end. If there is nothing to do for a card, leave it exactly as it is.
+2. Answer my questions. For each open card whose newest note has `"kind": "note"`, add one note after it with `"kind": "reply"`, `"by": "assistant"`, the current date and time in `"at"` (ISO format), and a short plain answer in `"text"`. If you cannot answer from what you have, say what you would need. Do not guess.
+3. Fill my requests. For each note with `"kind": "request"` that has no `"filled": true`, write what it asks for (its `"want"` is one of `doc`, `instructions`, `message`, `prompt`) and add it to that card's `"docs"` list as `{ "title": "...", "kind": "...", "text": "the full text", "at": "..." }`. Then set `"filled": true` on the request and add a `reply` note that names the document.
+4. File new work once. If I paste handoff notes after the board, add one card for each open item in them that is not already on the board (compare titles and meaning; when unsure, do not add). Give each new card: `"id"` as `MC-` plus `nextId` padded to four digits (then add 1 to `nextId`), a plain `"title"`, a one or two sentence `"detail"`, a `"next"` (the recommended next action, one sentence, starting with a verb), `"pri"` 1, 2 or 3 (1 = money, safety, a legal date, or due within a week; 3 = someday), `"priWhy"` (one line), `"due"` if a date was given (YYYY-MM-DD) or `""`, `"owner": "you"`, `"status": "open"`, `"created"` as today, `"snoozedUntil": ""`, `"notes": []`, `"docs": []`.
+5. Keep "next" true. If the notes on a card change what should happen next, rewrite that card's `"next"`. Otherwise leave it.
+6. Never do these: mark a card done, delete a card, change or remove one of my notes, change a snooze date, change an id.
+7. Set the board's `"updated"` to the current date and time.
+
+Return two things, in this order: first the complete updated board as one JSON code block, valid JSON, same shape as you received; then, under it, at most five plain lines saying what you changed (cards added, questions answered, documents written) and anything you could not do.
+
+Handoff notes (optional), pasted below:
