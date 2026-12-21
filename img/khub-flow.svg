@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 440" role="img" aria-label="Animated diagram: a prompt from any chat pulls context from the kHub vault, n8n routes it by a rules table through OpenRouter to sub-agents for research, the work, a QA check and a context-free review, and after a person approves, the results land back in kHub, on the open-work board, in the daily brief and in the receipt log">
+  <defs>
+    <style>
+      .t{font-family:'DM Mono','Consolas','Menlo',monospace;font-size:10px;fill:#45443e;letter-spacing:.02em}
+      .tl{font-family:'DM Mono','Consolas','Menlo',monospace;font-size:10px;fill:#e6e2d6;letter-spacing:.02em}
+      .h{font-family:'Public Sans','Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:13.5px;fill:#292925;letter-spacing:-.01em}
+      .hl{font-family:'Public Sans','Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:13.5px;fill:#f8f5ed;letter-spacing:-.01em}
+      .k{font-family:'DM Mono','Consolas','Menlo',monospace;font-size:9px;fill:#6f302c;letter-spacing:.14em}
+      .box{fill:#f8f5ed;stroke:#cec9bb;stroke-width:1}
+      .dark{fill:#232320;stroke:#232320}
+      .flow{fill:none;stroke:#a8a291;stroke-width:1.2}
+      .gate{fill:none;stroke:#813c37;stroke-width:1.4;stroke-dasharray:3 4}
+      .acc{fill:none;stroke:#813c37;stroke-width:1.4;stroke-dasharray:3 4}
+      .dot{fill:#813c37}
+      .p{fill:#813c37}
+      .live{animation:glow 6s ease-in-out infinite}
+      @keyframes glow{0%,100%{stroke:#cec9bb}50%{stroke:#813c37}}
+      @media (prefers-reduced-motion:reduce){.p{display:none}.live{animation:none}}
+    </style>
+    <marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0.5 L7.5 4 L0 7.5 z" fill="#a8a291"/></marker>
+    <marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0.5 L7.5 4 L0 7.5 z" fill="#813c37"/></marker>
+  </defs>
+  <rect width="1040" height="440" fill="#f8f5ed"/>
+
+  <!-- column heads -->
+  <text x="24" y="72" class="k">1 · THE ASK</text>
+  <text x="220" y="72" class="k">2 · CONTEXT</text>
+  <text x="436" y="72" class="k">3 · ROUTING</text>
+  <text x="652" y="72" class="k">4 · SUB-AGENTS</text>
+  <text x="870" y="72" class="k">5 · WHERE IT LANDS</text>
+
+  <!-- 1 the ask -->
+  <rect x="24" y="150" width="160" height="90" rx="5" class="box"/>
+  <text x="38" y="178" class="h">Your prompt</text>
+  <text x="38" y="200" class="t">any chat, any model</text>
+  <text x="38" y="218" class="t">Claude, ChatGPT,</text>
+  <text x="38" y="232" class="t">Gemini</text>
+
+  <!-- 2 kHub -->
+  <rect x="220" y="96" width="180" height="200" rx="5" class="box live" style="animation-delay:-2.4s"/>
+  <text x="234" y="124" class="h">kHub vault</text>
+  <text x="234" y="152" class="t">_precedence.md says</text>
+  <text x="234" y="166" class="t">which copy wins</text>
+  <text x="234" y="194" class="t">freshness check first</text>
+  <text x="234" y="222" class="t">loads only what the</text>
+  <text x="234" y="236" class="t">question needs</text>
+  <text x="234" y="272" class="t" style="fill:#6f6d63">plain markdown you own</text>
+
+  <!-- 3 routing -->
+  <rect x="436" y="96" width="180" height="110" rx="5" class="dark"/>
+  <text x="450" y="122" class="hl">n8n router</text>
+  <text x="450" y="146" class="tl">rules table: which</text>
+  <text x="450" y="160" class="tl">model does which job</text>
+  <text x="450" y="188" class="tl" style="fill:#c9a09b">spend cap on each run</text>
+  <rect x="436" y="222" width="180" height="74" rx="5" class="box"/>
+  <text x="450" y="248" class="h">OpenRouter</text>
+  <text x="450" y="268" class="t">one gateway,</text>
+  <text x="450" y="282" class="t">many model companies</text>
+
+  <!-- 4 sub-agents -->
+  <rect x="652" y="96" width="170" height="48" rx="5" class="box"/>
+  <text x="664" y="116" class="h">Research</text><text x="664" y="133" class="t">gathers and cites sources</text>
+  <rect x="652" y="154" width="170" height="48" rx="5" class="box"/>
+  <text x="664" y="174" class="h">Do the work</text><text x="664" y="191" class="t">drafts, sums, sorts</text>
+  <rect x="652" y="212" width="170" height="48" rx="5" class="box"/>
+  <text x="664" y="232" class="h">QA check</text><text x="664" y="249" class="t">pass/fail on a fixed test</text>
+  <rect x="652" y="270" width="170" height="48" rx="5" class="box"/>
+  <text x="664" y="290" class="h">Context-free review</text><text x="664" y="307" class="t">sees only ask and result</text>
+
+  <!-- approval gate -->
+  <path class="gate" d="M846 90 L846 326"/>
+  <text x="846" y="342" class="k" text-anchor="middle">YOU APPROVE</text>
+
+  <!-- 5 where it lands -->
+  <rect x="870" y="96" width="146" height="48" rx="5" class="box"/>
+  <text x="882" y="116" class="h">Handoff note</text><text x="882" y="133" class="t">back into kHub</text>
+  <rect x="870" y="154" width="146" height="48" rx="5" class="box"/>
+  <text x="882" y="174" class="h">Open-work board</text><text x="882" y="191" class="t">one list, every chat</text>
+  <rect x="870" y="212" width="146" height="48" rx="5" class="box"/>
+  <text x="882" y="232" class="h">Daily brief</text><text x="882" y="249" class="t">what needs you</text>
+  <rect x="870" y="270" width="146" height="48" rx="5" class="box"/>
+  <text x="882" y="290" class="h">Receipt log</text><text x="882" y="307" class="t">every change, dated</text>
+
+  <!-- flows -->
+  <g class="flow" marker-end="url(#a)">
+    <path id="f1" d="M184 195 L218 195"/>
+    <path id="f2" d="M400 151 L434 151"/>
+    <path id="f3" d="M526 206 L526 220"/>
+    <path id="f4" d="M616 140 C634 140, 634 120, 650 120"/>
+    <path id="f5" d="M616 160 C634 160, 634 178, 650 178"/>
+    <path id="f6" d="M616 250 C634 250, 634 236, 650 236"/>
+    <path id="f7" d="M616 270 C634 270, 634 294, 650 294"/>
+    <path id="g1" d="M822 120 L868 120"/>
+    <path id="g2" d="M822 178 L868 178"/>
+    <path id="g3" d="M822 236 L868 236"/>
+    <path id="g4" d="M822 294 L868 294"/>
+  </g>
+  <g class="dot"><circle cx="846" cy="120" r="3"/><circle cx="846" cy="178" r="3"/><circle cx="846" cy="236" r="3"/><circle cx="846" cy="294" r="3"/></g>
+
+  <!-- feedback -->
+  <path id="fb" class="acc" marker-end="url(#b)" d="M943 318 C943 372, 310 372, 310 300"/>
+  <text x="626" y="350" class="k" text-anchor="middle">WHAT LANDS FEEDS THE NEXT CHAT</text>
+
+  <!-- guardrails -->
+  <rect x="24" y="388" width="992" height="36" rx="5" fill="#efede4"/>
+  <text x="40" y="410" class="k">GUARDRAILS</text>
+  <circle cx="140" cy="406.5" r="3" class="dot"/><text x="150" y="410" class="t">a written receipt for every change</text>
+  <circle cx="370" cy="406.5" r="3" class="dot"/><text x="380" y="410" class="t">spending limits on every run</text>
+  <circle cx="580" cy="406.5" r="3" class="dot"/><text x="590" y="410" class="t">reviewer never sees the chat</text>
+  <circle cx="780" cy="406.5" r="3" class="dot"/><text x="790" y="410" class="t">a person approves before it goes out</text>
+
+  <!-- moving pulses: one 6 second cycle, ask to landing and back -->
+  <g>
+    <circle r="4" class="p" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.01;0.09;1"><mpath href="#f1"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.01;0.09"/></circle>
+    <circle r="4" class="p" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.13;0.21;1"><mpath href="#f2"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.13;0.21"/></circle>
+    <circle r="4" class="p" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.23;0.28;1"><mpath href="#f3"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.23;0.28"/></circle>
+    <circle r="4" class="p" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.30;0.40;1"><mpath href="#f4"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.30;0.40"/></circle>
+    <circle r="4" class="p" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.32;0.42;1"><mpath href="#f5"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.32;0.42"/></circle>
+    <circle r="4" class="p" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.34;0.44;1"><mpath href="#f6"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.34;0.44"/></circle>
+    <circle r="4" class="p" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.36;0.46;1"><mpath href="#f7"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.36;0.46"/></circle>
+    <circle r="4" class="p" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.52;0.62;1"><mpath href="#g1"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.52;0.62"/></circle>
+    <circle r="4" class="p" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.54;0.64;1"><mpath href="#g2"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.54;0.64"/></circle>
+    <circle r="4" class="p" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.56;0.66;1"><mpath href="#g3"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.56;0.66"/></circle>
+    <circle r="4" class="p" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.58;0.68;1"><mpath href="#g4"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.58;0.68"/></circle>
+    <circle r="4" class="p" opacity="0"><animateMotion dur="6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.74;0.95;1"><mpath href="#fb"/></animateMotion><animate attributeName="opacity" dur="6s" repeatCount="indefinite" calcMode="discrete" values="0;1;0" keyTimes="0;0.74;0.95"/></circle>
+  </g>
+</svg>
