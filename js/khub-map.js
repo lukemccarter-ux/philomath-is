@@ -30,7 +30,7 @@
     ['011', 'Attachment reader with OCR', 'hub', 'read', 'live', 'as files arrive', 'direct', ['files'], ['vault'], 'Reads PDFs and scans into structured notes, with a second route for image-only pages.'],
     ['012', 'Newsletter scout', 'hub', 'read', 'live', 'weekdays', 'direct', ['feeds', 'mail'], ['vault'], 'Sifts the newsletters for what is worth acting on.'],
     ['014', 'Friday review', 'hub', 'report', 'draft', 'weekly', 'direct', ['files', 'cal'], ['email'], 'Goals, pain points and where things were left off.'],
-    ['017', 'Mission Control aggregator', 'hub', 'report', 'live', 'weekdays', 'none', ['files'], ['board'], 'Builds one list of open items from every handoff note, so no chat owns the to-do list.'],
+    ['017', 'Mission Control aggregator', 'hub', 'report', 'live', 'weekdays', 'direct', ['files', 'runs'], ['board'], 'Builds one list of open items from every handoff note, so no chat owns the to-do list.'],
     ['031', 'Dream: nightly review', 'hub', 'report', 'pilot', 'nightly', 'dispatch', ['files', 'cal', 'mail'], ['email'], 'A nightly pass over the vault that sends one morning note of things worth a second look.'],
     ['033', 'Decisions log merger', 'hub', 'feed', 'draft', 'by hand', 'none', ['files'], ['vault'], 'The single writer for the decisions log: merges rows dropped by chat sessions, backing up first.'],
     ['001', 'Data quality check', 'ops', 'check', 'live', 'daily', 'direct', ['cmms'], ['email'], 'Scans new records for missing or doubtful data.'],
