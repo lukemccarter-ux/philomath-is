@@ -2,15 +2,17 @@
 """
 build.py: validate the site's data files and produce self-contained preview copies.
 
-The live site (GitHub Pages) needs NO build step. index.html loads now.json and
-gallery.json at runtime and references images by path. This script exists for two things:
+The live site (GitHub Pages) needs NO build step. index.html (the home page) and about.html
+(the house and the sketchbook) load now.json, gallery.json and notes/notes.json at runtime
+and reference images by path. This script exists for two things:
 
   1. Validation. It fails loudly if now.json or gallery.json is not valid JSON, if a
      gallery entry points at a file that does not exist, or if a placeholder line
      "(like this)" is still sitting in now.json.
-  2. Previews. It writes dist/philomath-standalone.html (open it from disk, everything
-     inlined) and dist/philomath-artifact.html (the same page without the document
-     skeleton, ready for the Claude Artifact tool, which wraps the page itself).
+  2. Previews. It writes dist/philomath-standalone.html (the home page) and
+     dist/philomath-about-standalone.html (the About page), each openable from disk with
+     everything inlined, and dist/philomath-artifact.html (the home page without the
+     document skeleton, ready for the Claude Artifact tool, which wraps the page itself).
 
 Usage:  python build.py            validate + write both previews
         python build.py --check    validate only, no output files
@@ -209,18 +211,40 @@ def main():
     if check_only:
         return
 
-    html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-    html = html.replace('<script type="application/json" id="now-data"></script>',
-                        '<script type="application/json" id="now-data">\n' + json.dumps(now, ensure_ascii=False) + '\n</script>')
-    html = html.replace('<script type="application/json" id="gallery-data"></script>',
-                        '<script type="application/json" id="gallery-data">\n' + json.dumps(inline_gallery(gal), ensure_ascii=False) + '\n</script>')
-    html = inline_paths(html, gal)
+    notes_path = os.path.join(ROOT, "notes", "notes.json")
+    notes = json.load(open(notes_path, encoding="utf-8")) if os.path.exists(notes_path) else None
+
+    def inline_page(name):
+        """One page with its data and images inlined, so it opens straight from disk."""
+        html = open(os.path.join(ROOT, name), encoding="utf-8").read()
+        html = html.replace('<script type="application/json" id="now-data"></script>',
+                            '<script type="application/json" id="now-data">\n' + json.dumps(now, ensure_ascii=False) + '\n</script>')
+        html = html.replace('<script type="application/json" id="gallery-data"></script>',
+                            '<script type="application/json" id="gallery-data">\n' + json.dumps(inline_gallery(gal), ensure_ascii=False) + '\n</script>')
+        if notes is not None:
+            html = html.replace('<script type="application/json" id="notes-data"></script>',
+                                '<script type="application/json" id="notes-data">\n' + json.dumps(notes, ensure_ascii=False) + '\n</script>')
+        return inline_paths(html, gal)
 
     os.makedirs(DIST, exist_ok=True)
-    standalone = os.path.join(DIST, "philomath-standalone.html")
-    open(standalone, "w", encoding="utf-8").write(html)
+    # The home page (index.html) and the About page (about.html: the house and the sketchbook).
+    # In the previews the two link to each other by their preview file names.
+    previews = {"index.html": "philomath-standalone.html", "about.html": "philomath-about-standalone.html"}
+    written = []
+    html = ""
+    for name, out_name in previews.items():
+        if not os.path.exists(os.path.join(ROOT, name)):
+            continue
+        page = inline_page(name)
+        for src, dst in previews.items():
+            page = page.replace('href="%s' % src, 'href="%s' % dst)
+        out_path = os.path.join(DIST, out_name)
+        open(out_path, "w", encoding="utf-8").write(page)
+        written.append(out_path)
+        if name == "index.html":
+            html = page
 
-    # Artifact version: drop the document skeleton, keep title + font link + style + body content.
+    # Artifact version of the home page: drop the document skeleton, keep title + font link + style + body content.
     m = re.search(r"<head>(.*?)</head>\s*<body>(.*)</body>\s*</html>\s*$", html, re.S)
     if not m:
         fail("could not split head/body for the artifact build")
@@ -231,8 +255,9 @@ def main():
     artifact = artifact.replace('href="free/"', 'href="free/index.html"').replace('href="notes/', 'href="notes/index.html')
     art_path = os.path.join(DIST, "philomath-artifact.html")
     open(art_path, "w", encoding="utf-8").write(artifact)
+    written.append(art_path)
 
-    for p in (standalone, art_path):
+    for p in written:
         print("wrote %s (%.1f MB)" % (os.path.relpath(p, ROOT), os.path.getsize(p) / 1048576))
 
 
