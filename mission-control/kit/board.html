@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mission Control starter board</title>
+<meta name="description" content="A one-page board for the work your AI chats start: cards, notes, snooze, documents and done. Runs in your browser, no account.">
+<style>
+:root{--bg:#1c2028;--pan:#232833;--deep:#1b1f27;--line:#39404d;--tx:#e3e6ec;--mu:#8d96a8;--dim:#6b7386;--red:#e2666e;--blue:#7fb4e6;--yel:#e9c35c;--grn:#a5d48d;--pink:#e08fc0;
+--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 var(--sans)}
+.wrap{max-width:1040px;margin:0 auto;padding:1.4rem 1.1rem 4rem}
+h1{font:700 1rem var(--mono);letter-spacing:.16em;margin:0;display:inline}h1 b{color:var(--blue)}
+.top{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:baseline;justify-content:space-between}
+.counts{font:.8rem var(--mono);color:var(--mu)}.counts b{color:var(--tx)}
+.tabs{display:flex;flex-wrap:wrap;gap:.2rem 1.3rem;border-bottom:1px solid var(--line);margin:1.1rem 0 .8rem}
+.tabs button{font:.78rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mu);background:none;border:0;border-bottom:2px solid transparent;padding:.5rem .1rem;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--tx);border-bottom-color:var(--blue)}
+.bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.8rem}
+button.b,label.b{font:700 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mu);background:none;border:1px solid var(--line);border-radius:2px;padding:.5rem .75rem;cursor:pointer}
+button.b:hover,label.b:hover{color:var(--tx);border-color:var(--mu)}.b.g{color:var(--grn);border-color:var(--grn)}.b.y{color:var(--yel);border-color:var(--yel)}.b.r{color:var(--red);border-color:var(--red)}
+input,textarea,select{font:inherit;color:var(--tx);background:var(--deep);border:1px solid var(--line);border-radius:2px;padding:.45rem .6rem}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,label.b:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+#q{flex:1;min-width:10rem}.sp{flex:1}
+.msg{font-size:.85rem;color:var(--yel);min-height:1.3rem;margin:.2rem 0 .6rem}
+.card{background:var(--pan);border:1px solid var(--line);border-left:3px solid var(--blue);margin-bottom:.5rem}
+.card.p1{border-left-color:var(--red)}.card.p2{border-left-color:var(--yel)}.card.done{border-left-color:var(--grn);opacity:.75}
+.row{display:flex;flex-wrap:wrap;gap:.3rem .7rem;align-items:center;padding:.5rem .7rem;cursor:pointer}
+.id{font:700 .72rem var(--mono);background:var(--deep);border:1px solid var(--line);border-radius:2px;padding:.12rem .4rem;white-space:nowrap}
+.ttl{font-weight:700;flex:1;min-width:12rem}
+.tag{font:700 .64rem var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid;border-radius:2px;padding:.1rem .35rem;white-space:nowrap}
+.tag.y{color:var(--yel)}.tag.r{color:var(--red)}.tag.g{color:var(--grn)}.tag.p{color:var(--pink)}.tag.m{color:var(--mu)}.tag.bl{color:var(--blue)}
+.meta{font:.74rem var(--mono);color:var(--mu)}
+.open{padding:.2rem .9rem .9rem;border-top:1px dashed var(--line)}
+.next{background:#1f242d;border-left:2px solid var(--blue);padding:.5rem .8rem;margin:.7rem 0}.next small{display:block;font:700 .62rem var(--mono);letter-spacing:.14em;color:var(--mu)}
+.note{background:var(--deep);border-left:2px solid var(--mu);padding:.45rem .7rem;margin:.35rem 0;display:flex;flex-wrap:wrap;gap:.3rem .6rem;align-items:baseline}
+.note.reply{border-left-color:var(--grn)}.note.snooze{border-left-color:var(--yel)}.note.request{border-left-color:var(--blue)}
+.note time{font:.7rem var(--mono);color:var(--dim);margin-left:auto}
+.docs{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}.docs button{font:700 .72rem var(--mono);color:var(--blue);background:none;border:1px solid var(--blue);border-radius:2px;padding:.25rem .5rem;cursor:pointer}
+.acts{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}.acts textarea{flex:1 1 100%;min-height:2.6rem;resize:vertical}
+dialog{background:var(--pan);color:var(--tx);border:1px solid var(--line);max-width:min(720px,92vw);padding:1.2rem}dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog h2{font-size:1.1rem;margin:.1rem 0 .8rem}dialog pre{white-space:pre-wrap;word-break:break-word;font:.85rem/1.55 var(--mono);background:var(--deep);padding:.8rem;max-height:55vh;overflow:auto;margin:0 0 .8rem}
+dialog label{display:block;font:700 .66rem var(--mono);letter-spacing:.12em;color:var(--mu);margin:.6rem 0 .2rem}dialog input,dialog textarea,dialog select{width:100%}
+.empty{color:var(--mu);padding:1.2rem 0}.foot{font-size:.8rem;color:var(--dim);margin-top:1.6rem}.foot a{color:var(--mu)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div><h1><b>&gt;</b> MISSION CONTROL</h1> <span class="meta" id="asof"></span></div><div class="counts" id="counts"></div></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="bar">
+    <input id="q" type="search" placeholder="search every card and note" aria-label="Search">
+    <button class="b g" id="add" type="button">+ Add card</button>
+    <button class="b y" id="exp" type="button">Export board file</button>
+    <label class="b" tabindex="0">Import board file<input class="sr" id="imp" type="file" accept=".json,application/json"></label>
+    <button class="b" id="pp" type="button">Copy pickup prompt</button>
+    <button class="b" id="reset" type="button">Reset to sample</button>
+  </div>
+  <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  <div id="list"></div>
+  <p class="foot">Starter kit. Your cards stay in this browser and in the board files you export; this page sends nothing anywhere. A pickup is you handing the exported board file and the pickup prompt to an AI chat, then importing what it returns. <a href="guide.txt">Read the guide</a>.</p>
+</div>
+<dialog id="dlg"></dialog>
+<script>
+/* Mission Control starter board. One file, no library. The board is one object kept in the browser's storage
+   (when the browser allows it) and moved in and out as a JSON file. Text from cards is always written with
+   textContent, never as HTML, so a board file cannot run code in this page. */
+(function () {
+  'use strict';
+  var KEY = 'mission-control-starter-v1', $ = function (s) { return document.querySelector(s); };
+  var PROMPT = "You are doing a pickup for my Mission Control board. The board is the JSON I am giving you (board.json). Work through it and return the whole board, updated. Follow these rules exactly.\n\n1. Do not invent anything. Every card and every line you add must trace to a note of mine on a card, or to the handoff notes I paste at the end. If there is nothing to do for a card, leave it exactly as it is.\n2. Answer my questions. For each open card whose newest note has \"kind\": \"note\", add one note after it with \"kind\": \"reply\", \"by\": \"assistant\", the current date and time in \"at\" (ISO format), and a short plain answer in \"text\". If you cannot answer from what you have, say what you would need. Do not guess.\n3. Fill my requests. For each note with \"kind\": \"request\" that has no \"filled\": true, write what it asks for (its \"want\" is one of doc, instructions, message, prompt) and add it to that card's \"docs\" list as { \"title\": \"...\", \"kind\": \"...\", \"text\": \"the full text\", \"at\": \"...\" }. Then set \"filled\": true on the request and add a reply note that names the document.\n4. File new work once. If I paste handoff notes after the board, add one card for each open item in them that is not already on the board (compare titles and meaning; when unsure, do not add). Give each new card: \"id\" as MC- plus nextId padded to four digits (then add 1 to nextId), a plain \"title\", a one or two sentence \"detail\", a \"next\" (the recommended next action, one sentence, starting with a verb), \"pri\" 1, 2 or 3 (1 = money, safety, a legal date, or due within a week; 3 = someday), \"priWhy\" (one line), \"due\" if a date was given (YYYY-MM-DD) or \"\", \"owner\": \"you\", \"status\": \"open\", \"created\" as today, \"snoozedUntil\": \"\", \"notes\": [], \"docs\": [].\n5. Keep \"next\" true. If the notes on a card change what should happen next, rewrite that card's \"next\". Otherwise leave it.\n6. Never do these: mark a card done, delete a card, change or remove one of my notes, change a snooze date, change an id.\n7. Set the board's \"updated\" to the current date and time.\n\nReturn two things, in this order: first the complete updated board as one JSON code block, valid JSON, same shape as you received; then, under it, at most five plain lines saying what you changed (cards added, questions answered, documents written) and anything you could not do.\n\nHandoff notes (optional), pasted below:\n";
+  function iso(d) { return (d || new Date()).toISOString(); }
+  function day(d) { d = d || new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function plus(n) { var d = new Date(); d.setDate(d.getDate() + n); return day(d); }
+  function sample() {
+    return { version: 1, updated: iso(), nextId: 416, cards: [
+      { id: 'MC-0412', title: 'Renew the car insurance before it lapses', detail: 'Two quotes came in by email. The current policy ends this week.', next: 'Pick one of the two quotes in the comparison doc, then press Done.', pri: 1, priWhy: 'money, and due within a week', due: plus(2), owner: 'you', status: 'open', created: plus(-9), snoozedUntil: plus(-1),
+        notes: [{ kind: 'snooze', by: 'you', at: iso(), text: 'snoozed until ' + plus(-1) + ' from the board' }, { kind: 'note', by: 'you', at: iso(), text: 'Which quote has the lower deductible?' }, { kind: 'reply', by: 'assistant', at: iso(), text: 'Quote B: lower deductible and less a month. Comparison saved as a doc.' }],
+        docs: [{ title: 'Insurance quote comparison', kind: 'doc', at: iso(), text: 'Quote A: higher deductible, more a month.\nQuote B: lower deductible, less a month.\nBoth renew on the same day.\n\nPick: Quote B.' }] },
+      { id: 'MC-0413', title: 'Decide: nightly or weekly backup', detail: 'The photo library has no second copy yet.', next: 'Choose nightly or weekly and write it on this card.', pri: 2, priWhy: 'a decision is waiting on you', due: '', owner: 'you', status: 'open', created: plus(-6), snoozedUntil: '', notes: [], docs: [] },
+      { id: 'MC-0414', title: "Review this week's field-note draft", detail: 'Draft is ready; five takeaways, each with a source.', next: 'Read the draft and mark any line you would not sign.', pri: 2, priWhy: 'weekly, due soon', due: plus(4), owner: 'you', status: 'open', created: plus(-3), snoozedUntil: '', notes: [], docs: [] },
+      { id: 'MC-0415', title: 'Sort the garage shelf of spare parts', detail: 'Someday job; nothing depends on it.', next: 'Pick a free hour and label three bins.', pri: 3, priWhy: 'someday', due: '', owner: 'you', status: 'open', created: plus(-20), snoozedUntil: plus(12), notes: [{ kind: 'snooze', by: 'you', at: iso(), text: 'snoozed until ' + plus(12) + ' from the board' }], docs: [] },
+      { id: 'MC-0409', title: 'Book the furnace service', detail: 'Booked for the first week of next month.', next: '', pri: 2, priWhy: '', due: '', owner: 'you', status: 'done', created: plus(-30), snoozedUntil: '', notes: [], docs: [] }] };
+  }
+  /* a board file from outside is cleaned field by field: only known fields, only plain values */
+  function str(v, n) { return typeof v === 'string' ? v.slice(0, n || 4000) : ''; }
+  function clean(b) {
+    if (!b || typeof b !== 'object' || !Array.isArray(b.cards)) return null;
+    var out = { version: 1, updated: str(b.updated, 40) || iso(), nextId: Math.max(1, Math.min(999999, parseInt(b.nextId, 10) || 1)), cards: [] };
+    b.cards.slice(0, 2000).forEach(function (c) {
+      if (!c || typeof c !== 'object' || !str(c.title)) return;
+      out.cards.push({ id: str(c.id, 20) || 'MC-' + ('000' + out.nextId++).slice(-4), title: str(c.title, 300), detail: str(c.detail), next: str(c.next, 600), pri: [1, 2, 3].indexOf(+c.pri) < 0 ? 2 : +c.pri, priWhy: str(c.priWhy, 300),
+        due: /^\d{4}-\d{2}-\d{2}$/.test(c.due) ? c.due : '', owner: c.owner === 'assistant' ? 'assistant' : 'you', status: c.status === 'done' ? 'done' : 'open', created: /^\d{4}-\d{2}-\d{2}/.test(c.created) ? c.created.slice(0, 10) : day(),
+        snoozedUntil: /^\d{4}-\d{2}-\d{2}$/.test(c.snoozedUntil) ? c.snoozedUntil : '', seenBack: c.seenBack === true,
+        notes: (Array.isArray(c.notes) ? c.notes : []).slice(0, 500).filter(function (n) { return n && typeof n === 'object' && str(n.text); }).map(function (n) { var o = { kind: ['note', 'reply', 'snooze', 'request'].indexOf(n.kind) < 0 ? 'note' : n.kind, by: n.by === 'assistant' ? 'assistant' : 'you', at: str(n.at, 40), text: str(n.text) }; if (o.kind === 'request') { o.want = ['doc', 'instructions', 'message', 'prompt'].indexOf(n.want) < 0 ? 'doc' : n.want; o.filled = n.filled === true; } return o; }),
+        docs: (Array.isArray(c.docs) ? c.docs : []).slice(0, 200).filter(function (d) { return d && typeof d === 'object' && str(d.title); }).map(function (d) { return { title: str(d.title, 200), kind: str(d.kind, 20) || 'doc', at: str(d.at, 40), text: str(d.text, 200000) }; }) });
+    });
+    return out;
+  }
+  var board = null, tab = 'today', open = {}, mem = false;
+  function load() { try { var r = localStorage.getItem(KEY); if (r) board = clean(JSON.parse(r)); } catch (e) { mem = true; } if (!board) board = sample(); }
+  function save() { board.updated = iso(); try { localStorage.setItem(KEY, JSON.stringify(board)); } catch (e) { mem = true; } draw(); }
+  function say(s) { $('#msg').textContent = s || (mem ? 'This browser is not keeping the board between visits. Export a board file before you close the page.' : ''); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function snoozed(c) { return c.status === 'open' && c.snoozedUntil && c.snoozedUntil > day(); }
+  function back(c) { return c.status === 'open' && c.snoozedUntil && c.snoozedUntil <= day() && !c.seenBack; }
+  function waiting(c) { var n = c.notes[c.notes.length - 1]; return !!n && (n.kind === 'note' || (n.kind === 'request' && !n.filled)); }
+  function fmt(s) { var d = new Date(s); return isNaN(d) ? '' : d.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+  var TABS = [['today', 'Today', function (c) { return c.status === 'open' && !snoozed(c); }], ['snoozed', 'Snoozed', snoozed], ['done', 'Done', function (c) { return c.status === 'done'; }], ['all', 'All', function () { return true; }]];
+
+  function draw() {
+    var q = $('#q').value.trim().toLowerCase(), tabs = $('#tabs'), list = $('#list'), n = {};
+    TABS.forEach(function (t) { n[t[0]] = board.cards.filter(t[2]).length; });
+    $('#asof').textContent = 'board as of ' + fmt(board.updated);
+    var counts = $('#counts'); counts.textContent = '';
+    [[n.today, ' your move   '], [board.cards.filter(function (c) { return c.status === 'open' && waiting(c); }).length, ' waiting for a pickup   '], [n.snoozed, ' snoozed   '], [n.done, ' done']].forEach(function (p) { counts.appendChild(el('b', '', String(p[0]))); counts.appendChild(document.createTextNode(p[1])); });
+    tabs.textContent = '';
+    TABS.forEach(function (t) { var b = el('button', '', t[1] + ' ' + n[t[0]]); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', tab === t[0] ? 'true' : 'false'); b.addEventListener('click', function () { tab = t[0]; draw(); }); tabs.appendChild(b); });
+    var test = TABS.filter(function (t) { return t[0] === tab; })[0][2];
+    var cards = board.cards.filter(test).filter(function (c) { return !q || (c.id + ' ' + c.title + ' ' + c.detail + ' ' + c.next + ' ' + c.notes.map(function (x) { return x.text; }).join(' ')).toLowerCase().indexOf(q) >= 0; });
+    cards.sort(function (a, b) { return (a.pri - b.pri) || ((a.due || '9999') < (b.due || '9999') ? -1 : 1); });
+    list.textContent = '';
+    if (!cards.length) list.appendChild(el('p', 'empty', q ? 'Nothing matches that search.' : 'Nothing here.'));
+    cards.forEach(function (c) { list.appendChild(card(c)); });
+    say();
+  }
+  function card(c) {
+    var box = el('div', 'card p' + c.pri + (c.status === 'done' ? ' done' : '')), row = el('div', 'row');
+    row.setAttribute('role', 'button'); row.tabIndex = 0; row.setAttribute('aria-expanded', open[c.id] ? 'true' : 'false');
+    row.appendChild(el('span', 'id', c.id)); row.appendChild(el('span', 'ttl', c.title));
+    if (back(c)) row.appendChild(el('span', 'tag y', 'back from snooze'));
+    if (snoozed(c)) row.appendChild(el('span', 'tag p', 'snoozed to ' + c.snoozedUntil));
+    if (c.status === 'open' && waiting(c)) row.appendChild(el('span', 'tag bl', 'waiting for a pickup'));
+    if (c.due && c.status === 'open') row.appendChild(el('span', 'meta', (c.due < day() ? 'overdue ' : 'due ') + c.due));
+    row.appendChild(el('span', 'tag ' + (c.status === 'done' ? 'g' : c.pri === 1 ? 'r' : c.pri === 2 ? 'y' : 'm'), c.status === 'done' ? 'done' : 'P' + c.pri));
+    function toggle() { open[c.id] = !open[c.id]; if (open[c.id] && back(c)) { c.seenBack = true; } draw(); }
+    row.addEventListener('click', toggle); row.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+    box.appendChild(row);
+    if (!open[c.id]) return box;
+    var o = el('div', 'open');
+    if (c.detail) o.appendChild(el('p', '', c.detail));
+    if (c.next) { var nx = el('div', 'next'); nx.appendChild(el('small', '', 'RECOMMENDED NEXT ACTION')); nx.appendChild(document.createTextNode(c.next)); o.appendChild(nx); }
+    o.appendChild(el('div', 'meta', 'created ' + c.created + (c.priWhy ? '   P' + c.pri + ': ' + c.priWhy : '')));
+    c.notes.forEach(function (x) {
+      var d = el('div', 'note ' + x.kind), label = x.kind === 'reply' ? 'reply at pickup' : x.kind === 'snooze' ? 'snooze' : x.kind === 'request' ? (x.filled ? 'request, filled' : 'request: ' + x.want) : 'your note';
+      d.appendChild(el('span', 'tag ' + (x.kind === 'reply' ? 'g' : x.kind === 'snooze' ? 'p' : x.kind === 'request' ? 'bl' : 'm'), label)); d.appendChild(el('span', '', x.text)); d.appendChild(el('time', '', fmt(x.at))); o.appendChild(d);
+    });
+    if (c.docs.length) { var ds = el('div', 'docs'); c.docs.forEach(function (d) { var b = el('button', '', d.kind + ': ' + d.title); b.type = 'button'; b.addEventListener('click', function () { showDoc(d); }); ds.appendChild(b); }); o.appendChild(ds); }
+    if (c.status === 'done') { var re = el('button', 'b', 'Reopen'); re.type = 'button'; re.addEventListener('click', function () { c.status = 'open'; save(); }); o.appendChild(re); box.appendChild(o); return box; }
+    var a = el('div', 'acts'), ta = el('textarea'); ta.placeholder = 'note or question; you get a reply here at a pickup...'; ta.setAttribute('aria-label', 'Note or question for ' + c.id); a.appendChild(ta);
+    function add(kind, want) { var t = ta.value.trim(); if (!t) { say('Type something in the box first.'); ta.focus(); return; } var x = { kind: kind, by: 'you', at: iso(), text: t }; if (want) { x.want = want; x.filled = false; } c.notes.push(x); save(); }
+    function b(label, cls, fn) { var e = el('button', 'b ' + (cls || ''), label); e.type = 'button'; e.addEventListener('click', fn); a.appendChild(e); return e; }
+    b('Save', '', function () { add('note'); });
+    b('Done', 'g', function () { c.status = 'done'; c.snoozedUntil = ''; open[c.id] = false; save(); say(c.id + ' is done. It is in the Done list.'); });
+    var sel = el('select'); sel.setAttribute('aria-label', 'Snooze ' + c.id);
+    [['', 'Zzzz... snooze'], [plus(1), 'until tomorrow'], [plus(3), 'for three days'], [plus(7), 'for a week'], [plus(30), 'for a month'], ['pick', 'pick a date']].forEach(function (p) { var op = el('option', '', p[1]); op.value = p[0]; sel.appendChild(op); });
+    sel.addEventListener('change', function () {
+      var v = sel.value; if (!v) return;
+      if (v === 'pick') { ask('Snooze ' + c.id + ' until', [['d', 'Date', 'date', plus(1)]], function (r) { if (r.d > day()) snooze(r.d); else say('Pick a date after today.'); }); sel.value = ''; return; }
+      snooze(v);
+    });
+    function snooze(d) { c.snoozedUntil = d; c.seenBack = false; c.notes.push({ kind: 'snooze', by: 'you', at: iso(), text: 'snoozed until ' + d + ' from the board' }); open[c.id] = false; save(); say(c.id + ' is snoozed until ' + d + '.'); }
+    a.appendChild(sel);
+    [['+ Instructions', 'instructions'], ['+ Doc', 'doc'], ['+ Message', 'message'], ['+ Prompt', 'prompt']].forEach(function (p) { b(p[0], '', function () { add('request', p[1]); }); });
+    o.appendChild(a); box.appendChild(o); return box;
+  }
+  var dlg = $('#dlg');
+  function closeBtn(label) { var x = el('button', 'b', label || 'Close'); x.type = 'button'; x.addEventListener('click', function () { dlg.close(); }); return x; }
+  function copy(text, done) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); }); else done(false); }
+  function showDoc(d) {
+    dlg.textContent = ''; dlg.appendChild(el('h2', '', d.title)); dlg.appendChild(el('pre', '', d.text));
+    var c = el('button', 'b g', 'Copy'); c.type = 'button'; c.addEventListener('click', function () { copy(d.text, function (ok) { c.textContent = ok ? 'Copied' : 'Select the text and copy it'; }); });
+    var r = el('div', 'bar'); r.appendChild(c); r.appendChild(closeBtn()); dlg.appendChild(r); dlg.showModal();
+  }
+  function ask(title, fields, fn) {
+    dlg.textContent = ''; dlg.appendChild(el('h2', '', title)); var f = el('form'), ins = {};
+    fields.forEach(function (p) { var l = el('label', '', p[1]), i = p[2] === 'area' ? el('textarea') : p[2] === 'pri' ? el('select') : el('input'); if (p[2] === 'pri') [['1', 'P1: money, safety, a legal date, or due within a week'], ['2', 'P2: soon'], ['3', 'P3: someday']].forEach(function (o) { var op = el('option', '', o[1]); op.value = o[0]; i.appendChild(op); }); else if (p[2] !== 'area') i.type = p[2]; i.value = p[3] || ''; l.appendChild(i); f.appendChild(l); ins[p[0]] = i; });
+    var ok = el('button', 'b g', 'Save'); ok.type = 'submit'; var r = el('div', 'bar'); r.style.marginTop = '.9rem'; r.appendChild(ok); r.appendChild(closeBtn('Cancel')); f.appendChild(r);
+    f.addEventListener('submit', function (e) { e.preventDefault(); var v = {}; Object.keys(ins).forEach(function (k) { v[k] = ins[k].value.trim(); }); dlg.close(); fn(v); });
+    dlg.appendChild(f); dlg.showModal();
+  }
+  $('#add').addEventListener('click', function () {
+    ask('Add a card', [['title', 'What is open? (one line)', 'text'], ['next', 'Next action (optional)', 'text'], ['pri', 'Priority', 'pri', '2'], ['due', 'Due (optional)', 'date']], function (v) {
+      if (!v.title) { say('A card needs a title.'); return; }
+      var id = 'MC-' + ('000' + board.nextId++).slice(-4);
+      board.cards.push({ id: id, title: v.title.slice(0, 300), detail: '', next: v.next.slice(0, 600), pri: +v.pri || 2, priWhy: 'set by you', due: /^\d{4}-\d{2}-\d{2}$/.test(v.due) ? v.due : '', owner: 'you', status: 'open', created: day(), snoozedUntil: '', notes: [], docs: [] });
+      tab = 'today'; open[id] = true; save(); say(id + ' added.');
+    });
+  });
+  $('#exp').addEventListener('click', function () {
+    var a = document.createElement('a'), url = URL.createObjectURL(new Blob([JSON.stringify(board, null, 2)], { type: 'application/json' }));
+    a.href = url; a.download = 'board.json'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 2000); say('Saved board.json. Give it to your AI chat with the pickup prompt.');
+  });
+  $('#imp').addEventListener('change', function (e) {
+    var f = e.target.files[0]; if (!f) return; var rd = new FileReader();
+    rd.onload = function () { var b = null; try { b = clean(JSON.parse(String(rd.result))); } catch (err) { b = null; } e.target.value = ''; if (!b) { say('That file is not a board file. Nothing was changed.'); return; } var was = board.cards.length; board = b; open = {}; save(); say('Imported ' + b.cards.length + ' cards (the board had ' + was + ').'); };
+    rd.readAsText(f);
+  });
+  $('#pp').addEventListener('click', function () { copy(PROMPT, function (ok) { if (ok) say('Pickup prompt copied. Paste it into an AI chat, attach board.json, then your handoff notes.'); else showDoc({ title: 'Pickup prompt', text: PROMPT }); }); });
+  var armed = 0;
+  $('#reset').addEventListener('click', function () { if (Date.now() - armed < 6000) { armed = 0; board = sample(); open = {}; save(); say('Back to the sample cards.'); } else { armed = Date.now(); say('This replaces every card with the samples. Press "Reset to sample" again within six seconds to do it.'); } });
+  $('#q').addEventListener('input', draw);
+  load(); draw();
+})();
+</script>
+</body>
+</html>
