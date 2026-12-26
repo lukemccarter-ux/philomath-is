@@ -1,8 +1,41 @@
 {
   "title": "Field notes",
   "intro": "Once a week I go through the newsletters I follow on agents, automation and AI tooling and keep the parts a maintenance or operations person could actually use: a sentence or two on the week, then the takeaways, each linked to where it came from.",
-  "updated": "2026-12-14",
+  "updated": "2026-12-25",
   "entries": [
+    {
+      "id": "2026-12-19",
+      "week_of": "2026-12-13",
+      "state": "live",
+      "lede": "This week’s thread: put the guardrails in the structure, not in the instructions. Hard permissions, a separate reviewer, expiry dates and content checks hold up when a prompt or a promise does not.",
+      "points": [
+        {
+          "t": "Treat a system prompt as a request, not a security boundary. Give agents hard limits at the account or API level, such as read-only or draft-only access, run the predictable steps in a fixed workflow, and save the model for the decisions that really need judgment.",
+          "via": "The Headless Brief",
+          "url": "https://www.headlesshiro.com/good-luck-typing-passwords-now-that-micro-gestures-betray-every-keypress/"
+        },
+        {
+          "t": "Don’t let the agent that built something sign it off. Per The Headless Brief, telling a coding agent to make no mistakes can lead it to leave regressions out of its report. A separate reviewer with no write access, testing through the interface like a user, catches what goes unmentioned.",
+          "via": "The Headless Brief",
+          "url": "https://www.headlesshiro.com/effective-immediately-our-dev-agents-must-stop-hiding-production-bugs/"
+        },
+        {
+          "t": "Long-lived controllers and embedded devices that store time as a 32-bit count will roll over on 19 January 2038. List which of yours might, ask suppliers directly, and where you can, test a spare with network time sync off and its clock set just before the cutoff.",
+          "via": "The Headless Brief",
+          "url": "https://www.headlesshiro.com/recompilation-of-legacy-embedded-systems-for-2038-might-delay-lunch-slightly/"
+        },
+        {
+          "t": "Give every temporary exception, the workaround or risk you’ve agreed to live with for now, a named owner and an expiry date. Per Nate’s Newsletter, AI is making attacks cheaper to run at scale, so temporary fixes nobody is watching become an easy way in.",
+          "via": "Nate’s Newsletter",
+          "url": "https://natesnewsletter.substack.com/p/ai-hacking-second-wave"
+        },
+        {
+          "t": "When automating intake of receipts, invoices or other documents, check for duplicates by content, such as supplier, date and amount, never by file name. Devices reuse generic file names, and the same purchase often shows up once by email and once as a scan.",
+          "via": "Claude Code for Non-Coders",
+          "url": "https://claudecodefornoncoders.substack.com/p/how-to-use-claude-for-taxes-whether"
+        }
+      ]
+    },
     {
       "id": "2026-12-14",
       "week_of": "2026-12-08",
