@@ -11,7 +11,7 @@
   var NS = 'http://www.w3.org/2000/svg';
   var C = { bg: '#20201d', paper: '#f8f5ed', soft: 'rgba(248,245,237,.62)', line: 'rgba(248,245,237,.13)', box: '#2b2b27', edge: 'rgba(248,245,237,.22)',
             orange: '#D97757', blue: '#7fa3bd', green: '#8fc0a0', red: '#e07a70', grey: '#8d8a80', peach: '#F4B8A0' };
-  var SERIF = "'Literata',Georgia,serif", SANS = "'Public Sans','Helvetica Neue',Arial,sans-serif", MONO = "ui-monospace,'SF Mono',Menlo,Consolas,monospace";
+  var SERIF = "'Literata',Georgia,serif", SANS = "'Lexend',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif", MONO = "ui-monospace,'SF Mono',Menlo,Consolas,monospace";
   function el(n, a, p, t) { var e = document.createElementNS(NS, n), k; for (k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; if (p) p.appendChild(e); return e; }
   function h(tag, cls, parent, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
 
@@ -84,7 +84,9 @@
   info.setAttribute('aria-live', 'polite');
   var W = 1600, H = 730, svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Sources on the left, lanes in the middle, the dispatch core and model labs, and where the work lands on the right.' }, scroll);
   var gE = el('g', { fill: 'none' }, svg), gN = el('g', {}, svg);
-  function label(x, y, s, size, fill, fam, w, extra) { var a = { x: x, y: y, 'font-size': size, fill: fill || C.paper, 'font-family': fam || SANS, 'font-weight': w || 400 }; if (extra) for (var k in extra) a[k] = extra[k]; return el('text', a, gN, s); }
+  /* Lexend runs about 7% wider than the face the boxes were laid out for, so drawn labels in it are set 7% smaller to keep their fit */
+  function fs(n) { return Math.round(n * 0.93 * 10) / 10; }
+  function label(x, y, s, size, fill, fam, w, extra) { var a = { x: x, y: y, 'font-size': (fam && fam !== SANS) ? size : fs(size), fill: fill || C.paper, 'font-family': fam || SANS, 'font-weight': w || 400 }; if (extra) for (var k in extra) a[k] = extra[k]; return el('text', a, gN, s); }
   function head(x, y, s) { label(x, y, s.toUpperCase(), 13, C.soft, MONO, 600, { 'letter-spacing': '.1em' }); }
 
   /* ---------- nodes ---------- */
@@ -92,7 +94,7 @@
   function endNode(key, name, x, y, w) {
     var g = el('g', { 'data-end': key }, gN);
     el('rect', { x: x, y: y, width: w, height: 38, rx: 6, fill: C.box, stroke: C.line }, g);
-    el('text', { x: x + 12, y: y + 24, 'font-size': 14.5, fill: C.paper, 'font-family': SANS }, g, name);
+    el('text', { x: x + 12, y: y + 24, 'font-size': fs(14.5), fill: C.paper, 'font-family': SANS }, g, name);
     pos[key] = { l: x, r: x + w, y: y + 19 }; endEl[key] = g;
   }
   head(20, 44, 'Reads from');
@@ -110,7 +112,7 @@
       el('rect', { x: x, y: yy, width: LW, height: 36, rx: 6, fill: C.box, stroke: C.line }, n);
       el('circle', { cx: x + 13, cy: yy + 18, r: 5, fill: STATE[l[4]][1] }, n);
       el('text', { x: x + 25, y: yy + 22.5, 'font-size': 11.5, fill: C.orange, 'font-family': MONO, 'font-weight': 600 }, n, l[0]);
-      el('text', { x: x + 54, y: yy + 23, 'font-size': 13, fill: C.paper, 'font-family': SANS }, n, l[1].length > 27 ? l[1].slice(0, 26) + '\u2026' : l[1]);
+      el('text', { x: x + 54, y: yy + 23, 'font-size': fs(13), fill: C.paper, 'font-family': SANS }, n, l[1].length > 27 ? l[1].slice(0, 26) + '\u2026' : l[1]);
       if (l[6] !== 'none') el('rect', { x: x + LW - 9, y: yy + 8, width: 4, height: 20, rx: 2, fill: l[6] === 'dispatch' ? C.orange : C.blue }, n);
       pos['l:' + l[0]] = { l: x, r: x + LW, y: yy + 18 }; laneEl[l[0]] = n;
     });
@@ -125,12 +127,12 @@
     el('rect', { x: x, y: yy, width: w, height: hh, rx: 8, fill: '#33312b', stroke: C.orange, 'stroke-width': 1.5 }, n);
     el('text', { x: x + 14, y: yy + 24, 'font-size': 11.5, fill: C.orange, 'font-family': MONO, 'font-weight': 600 }, n, id);
     el('text', { x: x + 46, y: yy + 26, 'font-size': 19, fill: C.paper, 'font-family': SERIF, 'font-weight': 500 }, n, title);
-    if (sub) el('text', { x: x + 14, y: yy + 46, 'font-size': 12.5, fill: C.soft, 'font-family': SANS }, n, sub);
+    if (sub) el('text', { x: x + 14, y: yy + 46, 'font-size': fs(12.5), fill: C.soft, 'font-family': SANS }, n, sub);
     pos['l:' + id] = { l: x, r: x + w, y: yy + hh / 2 }; laneEl[id] = n; return n;
   }
   coreBox('025', CX, 62, 262, 58, 'Manager', 'plans the job; holds no model, no key');
   var dsp = coreBox('024', CX, 150, 262, 250, 'Dispatch', 'role + task + data zone in');
-  GUARDS.forEach(function (gd, i) { var p = gd.split(': '); el('text', { x: CX + 14, y: 150 + 74 + i * 25, 'font-size': 12, fill: C.paper, 'font-family': SANS }, dsp, '\u2713 ' + p[0]); });
+  GUARDS.forEach(function (gd, i) { var p = gd.split(': '); el('text', { x: CX + 14, y: 150 + 74 + i * 25, 'font-size': fs(12), fill: C.paper, 'font-family': SANS }, dsp, '\u2713 ' + p[0]); });
   endNode('c:table', 'Model table (one JSON file)', CX, 420, 262);
   endNode('c:gate', 'Model gateway', CX, 500, 262);
   ['Anthropic', 'OpenAI', 'Google'].forEach(function (n, i) { endNode('c:lab' + i, n, CX + i * 90, 574, 82); });
