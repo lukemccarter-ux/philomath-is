@@ -18,8 +18,7 @@
   var C = { bg: '#20201d', dot: 'rgba(248,245,237,.085)', track: 'rgba(248,245,237,.22)', paper: '#f8f5ed', paper2: '#e9e5d9',
             ink: '#292925', soft: '#5c5b53', rule: '#cec9bb', ox: '#813c37', blue: '#426075',
             orange: '#D97757', glow: '#F4B8A0', err: '#d9443a', okbg: '#dbe7de', ok: '#24543a' };
-  var SERIF = "'Literata',Georgia,'Times New Roman',serif", SANS = "'Public Sans','Helvetica Neue',Arial,sans-serif";
-  var ARIAL = "'Arial Nova',Arial,Arimo,'Liberation Sans','Helvetica Neue',Helvetica,sans-serif";   /* the closing line only */
+  var SERIF = "'Literata',Georgia,'Times New Roman',serif", SANS = "'Lexend',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif";
 
   /* ---------- small helpers ---------- */
   function el(name, attrs, parent, text) {
