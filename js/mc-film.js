@@ -12,7 +12,7 @@
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var C = { bg: '#1c2028', pan: '#232833', deep: '#1b1f27', line: '#39404d', tx: '#e3e6ec', mu: '#8d96a8', dim: '#6b7386',
             red: '#e2666e', blue: '#7fb4e6', yel: '#e9c35c', grn: '#a5d48d', pink: '#e08fc0', paper: '#f8f5ed', ink: '#292925', orange: '#D97757' };
-  var MONO = "ui-monospace,'SF Mono',Menlo,Consolas,monospace", SANS = "'Public Sans','Helvetica Neue',Arial,sans-serif", SERIF = "'Literata',Georgia,serif";
+  var MONO = "ui-monospace,'SF Mono',Menlo,Consolas,monospace", SANS = "'Lexend',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif", SERIF = "'Literata',Georgia,serif";
 
   function el(n, a, p, s) { var e = document.createElementNS(NS, n), k; for (k in a) e.setAttribute(k, a[k]); if (s != null) e.textContent = s; if (p) p.appendChild(e); return e; }
   function tx(p, x, y, s, size, fill, fam, w, extra) { var a = { x: x, y: y, 'font-size': size, fill: fill || C.tx, 'font-family': fam || SANS, 'font-weight': w || 400 }, k; if (extra) for (k in extra) a[k] = extra[k]; return el('text', a, p, s); }
